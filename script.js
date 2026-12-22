@@ -190,22 +190,22 @@ function initThemeController() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-
+      
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(220, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(36, ctx.currentTime + 0.04);
-
+      
       gain.gain.setValueAtTime(0.2, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-
+      
       osc.connect(gain);
       gain.connect(ctx.destination);
-
+      
       osc.start();
       osc.stop(ctx.currentTime + 0.04);
-    } catch (e) { }
+    } catch (e) {}
   }
 
   function updateTooltip(isDark) {
@@ -216,13 +216,13 @@ function initThemeController() {
 
   function applyTheme(theme, playSound = false) {
     const isDark = theme === 'dark';
-
+    
     if (isDark) {
       document.documentElement.classList.add('dark');
-      try { localStorage.setItem('capi-theme', 'dark'); } catch (e) { }
+      try { localStorage.setItem('capi-theme', 'dark'); } catch(e) {}
     } else {
       document.documentElement.classList.remove('dark');
-      try { localStorage.setItem('capi-theme', 'light'); } catch (e) { }
+      try { localStorage.setItem('capi-theme', 'light'); } catch(e) {}
     }
 
     updateTooltip(isDark);
@@ -245,7 +245,7 @@ function initThemeController() {
     } else {
       applyTheme('light', false);
     }
-  } catch (e) {
+  } catch(e) {
     applyTheme('light', false);
   }
 
@@ -728,20 +728,20 @@ function initRetroTelevision() {
       const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-
+      
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.035);
-
+      
       gain.gain.setValueAtTime(0.18, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
-
+      
       osc.connect(gain);
       gain.connect(ctx.destination);
-
+      
       osc.start();
       osc.stop(ctx.currentTime + 0.035);
-    } catch (e) { }
+    } catch (e) {}
   }
 
   function setChannel(channelId) {
@@ -1024,12 +1024,12 @@ function initRouteErrorHandler() {
     if (window.location.hash) {
       try {
         history.replaceState(null, '', window.location.pathname + window.location.search);
-      } catch (e) { }
+      } catch (e) {}
     }
   }
 
   // Global programmatic helper for any route / 404 failure
-  window.showRouteError = function (route) {
+  window.showRouteError = function(route) {
     openRouteError(route);
   };
 
@@ -1056,7 +1056,7 @@ function initRouteErrorHandler() {
       const overview = document.getElementById('overview');
       if (overview) {
         overview.scrollIntoView({ behavior: 'smooth' });
-        try { history.replaceState(null, '', '#overview'); } catch (e) { }
+        try { history.replaceState(null, '', '#overview'); } catch (e) {}
       }
     });
   }
@@ -1067,7 +1067,7 @@ function initRouteErrorHandler() {
       const craft = document.getElementById('craft');
       if (craft) {
         craft.scrollIntoView({ behavior: 'smooth' });
-        try { history.replaceState(null, '', '#craft'); } catch (e) { }
+        try { history.replaceState(null, '', '#craft'); } catch (e) {}
       }
     });
   }
@@ -1140,7 +1140,7 @@ function initChristmasSnowfall() {
   try {
     const savedSnow = localStorage.getItem('capi-snow');
     if (savedSnow === 'off') snowEnabled = false;
-  } catch (e) { }
+  } catch (e) {}
 
   let rafId = null;
   const mouse = { x: -9999, y: -9999, vx: 0, lastX: null };
@@ -1431,7 +1431,7 @@ function initChristmasSnowfall() {
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       snowEnabled = !snowEnabled;
-      try { localStorage.setItem('capi-snow', snowEnabled ? 'on' : 'off'); } catch (e) { }
+      try { localStorage.setItem('capi-snow', snowEnabled ? 'on' : 'off'); } catch (e) {}
       updateToggleUI();
       if (snowEnabled) startSnow();
     });
