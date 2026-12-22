@@ -29,6 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollReveal();
   initRouteErrorHandler();
   initMemoTimePortal();
+  initChristmasSnowfall();
 });
 
 /* ==========================================================================
@@ -1108,4 +1109,322 @@ function initMemoTimePortal() {
 
   bubbleBtn.addEventListener('click', handleLockedClick);
   if (labelBtn) labelBtn.addEventListener('click', handleLockedClick);
+}
+
+/* ==========================================================================
+   16. INTERACTIVE CHRISTMAS SNOWFALL (Theme-Aware, Wind & Click Burst)
+   ========================================================================== */
+function initChristmasSnowfall() {
+  const canvas = document.getElementById('christmas-snow-canvas');
+  const toggleBtn = document.getElementById('nav-snow-toggle');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  let snowEnabled = true;
+  try {
+    const savedSnow = localStorage.getItem('capi-snow');
+    if (savedSnow === 'off') snowEnabled = false;
+  } catch (e) {}
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    snowEnabled = false;
+  }
+
+  let rafId = null;
+  const mouse = { x: -9999, y: -9999, vx: 0, lastX: null };
+  let globalWind = 0;
+  let windTarget = 0.15;
+
+  const flakes = [];
+  const burstFlakes = [];
+
+  function createFlake(randomY = false) {
+    const depth = 0.35 + Math.random() * 0.65; // 0.35 (distant) to 1.0 (foreground)
+    return {
+      x: Math.random() * width,
+      y: randomY ? Math.random() * height : -18 - Math.random() * 40,
+      r: 3.4 + depth * 6.2,
+      vy: 0.42 + depth * 1.1,
+      vx: (Math.random() - 0.5) * 0.35,
+      swayOffset: Math.random() * Math.PI * 2,
+      swaySpeed: 0.012 + Math.random() * 0.018,
+      swayAmp: 0.32 + depth * 0.55,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.022,
+      alpha: 0.35 + depth * 0.55,
+      depth,
+      variant: Math.floor(Math.random() * 3),
+      tintIndex: Math.floor(Math.random() * 3)
+    };
+  }
+
+  function syncFlakeCount() {
+    const targetCount = Math.min(100, Math.max(40, Math.floor(width / 16)));
+    while (flakes.length < targetCount) flakes.push(createFlake(true));
+    if (flakes.length > targetCount) flakes.length = targetCount;
+  }
+
+  // Pre-render 3 realistic crystalline snow shapes x 3 tints per theme for ultra-crisp 60fps
+  let spriteThemeKey = null;
+  const spriteCache = [];
+
+  function buildSnowSprites(isDark) {
+    spriteCache.length = 0;
+    const colors = isDark
+      ? ['rgba(255, 255, 255, 0.95)', 'rgba(224, 242, 254, 0.9)', 'rgba(125, 211, 252, 0.82)']
+      : ['rgba(0, 102, 255, 0.42)', 'rgba(56, 189, 248, 0.55)', 'rgba(100, 116, 139, 0.44)'];
+
+    const size = 40;
+    const half = size / 2;
+    const rad = 16;
+
+    for (let v = 0; v < 3; v++) {
+      const row = [];
+      for (let t = 0; t < 3; t++) {
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const octx = off.getContext('2d');
+        octx.translate(half, half);
+        octx.strokeStyle = colors[t];
+        octx.lineCap = 'round';
+        octx.lineJoin = 'round';
+        octx.lineWidth = v === 2 ? 1.35 : 1.5;
+
+        octx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3;
+          const cos = Math.cos(angle);
+          const sin = Math.sin(angle);
+
+          // Main crystal spine
+          octx.moveTo(0, 0);
+          octx.lineTo(cos * rad, sin * rad);
+
+          if (v === 0) {
+            // Classic fern-like dendritic snowflake (two tiers of branches)
+            const b1x = cos * rad * 0.45;
+            const b1y = sin * rad * 0.45;
+            const b2x = cos * rad * 0.74;
+            const b2y = sin * rad * 0.74;
+            octx.moveTo(b1x, b1y);
+            octx.lineTo(b1x + Math.cos(angle + 0.65) * (rad * 0.34), b1y + Math.sin(angle + 0.65) * (rad * 0.34));
+            octx.moveTo(b1x, b1y);
+            octx.lineTo(b1x + Math.cos(angle - 0.65) * (rad * 0.34), b1y + Math.sin(angle - 0.65) * (rad * 0.34));
+            octx.moveTo(b2x, b2y);
+            octx.lineTo(b2x + Math.cos(angle + 0.6) * (rad * 0.24), b2y + Math.sin(angle + 0.6) * (rad * 0.24));
+            octx.moveTo(b2x, b2y);
+            octx.lineTo(b2x + Math.cos(angle - 0.6) * (rad * 0.24), b2y + Math.sin(angle - 0.6) * (rad * 0.24));
+          } else if (v === 1) {
+            // Stellar plate crystal with inner hexagon & sharp tip chevrons
+            const nextA = ((i + 1) * Math.PI) / 3;
+            octx.moveTo(cos * rad * 0.35, sin * rad * 0.35);
+            octx.lineTo(Math.cos(nextA) * rad * 0.35, Math.sin(nextA) * rad * 0.35);
+            const tx = cos * rad * 0.68;
+            const ty = sin * rad * 0.68;
+            octx.moveTo(tx, ty);
+            octx.lineTo(tx + Math.cos(angle + 0.7) * (rad * 0.28), ty + Math.sin(angle + 0.7) * (rad * 0.28));
+            octx.moveTo(tx, ty);
+            octx.lineTo(tx + Math.cos(angle - 0.7) * (rad * 0.28), ty + Math.sin(angle - 0.7) * (rad * 0.28));
+          } else {
+            // Delicate needle frost crystal
+            const mx = cos * rad * 0.56;
+            const my = sin * rad * 0.56;
+            octx.moveTo(mx, my);
+            octx.lineTo(mx + Math.cos(angle + 0.52) * (rad * 0.32), my + Math.sin(angle + 0.52) * (rad * 0.32));
+            octx.moveTo(mx, my);
+            octx.lineTo(mx + Math.cos(angle - 0.52) * (rad * 0.32), my + Math.sin(angle - 0.52) * (rad * 0.32));
+          }
+        }
+        octx.stroke();
+        row.push(off);
+      }
+      spriteCache.push(row);
+    }
+    spriteThemeKey = isDark;
+  }
+
+  function drawSnowSprite(x, y, r, rot, alpha, variant, tintIndex, isDark) {
+    if (spriteThemeKey !== isDark) {
+      buildSnowSprites(isDark);
+    }
+    const sprite = spriteCache[variant][tintIndex];
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = alpha;
+    ctx.drawImage(sprite, -r, -r, r * 2, r * 2);
+    ctx.restore();
+  }
+
+  function updateToggleUI() {
+    if (!toggleBtn) return;
+    if (snowEnabled) {
+      toggleBtn.classList.add('bg-blue-50/80', 'dark:bg-sky-950/50', 'border-blue-200', 'dark:border-sky-800/70', 'text-[#0066FF]', 'dark:text-sky-400');
+      toggleBtn.classList.remove('bg-slate-50', 'dark:bg-slate-800', 'border-slate-200', 'dark:border-slate-700', 'text-slate-400', 'dark:text-slate-500');
+      toggleBtn.setAttribute('title', 'Pause Snowfall');
+      toggleBtn.setAttribute('aria-pressed', 'true');
+      canvas.style.opacity = '1';
+    } else {
+      toggleBtn.classList.remove('bg-blue-50/80', 'dark:bg-sky-950/50', 'border-blue-200', 'dark:border-sky-800/70', 'text-[#0066FF]', 'dark:text-sky-400');
+      toggleBtn.classList.add('bg-slate-50', 'dark:bg-slate-800', 'border-slate-200', 'dark:border-slate-700', 'text-slate-400', 'dark:text-slate-500');
+      toggleBtn.setAttribute('title', 'Enable Snowfall');
+      toggleBtn.setAttribute('aria-pressed', 'false');
+      canvas.style.opacity = '0';
+    }
+  }
+
+  function render() {
+    if (!snowEnabled) {
+      ctx.clearRect(0, 0, width, height);
+      rafId = null;
+      return;
+    }
+
+    ctx.clearRect(0, 0, width, height);
+    const isDark = document.documentElement.classList.contains('dark');
+
+    // Gently evolve ambient winter breeze
+    globalWind += (windTarget - globalWind) * 0.02;
+    mouse.vx *= 0.9;
+
+    const interactRadius = 125;
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.swayOffset += f.swaySpeed;
+      f.rot += f.rotSpeed;
+
+      // Cursor / touch interactive wind swirl
+      const dx = f.x - mouse.x;
+      const dy = f.y - mouse.y;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < interactRadius * interactRadius && distSq > 1) {
+        const dist = Math.sqrt(distSq);
+        const force = (1 - dist / interactRadius) * 1.35 * f.depth;
+        f.vx += (dx / dist) * force + mouse.vx * 0.035;
+        f.vy += (dy / dist) * force * 0.45;
+      }
+
+      // Apply gravity, gentle wind sway & velocity damping
+      f.vx *= 0.96;
+      const baseVy = 0.42 + f.depth * 1.1;
+      f.vy += (baseVy - f.vy) * 0.05;
+
+      f.x += f.vx + Math.sin(f.swayOffset) * f.swayAmp + globalWind * f.depth;
+      f.y += f.vy;
+
+      // Wrap seamlessly around viewport edges
+      if (f.y > height + 20) {
+        f.y = -18;
+        f.x = Math.random() * width;
+        f.vx = 0;
+      }
+      if (f.x > width + 20) f.x = -20;
+      else if (f.x < -20) f.x = width + 20;
+
+      drawSnowSprite(f.x, f.y, f.r, f.rot, f.alpha, f.variant, f.tintIndex, isDark);
+    }
+
+    // Update & render interactive click-burst crystalline snowflakes
+    for (let i = burstFlakes.length - 1; i >= 0; i--) {
+      const bf = burstFlakes[i];
+      bf.vx *= 0.96;
+      bf.vy += 0.045;
+      bf.x += bf.vx;
+      bf.y += bf.vy;
+      bf.rot += bf.rotSpeed;
+      bf.life -= 0.018;
+
+      if (bf.life <= 0) {
+        burstFlakes.splice(i, 1);
+        continue;
+      }
+
+      drawSnowSprite(bf.x, bf.y, bf.r, bf.rot, bf.life * 0.9, bf.variant, bf.tintIndex, isDark);
+    }
+
+    rafId = requestAnimationFrame(render);
+  }
+
+  function startSnow() {
+    syncFlakeCount();
+    if (!rafId && snowEnabled) {
+      rafId = requestAnimationFrame(render);
+    }
+  }
+
+  // Track pointer breeze
+  window.addEventListener('mousemove', (e) => {
+    if (mouse.lastX !== null) {
+      mouse.vx = Math.max(-18, Math.min(18, e.clientX - mouse.lastX));
+      windTarget = 0.15 + mouse.vx * 0.03;
+    }
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    mouse.lastX = e.clientX;
+  }, { passive: true });
+
+  window.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+    mouse.lastX = null;
+    windTarget = 0.15;
+  });
+
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) {
+      mouse.x = e.touches[0].clientX;
+      mouse.y = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  }, { passive: true });
+
+  // Interactive click snowflake burst anywhere on screen
+  window.addEventListener('click', (e) => {
+    if (!snowEnabled) return;
+    if (e.target && e.target.closest && e.target.closest('#nav-snow-toggle')) return;
+    const count = 12;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const speed = 1.2 + Math.random() * 2.4;
+      burstFlakes.push({
+        x: e.clientX,
+        y: e.clientY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 0.6,
+        r: 4.5 + Math.random() * 4.5,
+        rot: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.08,
+        variant: i % 3,
+        tintIndex: i % 3,
+        life: 1
+      });
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+    syncFlakeCount();
+  });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      snowEnabled = !snowEnabled;
+      try { localStorage.setItem('capi-snow', snowEnabled ? 'on' : 'off'); } catch (e) {}
+      updateToggleUI();
+      if (snowEnabled) startSnow();
+    });
+  }
+
+  updateToggleUI();
+  if (snowEnabled) startSnow();
 }
