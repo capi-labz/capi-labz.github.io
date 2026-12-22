@@ -1126,8 +1126,8 @@ function initChristmasSnowfall() {
 
   function resizeCanvas() {
     dpr = Math.min(2, window.devicePixelRatio || 1);
-    width = window.innerWidth;
-    height = window.innerHeight;
+    width = window.innerWidth || document.documentElement.clientWidth || 375;
+    height = window.innerHeight || document.documentElement.clientHeight || 667;
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     canvas.style.width = `${width}px`;
