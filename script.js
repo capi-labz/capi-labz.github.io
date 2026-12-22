@@ -190,22 +190,22 @@ function initThemeController() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      
+
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(220, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(36, ctx.currentTime + 0.04);
-      
+
       gain.gain.setValueAtTime(0.2, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-      
+
       osc.connect(gain);
       gain.connect(ctx.destination);
-      
+
       osc.start();
       osc.stop(ctx.currentTime + 0.04);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function updateTooltip(isDark) {
@@ -216,13 +216,13 @@ function initThemeController() {
 
   function applyTheme(theme, playSound = false) {
     const isDark = theme === 'dark';
-    
+
     if (isDark) {
       document.documentElement.classList.add('dark');
-      try { localStorage.setItem('capi-theme', 'dark'); } catch(e) {}
+      try { localStorage.setItem('capi-theme', 'dark'); } catch (e) { }
     } else {
       document.documentElement.classList.remove('dark');
-      try { localStorage.setItem('capi-theme', 'light'); } catch(e) {}
+      try { localStorage.setItem('capi-theme', 'light'); } catch (e) { }
     }
 
     updateTooltip(isDark);
@@ -245,7 +245,7 @@ function initThemeController() {
     } else {
       applyTheme('light', false);
     }
-  } catch(e) {
+  } catch (e) {
     applyTheme('light', false);
   }
 
@@ -728,20 +728,20 @@ function initRetroTelevision() {
       const ctx = new AudioCtx();
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      
+
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(40, ctx.currentTime + 0.035);
-      
+
       gain.gain.setValueAtTime(0.18, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
-      
+
       osc.connect(gain);
       gain.connect(ctx.destination);
-      
+
       osc.start();
       osc.stop(ctx.currentTime + 0.035);
-    } catch (e) {}
+    } catch (e) { }
   }
 
   function setChannel(channelId) {
@@ -1024,12 +1024,12 @@ function initRouteErrorHandler() {
     if (window.location.hash) {
       try {
         history.replaceState(null, '', window.location.pathname + window.location.search);
-      } catch (e) {}
+      } catch (e) { }
     }
   }
 
   // Global programmatic helper for any route / 404 failure
-  window.showRouteError = function(route) {
+  window.showRouteError = function (route) {
     openRouteError(route);
   };
 
@@ -1056,7 +1056,7 @@ function initRouteErrorHandler() {
       const overview = document.getElementById('overview');
       if (overview) {
         overview.scrollIntoView({ behavior: 'smooth' });
-        try { history.replaceState(null, '', '#overview'); } catch (e) {}
+        try { history.replaceState(null, '', '#overview'); } catch (e) { }
       }
     });
   }
@@ -1067,7 +1067,7 @@ function initRouteErrorHandler() {
       const craft = document.getElementById('craft');
       if (craft) {
         craft.scrollIntoView({ behavior: 'smooth' });
-        try { history.replaceState(null, '', '#craft'); } catch (e) {}
+        try { history.replaceState(null, '', '#craft'); } catch (e) { }
       }
     });
   }
@@ -1120,18 +1120,27 @@ function initChristmasSnowfall() {
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let dpr = Math.min(2, window.devicePixelRatio || 1);
+  let width = window.innerWidth;
+  let height = window.innerHeight;
+
+  function resizeCanvas() {
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeCanvas();
 
   let snowEnabled = true;
   try {
     const savedSnow = localStorage.getItem('capi-snow');
     if (savedSnow === 'off') snowEnabled = false;
-  } catch (e) {}
-
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    snowEnabled = false;
-  }
+  } catch (e) { }
 
   let rafId = null;
   const mouse = { x: -9999, y: -9999, vx: 0, lastX: null };
@@ -1174,12 +1183,12 @@ function initChristmasSnowfall() {
   function buildSnowSprites(isDark) {
     spriteCache.length = 0;
     const colors = isDark
-      ? ['rgba(255, 255, 255, 0.95)', 'rgba(224, 242, 254, 0.9)', 'rgba(125, 211, 252, 0.82)']
-      : ['rgba(0, 102, 255, 0.42)', 'rgba(56, 189, 248, 0.55)', 'rgba(100, 116, 139, 0.44)'];
+      ? ['rgba(255, 255, 255, 0.96)', 'rgba(224, 242, 254, 0.92)', 'rgba(125, 211, 252, 0.85)']
+      : ['rgba(0, 102, 255, 0.56)', 'rgba(56, 189, 248, 0.68)', 'rgba(100, 116, 139, 0.52)'];
 
-    const size = 40;
+    const size = 64;
     const half = size / 2;
-    const rad = 16;
+    const rad = 24;
 
     for (let v = 0; v < 3; v++) {
       const row = [];
@@ -1192,7 +1201,7 @@ function initChristmasSnowfall() {
         octx.strokeStyle = colors[t];
         octx.lineCap = 'round';
         octx.lineJoin = 'round';
-        octx.lineWidth = v === 2 ? 1.35 : 1.5;
+        octx.lineWidth = v === 2 ? 2.0 : 2.3;
 
         octx.beginPath();
         for (let i = 0; i < 6; i++) {
@@ -1411,15 +1420,18 @@ function initChristmasSnowfall() {
   });
 
   window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    syncFlakeCount();
+    const newW = window.innerWidth;
+    const newH = window.innerHeight;
+    if (Math.abs(newW - width) > 2 || Math.abs(newH - height) > 80) {
+      resizeCanvas();
+      syncFlakeCount();
+    }
   });
 
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       snowEnabled = !snowEnabled;
-      try { localStorage.setItem('capi-snow', snowEnabled ? 'on' : 'off'); } catch (e) {}
+      try { localStorage.setItem('capi-snow', snowEnabled ? 'on' : 'off'); } catch (e) { }
       updateToggleUI();
       if (snowEnabled) startSnow();
     });
