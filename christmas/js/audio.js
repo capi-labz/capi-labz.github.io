@@ -13,6 +13,28 @@ class SoundEngine {
     this.musicTimer = null;
     this.noteStep = 0;
 
+    if (this.enabled) {
+      // Try starting immediately on load (handles both sync running and async resume)
+      this.unlockAndStart();
+
+      // Fallback if browser keeps AudioContext suspended until first user gesture
+      const unlockOnFirstGesture = (event) => {
+        if (event.target && event.target.closest && event.target.closest('#btn-sound-toggle')) {
+          return;
+        }
+        if (!this.enabled) return;
+        this.unlockAndStart();
+        if (this.ctx && this.ctx.state === 'running') {
+          window.removeEventListener('pointerdown', unlockOnFirstGesture, true);
+          window.removeEventListener('touchstart', unlockOnFirstGesture, true);
+          window.removeEventListener('keydown', unlockOnFirstGesture, true);
+        }
+      };
+      window.addEventListener('pointerdown', unlockOnFirstGesture, true);
+      window.addEventListener('touchstart', unlockOnFirstGesture, true);
+      window.addEventListener('keydown', unlockOnFirstGesture, true);
+    }
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         this.stopMusicLoop();
@@ -20,12 +42,24 @@ class SoundEngine {
           this.ctx.suspend().catch(() => {});
         }
       } else if (this.enabled) {
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
-        this.startMusicLoop();
+        this.unlockAndStart();
       }
     });
+  }
+
+  unlockAndStart() {
+    if (!this.enabled) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      ctx.resume().then(() => {
+        if (this.enabled && !document.hidden) {
+          this.startMusicLoop();
+        }
+      }).catch(() => {});
+    } else {
+      this.startMusicLoop();
+    }
   }
 
   ensureContext() {
@@ -46,14 +80,21 @@ class SoundEngine {
   }
 
   toggle() {
+    // If sound is marked ON but the browser suspended autoplay after a refresh,
+    // one click on the sound button unlocks & starts it instead of turning it off.
+    if (this.enabled && (!this.ctx || this.ctx.state !== 'running' || !this.musicTimer)) {
+      this.unlockAndStart();
+      this.playBells();
+      return true;
+    }
+
     this.enabled = !this.enabled;
     this.prefs.soundEnabled = this.enabled;
     savePreferences(this.prefs);
 
     if (this.enabled) {
-      this.ensureContext();
+      this.unlockAndStart();
       this.playBells();
-      this.startMusicLoop();
     } else {
       this.stopMusicLoop();
     }
