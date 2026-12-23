@@ -1,0 +1,463 @@
+/* ==========================================================================
+   EXPOSED. Christmas Edition 2026 — UI Components (Duolingo × Dossier)
+   ========================================================================== */
+
+/* Paper Dossier Card */
+.card {
+  position: relative;
+  background:
+    radial-gradient(circle at top right, rgba(232, 184, 75, 0.12), transparent 55%),
+    var(--color-cream);
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-card);
+  color: var(--color-ink);
+}
+
+.card--snow {
+  background: var(--color-snow);
+}
+
+.card--burgundy {
+  background: linear-gradient(165deg, var(--color-burgundy) 0%, var(--color-burgundy-dark) 100%);
+  border-color: rgba(232, 184, 75, 0.45);
+  color: var(--color-cream);
+}
+
+.card--pine {
+  background: linear-gradient(165deg, var(--color-pine-light) 0%, var(--color-pine) 100%);
+  border-color: rgba(232, 184, 75, 0.4);
+  color: var(--color-cream);
+}
+
+.card--compact {
+  padding: var(--space-4);
+}
+
+/* Confidential Paper Tape / Folder Tab */
+.dossier-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 6px;
+  background: var(--color-burgundy);
+  color: var(--color-cream);
+  font-family: var(--font-dossier);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 0 rgba(54, 37, 30, 0.25);
+}
+
+.dossier-tag--gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+}
+
+.dossier-tag--pine {
+  background: var(--color-pine);
+  color: var(--color-cream);
+}
+
+/* Handwritten Note */
+.hand-note {
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-burgundy);
+  line-height: 1.15;
+}
+
+/* Typography Helpers */
+.title-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.title-dossier {
+  font-family: var(--font-dossier);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.text-muted {
+  color: var(--color-ink-soft);
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Duolingo-Style Chunky Tactile Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: transform 0.1s ease, filter 0.15s ease, box-shadow 0.1s ease;
+  user-select: none;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+}
+
+.btn--primary {
+  background: var(--color-berry);
+  color: var(--color-snow);
+  box-shadow: 0 5px 0 var(--color-berry-dark);
+}
+
+.btn--primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn--primary:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--color-berry-dark);
+}
+
+.btn--gold {
+  background: var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: 0 5px 0 var(--color-gold-dark);
+}
+
+.btn--gold:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn--gold:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--color-gold-dark);
+}
+
+.btn--pine {
+  background: var(--color-pine-light);
+  color: var(--color-snow);
+  box-shadow: 0 5px 0 var(--color-pine-dark);
+}
+
+.btn--pine:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--color-pine-dark);
+}
+
+.btn--burgundy {
+  background: var(--color-burgundy);
+  color: var(--color-cream);
+  box-shadow: 0 5px 0 var(--color-burgundy-deep);
+}
+
+.btn--burgundy:active:not(:disabled) {
+  box-shadow: 0 2px 0 var(--color-burgundy-deep);
+}
+
+.btn--cream {
+  background: var(--color-snow);
+  color: var(--color-ink);
+  border: 2px solid var(--border-card);
+  box-shadow: 0 4px 0 var(--color-cream-dark);
+}
+
+.btn--cream:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--color-cream-dark);
+}
+
+.btn--ghost {
+  background: rgba(255, 244, 220, 0.12);
+  color: var(--color-cream);
+  border: 1.5px solid rgba(255, 244, 220, 0.3);
+  box-shadow: none;
+  min-height: 46px;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: rgba(255, 244, 220, 0.2);
+}
+
+.btn--ink-ghost {
+  background: transparent;
+  color: var(--color-ink-soft);
+  border: 2px dashed rgba(54, 37, 30, 0.25);
+  box-shadow: none;
+  min-height: 46px;
+}
+
+.btn--sm {
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 0.94rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.btn-row > * {
+  flex: 1;
+}
+
+.btn-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Santa Stage & Speech Bubble */
+.santa-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.santa-figure {
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 8px 14px rgba(10, 22, 16, 0.28));
+}
+
+.santa-figure--lg {
+  width: 176px;
+  height: 176px;
+}
+
+.santa-figure--sm {
+  width: 112px;
+  height: 112px;
+}
+
+.santa-speech {
+  position: relative;
+  background: var(--color-snow);
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  color: var(--color-ink);
+  font-size: 0.98rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(54, 37, 30, 0.08);
+  max-width: 100%;
+}
+
+.santa-speech::before {
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 14px;
+  height: 14px;
+  background: var(--color-snow);
+  border-top: 2px solid var(--border-card);
+  border-left: 2px solid var(--border-card);
+}
+
+/* Rubber Stamp */
+.rubber-stamp {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 3.5px solid var(--color-berry);
+  border-radius: 8px;
+  color: var(--color-berry);
+  font-family: var(--font-dossier);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-5deg);
+  background: rgba(214, 59, 69, 0.07);
+  box-shadow: inset 0 0 0 1.5px rgba(214, 59, 69, 0.25);
+}
+
+.rubber-stamp--pine {
+  border-color: var(--color-pine-light);
+  color: var(--color-pine-light);
+  background: rgba(28, 82, 63, 0.08);
+  box-shadow: inset 0 0 0 1.5px rgba(28, 82, 63, 0.25);
+}
+
+.rubber-stamp--gold {
+  border-color: var(--color-gold-dark);
+  color: var(--color-gold-dark);
+  background: rgba(232, 184, 75, 0.14);
+}
+
+/* Avatar Badges */
+.avatar-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-snow);
+  border: 2.5px solid var(--border-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.avatar-badge--lg {
+  width: 76px;
+  height: 76px;
+  border-width: 3px;
+  border-color: var(--color-gold);
+}
+
+.avatar-badge--xl {
+  width: 92px;
+  height: 92px;
+  border-width: 4px;
+  border-color: var(--color-gold);
+}
+
+/* Progress Meter (Naughty / Nice Bar) */
+.naughty-meter {
+  width: 100%;
+  height: 14px;
+  border-radius: var(--radius-pill);
+  background: #2C8A61;
+  overflow: hidden;
+  border: 2px solid rgba(54, 37, 30, 0.16);
+}
+
+.naughty-meter__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-berry) 0%, var(--color-burgundy) 100%);
+  border-radius: var(--radius-pill);
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  bottom: calc(20px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(92vw, 420px);
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--color-ink);
+  color: var(--color-cream);
+  border: 1.5px solid var(--color-gold);
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* Native <dialog> Modals */
+.modal-dialog {
+  margin: auto;
+  width: min(92vw, 440px);
+  max-height: 90dvh;
+  border: 2.5px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  padding: 0;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: auto;
+}
+
+.modal-dialog--wide {
+  width: min(94vw, 480px);
+}
+
+.modal-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.modal-dialog::backdrop {
+  background: rgba(8, 22, 16, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.modal-dialog__body {
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.modal-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.modal-dialog__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.modal-dialog__message {
+  color: var(--color-ink-soft);
+  font-size: 0.96rem;
+}
+
+.modal-dialog__actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.modal-dialog__actions > * {
+  flex: 1;
+}
+
+.modal-dialog__actions--stack {
+  flex-direction: column;
+}
+
+.preview-dialog__stage {
+  background: var(--color-pine-dark);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preview-dialog__img {
+  max-height: 52dvh;
+  width: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.preview-dialog__hint {
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+  text-align: center;
+}

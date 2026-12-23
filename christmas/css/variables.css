@@ -1,0 +1,83 @@
+/* ==========================================================================
+   EXPOSED. Christmas Edition 2026 — Design Tokens
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --color-burgundy: #8B1E2D;
+  --color-burgundy-dark: #681320;
+  --color-burgundy-deep: #4A0D17;
+  --color-pine: #12372A;
+  --color-pine-light: #1C523F;
+  --color-pine-dark: #0A221A;
+  --color-cream: #FFF4DC;
+  --color-cream-dark: #F3E2BE;
+  --color-gold: #E8B84B;
+  --color-gold-dark: #C29125;
+  --color-berry: #D63B45;
+  --color-berry-dark: #A9252E;
+  --color-snow: #FFFDF8;
+  --color-ink: #36251E;
+  --color-ink-soft: #63493E;
+  --color-ink-muted: #8C7265;
+
+  /* Semantic Surfaces */
+  --bg-page: var(--color-pine);
+  --bg-card: var(--color-cream);
+  --bg-card-elevated: var(--color-snow);
+  --border-card: #E2CCA0;
+  --border-ink: rgba(54, 37, 30, 0.16);
+
+  /* Typography */
+  --font-display: 'Fredoka', 'Noto Sans Sinhala', ui-rounded, 'SF Pro Rounded', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', 'Noto Sans Sinhala', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-dossier: 'Special Elite', 'Courier New', ui-monospace, monospace;
+  --font-hand: 'Caveat', cursive, sans-serif;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-hero: clamp(2.4rem, 9vw, 3.6rem);
+
+  /* Radii (Duolingo-inspired chunky friendliness) */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Shadows & 3D Tactile Depth */
+  --shadow-card: 0 12px 30px rgba(10, 22, 16, 0.34), 0 2px 0 rgba(54, 37, 30, 0.12);
+  --shadow-card-sm: 0 6px 16px rgba(10, 22, 16, 0.22);
+  --shadow-btn-depth: 0 5px 0;
+  --shadow-stamp: 0 4px 12px rgba(139, 30, 45, 0.25);
+
+  /* Layout */
+  --max-width: 520px;
+  --touch-min: 44px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Safe Areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Z-index */
+  --z-ambient: 1;
+  --z-shell: 10;
+  --z-topbar: 20;
+  --z-confetti: 40;
+  --z-toast: 60;
+}

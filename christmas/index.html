@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#8B1E2D" />
+  <title>EXPOSED. Christmas Edition 2026 | CAPI</title>
+  <meta name="description" content="Your friends know too much. A hilarious Christmas party investigation game presented by CAPI. 3–8 friends, one phone, questionable friendships." />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="EXPOSED. — The Christmas Edition 2026" />
+  <meta property="og:description" content="Santa has received some disturbing reports about your friend group. Find out who's really been naughty this year." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.capilabz.com/christmas/" />
+  <meta property="og:image" content="https://www.capilabz.com/christmas/assets/branding/capi-christmas-icon.png" />
+
+  <link rel="icon" type="image/png" href="./assets/branding/capi-christmas-icon.png" />
+
+  <!-- Google Fonts with Sinhala support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,500&family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700&family=Special+Elite&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets (relative paths for subdirectory hosting) -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/screens.css" />
+  <link rel="stylesheet" href="./css/animations.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body>
+  <!-- Ambient Christmas Layers (non-interactive) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-vignette"></div>
+    <div id="fairy-lights" class="fairy-lights"></div>
+    <div id="snow-layer" class="snow-layer"></div>
+    <div id="confetti-layer" class="confetti-layer"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app" class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="top-bar" id="top-bar">
+      <button type="button" class="brand-chip" id="btn-home-brand" aria-label="EXPOSED by CAPI — Return to home">
+        <img
+          src="./assets/branding/capi-christmas-icon.png"
+          alt="CAPI"
+          class="brand-chip__icon"
+          width="28"
+          height="28"
+        />
+        <span class="brand-chip__text">
+          <span class="brand-chip__capi">CAPI</span>
+          <span class="brand-chip__dot" aria-hidden="true">·</span>
+          <span class="brand-chip__game">EXPOSED.</span>
+        </span>
+      </button>
+
+      <div class="top-bar__center" id="top-bar-status" aria-live="polite"></div>
+
+      <div class="top-bar__actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-motion-toggle"
+          aria-label="Pause background snow and lights"
+          title="Toggle background snow"
+        >
+          <span class="icon-btn__glyph" aria-hidden="true">❄️</span>
+        </button>
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-sound-toggle"
+          aria-label="Turn sound on"
+          title="Toggle sound effects"
+        >
+          <span class="icon-btn__glyph" aria-hidden="true">🔇</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Screen Container -->
+    <main id="screen-root" class="screen-root" tabindex="-1" aria-live="polite">
+      <section class="screen screen--loading" aria-label="Loading">
+        <div class="loading-card">
+          <div class="loading-badge">NORTH POLE INVESTIGATION BUREAU</div>
+          <h1 class="loading-title">EXPOSED.</h1>
+          <p class="loading-sub">Opening confidential Christmas files…</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Live Region -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Native Confirm Dialog (accessible modal) -->
+  <dialog id="confirm-dialog" class="modal-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
+    <div class="modal-dialog__body">
+      <div class="dossier-tag">CASE FILE NOTICE</div>
+      <h1 id="confirm-dialog-title" class="modal-dialog__title">Are you sure?</h1>
+      <p id="confirm-dialog-message" class="modal-dialog__message"></p>
+      <form method="dialog" class="modal-dialog__actions">
+        <button type="submit" value="cancel" class="btn btn--cream" autofocus>Keep Playing</button>
+        <button type="submit" value="confirm" class="btn btn--berry" id="confirm-dialog-ok">Confirm</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Native Image Preview / Save Fallback Dialog -->
+  <dialog id="preview-dialog" class="modal-dialog modal-dialog--wide" closedby="any" aria-labelledby="preview-dialog-title">
+    <div class="modal-dialog__body">
+      <div class="modal-dialog__head">
+        <h1 id="preview-dialog-title" class="modal-dialog__title">Your Share Card</h1>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-btn icon-btn--dark" aria-label="Close preview">✕</button>
+        </form>
+      </div>
+      <div class="preview-dialog__stage">
+        <img id="preview-dialog-img" class="preview-dialog__img" alt="Generated shareable Christmas card preview" />
+      </div>
+      <p id="preview-dialog-hint" class="preview-dialog__hint">
+        Tap Download PNG or press &amp; hold the image to save it to your phone.
+      </p>
+      <div class="modal-dialog__actions modal-dialog__actions--stack" id="preview-dialog-actions"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
