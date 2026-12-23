@@ -49,18 +49,13 @@ export const EDITION_CONFIG = {
     },
   ],
 
-  /* Default 10-round structure (configurable for shorter/longer sessions) */
+  /* 5-round festive structure */
   rounds: [
     { number: 1, type: 'vote', slotCategory: 'funny', label: 'Warm-Up Case' },
-    { number: 2, type: 'vote', slotCategory: 'everyday', label: 'Daily Habits' },
-    { number: 3, type: 'vote', slotCategory: 'friendship', label: 'Friendship Files' },
-    { number: 4, type: 'mystery_gift', slotCategory: 'gift', label: 'Mystery Gift' },
-    { number: 5, type: 'vote', slotCategory: 'mode_spice', label: 'Deep Investigation' },
-    { number: 6, type: 'vote', slotCategory: 'srilankan', label: 'Local Intelligence' },
-    { number: 7, type: 'betrayal', slotCategory: 'betrayal', label: 'Santa’s Deal' },
-    { number: 8, type: 'vote', slotCategory: 'funny', label: 'Plot Twist' },
-    { number: 9, type: 'defend', slotCategory: 'defend', label: 'Defend Yourself' },
-    { number: 10, type: 'vote', slotCategory: 'wholesome', label: 'Wholesome Finale' },
+    { number: 2, type: 'mystery_gift', slotCategory: 'gift', label: 'Mystery Gift' },
+    { number: 3, type: 'vote', slotCategory: 'srilankan', label: 'Local Intelligence' },
+    { number: 4, type: 'betrayal', slotCategory: 'betrayal', label: 'Santa’s Deal' },
+    { number: 5, type: 'vote', slotCategory: 'wholesome', label: 'Wholesome Finale' },
   ],
 
   scoring: {

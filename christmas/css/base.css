@@ -278,38 +278,39 @@ button:disabled {
 .top-bar__actions {
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-
-.top-bar__left {
-  display: flex;
-  align-items: center;
   gap: 8px;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
-/* Back to CAPI Main Homepage Pill Button */
+/* Fixed Side Back to CAPI Main Homepage Pill Button */
 .home-back-btn {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top, 22px));
+  left: max(20px, env(safe-area-inset-left, 20px));
+  z-index: calc(var(--z-topbar) + 5);
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 0 12px;
+  gap: 7px;
+  padding: 0 14px;
   height: 40px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 244, 220, 0.14);
-  border: 1.5px solid rgba(255, 244, 220, 0.24);
+  background: rgba(16, 40, 29, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(232, 184, 75, 0.45);
   color: var(--color-cream);
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
   transition: background-color 0.15s ease, transform 0.12s ease, border-color 0.15s ease;
 }
 
 .home-back-btn:hover {
-  background: rgba(255, 244, 220, 0.24);
-  border-color: rgba(232, 184, 75, 0.65);
+  background: rgba(24, 58, 42, 0.9);
+  border-color: rgba(232, 184, 75, 0.85);
 }
 
 .home-back-btn:hover .home-back-btn__icon {
@@ -319,26 +320,42 @@ button:disabled {
 .home-back-btn__icon {
   transition: transform 0.15s ease;
   flex-shrink: 0;
+  color: var(--color-gold);
 }
 
 .home-back-btn:active {
   transform: scale(0.96);
 }
 
+@media (max-width: 820px) {
+  .home-back-btn {
+    top: max(12px, env(safe-area-inset-top, 12px));
+    left: max(12px, env(safe-area-inset-left, 12px));
+    height: 34px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+  }
+  .app-shell {
+    padding-top: 52px;
+  }
+}
+
 /* Creative Bilingual Language Toggle Pill (EN / සිං) */
 .lang-toggle-btn {
   position: relative;
+  box-sizing: border-box;
   display: inline-grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   height: 40px;
-  min-width: 82px;
+  min-width: 84px;
   padding: 3px;
   border-radius: var(--radius-pill);
   background: rgba(255, 244, 220, 0.14);
   border: 1.5px solid rgba(232, 184, 75, 0.5);
   cursor: pointer;
   user-select: none;
+  overflow: hidden;
   transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
 }
 

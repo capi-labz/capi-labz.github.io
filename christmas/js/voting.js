@@ -4,6 +4,7 @@
    ========================================================================== */
 
 import { SPECIAL_VERDICT_REACTIONS, pickRandom } from '../data/reactions.js';
+import { t, getLang } from './i18n.js';
 
 export function tallySecretBallots(players, ballotsByVoter) {
   const voteCounts = {};
@@ -50,26 +51,32 @@ export function buildVerdictPresentation({ question, tally, players }) {
   let reaction = pickRandom(question.verdictLines || ['Santa has noted this in the file.']);
 
   if (tally.isEqualSplit) {
-    stampText = 'TOTAL CHAOS';
+    stampText = t('reactions.stamps.TOTAL CHAOS', null, 'TOTAL CHAOS');
     stampTone = 'gold';
     santaMood = 'shocked';
-    reaction = pickRandom(SPECIAL_VERDICT_REACTIONS.equalSplit);
+    const p = getLang() === 'si' ? t('reactions.special.equalSplit', null, SPECIAL_VERDICT_REACTIONS.equalSplit) : SPECIAL_VERDICT_REACTIONS.equalSplit;
+    reaction = pickRandom(Array.isArray(p) ? p : SPECIAL_VERDICT_REACTIONS.equalSplit);
   } else if (tally.isUnanimous) {
-    stampText = isPositive ? '100% LOVED' : 'UNANIMOUS!';
+    const rawStamp = isPositive ? '100% LOVED' : 'UNANIMOUS!';
+    stampText = t(`reactions.stamps.${rawStamp}`, null, rawStamp);
     santaMood = isPositive ? 'happy' : 'shocked';
-    reaction = pickRandom(
-      isPositive ? SPECIAL_VERDICT_REACTIONS.unanimousPositive : SPECIAL_VERDICT_REACTIONS.unanimousNegative
-    );
+    const key = isPositive ? 'unanimousPositive' : 'unanimousNegative';
+    const p = getLang() === 'si' ? t(`reactions.special.${key}`, null, SPECIAL_VERDICT_REACTIONS[key]) : SPECIAL_VERDICT_REACTIONS[key];
+    reaction = pickRandom(Array.isArray(p) ? p : SPECIAL_VERDICT_REACTIONS[key]);
   } else if (tally.isTie) {
-    stampText = isPositive ? 'DOUBLE NICE' : 'DOUBLE GUILTY';
+    const rawStamp = isPositive ? 'DOUBLE NICE' : 'DOUBLE GUILTY';
+    stampText = t(`reactions.stamps.${rawStamp}`, null, rawStamp);
     santaMood = isPositive ? 'happy' : 'laughing';
-    reaction = pickRandom(
-      isPositive ? SPECIAL_VERDICT_REACTIONS.tiePositive : SPECIAL_VERDICT_REACTIONS.tieNegative
-    );
+    const key = isPositive ? 'tiePositive' : 'tieNegative';
+    const p = getLang() === 'si' ? t(`reactions.special.${key}`, null, SPECIAL_VERDICT_REACTIONS[key]) : SPECIAL_VERDICT_REACTIONS[key];
+    reaction = pickRandom(Array.isArray(p) ? p : SPECIAL_VERDICT_REACTIONS[key]);
   } else if (hasRepeatWinner) {
-    stampText = 'REPEAT OFFENDER';
+    stampText = t('reactions.stamps.REPEAT OFFENDER', null, 'REPEAT OFFENDER');
     santaMood = 'suspicious';
-    reaction = pickRandom(SPECIAL_VERDICT_REACTIONS.repeatWinner);
+    const p = getLang() === 'si' ? t('reactions.special.repeatWinner', null, SPECIAL_VERDICT_REACTIONS.repeatWinner) : SPECIAL_VERDICT_REACTIONS.repeatWinner;
+    reaction = pickRandom(Array.isArray(p) ? p : SPECIAL_VERDICT_REACTIONS.repeatWinner);
+  } else {
+    stampText = t(`reactions.stamps.${stampText}`, null, stampText);
   }
 
   return {

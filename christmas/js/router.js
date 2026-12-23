@@ -12,6 +12,7 @@ import { ANALYSIS_LINES } from '../data/reactions.js';
 import { computeSoloResults, buildChallengeUrl } from './solo.js';
 import { sound } from './audio.js';
 import { t } from './i18n.js';
+import { resolveBlurb, resolveGroupRoast, resolveClosingMessage } from './awards.js';
 import { launchConfetti, showToast, showConfirmDialog } from './animations.js';
 import {
   renderGroupStoryCard,
@@ -82,13 +83,13 @@ function updateTopBar(state) {
 
   if (inGroupGame && state.rounds.length > 0) {
     const round = store.getCurrentRound();
-    const pill = el('div', 'round-pill', `ROUND ${round?.number || 1}/${state.rounds.length}`);
+    const pill = el('div', 'round-pill', t('group.topRound', { current: round?.number || 1, total: state.rounds.length }));
     statusEl.appendChild(pill);
   } else if (state.screen === SCREENS.SOLO_INVESTIGATION && state.solo) {
     const pill = el(
       'div',
       'round-pill',
-      `Q ${Math.min(state.solo.currentIndex + 1, state.solo.questions.length)}/${state.solo.questions.length}`
+      t('group.topSoloQ', { current: Math.min(state.solo.currentIndex + 1, state.solo.questions.length), total: state.solo.questions.length })
     );
     statusEl.appendChild(pill);
   }
@@ -323,7 +324,7 @@ function renderPlayerSetup(state) {
       input.type = 'text';
       input.className = 'player-input';
       input.value = draft.name;
-      input.placeholder = `Friend ${idx + 1} nickname…`;
+      input.placeholder = t('group.friendPlaceholder', { num: idx + 1 });
       input.setAttribute('aria-label', `Player ${idx + 1} nickname`);
       input.maxLength = 32; // Grapheme validator enforces exact 16-grapheme limit cleanly for Sinhala
       input.addEventListener('input', (e) => {
@@ -351,8 +352,8 @@ function renderPlayerSetup(state) {
     addBtn.disabled = drafts.length >= EDITION_CONFIG.players.max;
     addBtn.textContent =
       drafts.length >= EDITION_CONFIG.players.max
-        ? 'Maximum 8 Players Reached'
-        : `+ Add Another Friend (${drafts.length}/${EDITION_CONFIG.players.max})`;
+        ? t('group.maxPlayersReached')
+        : t('group.addAnotherFriend', { count: drafts.length, max: EDITION_CONFIG.players.max });
   }
 
   const addBtn = el('button', 'btn btn--ink-ghost btn--sm');
@@ -377,7 +378,7 @@ function renderPlayerSetup(state) {
   const navRow = el('div', 'btn-row');
   navRow.style.marginTop = '16px';
 
-  const backBtn = el('button', 'btn btn--cream', '← Home');
+  const backBtn = el('button', 'btn btn--cream', t('howToPlay.back'));
   backBtn.type = 'button';
   backBtn.addEventListener('click', () => {
     sound.playClick();
@@ -385,7 +386,7 @@ function renderPlayerSetup(state) {
     store.goTo(SCREENS.LANDING);
   });
 
-  const nextBtn = el('button', 'btn btn--primary', 'Next: Pick Vibe →');
+  const nextBtn = el('button', 'btn btn--primary', t('group.nextPickVibe'));
   nextBtn.type = 'button';
   nextBtn.addEventListener('click', () => {
     const check = validateDraftPlayers(drafts);
@@ -412,8 +413,8 @@ function renderCategorySelect(state) {
   const screen = el('section', 'screen');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag', 'DIFFICULTY & HUMOUR'));
-  const h1 = el('h1', 'title-display', 'Pick Your Chaos Level');
+  card.appendChild(el('div', 'dossier-tag', t('group.categoryBadge')));
+  const h1 = el('h1', 'title-display', t('group.categoryTitle'));
   h1.style.margin = '10px 0 14px';
   h1.style.fontSize = '1.6rem';
   card.appendChild(h1);
@@ -425,8 +426,11 @@ function renderCategorySelect(state) {
     btn.type = 'button';
     btn.appendChild(el('div', 'choice-card__icon', cat.icon));
     const info = el('div');
-    info.appendChild(el('div', 'choice-card__title', `${cat.label} (${cat.badge})`));
-    info.appendChild(el('div', 'choice-card__desc', cat.description));
+    const catLabel = t(`categories.${cat.id}.label`, null, cat.label);
+    const catBadge = t(`categories.${cat.id}.badge`, null, cat.badge);
+    const catDesc = t(`categories.${cat.id}.description`, null, cat.description);
+    info.appendChild(el('div', 'choice-card__title', `${catLabel} (${catBadge})`));
+    info.appendChild(el('div', 'choice-card__desc', catDesc));
     btn.appendChild(info);
     btn.addEventListener('click', () => {
       sound.playClick();
@@ -438,13 +442,13 @@ function renderCategorySelect(state) {
 
   const navRow = el('div', 'btn-row');
   navRow.style.marginTop = '16px';
-  const backBtn = el('button', 'btn btn--cream', '← Players');
+  const backBtn = el('button', 'btn btn--cream', t('group.backPlayers'));
   backBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.PLAYER_SETUP);
   });
 
-  const startBtn = el('button', 'btn btn--primary', '🚨 Start Investigation');
+  const startBtn = el('button', 'btn btn--primary', t('group.startInvestigation'));
   startBtn.addEventListener('click', () => {
     const check = validateDraftPlayers(state.draftPlayers);
     if (!check.valid) {
@@ -469,8 +473,8 @@ function renderRoundIntro(state) {
   const card = el('div', 'card question-card');
 
   const tagRow = el('div', 'question-badge-row');
-  tagRow.appendChild(el('span', 'dossier-tag', `ROUND ${round.number} OF ${state.rounds.length}`));
-  tagRow.appendChild(el('span', 'dossier-tag dossier-tag--gold', round.label));
+  tagRow.appendChild(el('span', 'dossier-tag', t('group.roundBadge', { current: round.number, total: state.rounds.length })));
+  tagRow.appendChild(el('span', 'dossier-tag dossier-tag--gold', t(`roundLabels.${round.label}`, null, round.label)));
   card.appendChild(tagRow);
 
   if (round.type === 'vote' && round.question) {
@@ -479,38 +483,39 @@ function renderRoundIntro(state) {
       makeSantaStage(
         isPositive ? 'happy' : 'dossier',
         isPositive
-          ? 'Wholesome finale! Votes in this round REMOVE naughty points.'
-          : 'Read this aloud to everyone before passing the phone!',
+          ? t('group.wholesomeSpeech')
+          : t('group.readAloudSpeech'),
         'sm'
       )
     );
-    card.appendChild(el('h1', 'question-text', round.question.text));
+    const gqText = t(`groupQuestions.${round.question.id}`, null, round.question.text);
+    card.appendChild(el('h1', 'question-text', gqText));
 
     const stack = el('div', 'btn-stack');
     stack.style.width = '100%';
 
-    const startVoteBtn = el('button', 'btn btn--primary', 'Start Secret Voting →');
+    const startVoteBtn = el('button', 'btn btn--primary', t('group.startSecretVoting'));
     startVoteBtn.addEventListener('click', () => {
       sound.playPaper();
       store.beginCurrentRound();
     });
 
-    const skipBtn = el('button', 'btn btn--ink-ghost btn--sm', '🔀 Skip & Draw Another Question');
+    const skipBtn = el('button', 'btn btn--ink-ghost btn--sm', t('group.skipQuestion'));
     skipBtn.addEventListener('click', () => {
       sound.playClick();
       store.skipCurrentQuestion();
-      showToast('Swapped in a fresh question!');
+      showToast(t('group.swappedToast'));
     });
 
     stack.append(startVoteBtn, skipBtn);
     card.appendChild(stack);
   } else if (round.type === 'mystery_gift') {
     card.appendChild(
-      makeSantaStage('happy', 'Time to unwrap North Pole Mystery Gifts! Could be a miracle… or a potato.', 'sm')
+      makeSantaStage('happy', t('group.giftSpeech'), 'sm')
     );
-    card.appendChild(el('h1', 'question-text', '🎁 Mystery Gift Round'));
-    card.appendChild(el('p', 'text-muted', 'Every player picks one wrapped present. No rerolls!'));
-    const goBtn = el('button', 'btn btn--gold', 'Unwrap Presents →');
+    card.appendChild(el('h1', 'question-text', t('group.giftTitle')));
+    card.appendChild(el('p', 'text-muted', t('group.giftSub')));
+    const goBtn = el('button', 'btn btn--gold', t('group.unwrapBtn'));
     goBtn.addEventListener('click', () => {
       sound.playGift();
       store.beginCurrentRound();
@@ -518,11 +523,11 @@ function renderRoundIntro(state) {
     card.appendChild(goBtn);
   } else if (round.type === 'betrayal') {
     card.appendChild(
-      makeSantaStage('suspicious', 'Santa is about to make one lucky friend a VERY tempting offer…', 'sm')
+      makeSantaStage('suspicious', t('group.betrayalSpeech'), 'sm')
     );
-    card.appendChild(el('h1', 'question-text', '🗡️ Santa’s Betrayal Deal'));
-    card.appendChild(el('p', 'text-muted', 'Loyalty or 15 points off your record? Let’s see what friendship costs.'));
-    const goBtn = el('button', 'btn btn--burgundy', 'Reveal Who Gets the Deal →');
+    card.appendChild(el('h1', 'question-text', t('group.betrayalTitle')));
+    card.appendChild(el('p', 'text-muted', t('group.betrayalSub')));
+    const goBtn = el('button', 'btn btn--burgundy', t('group.revealDealBtn'));
     goBtn.addEventListener('click', () => {
       sound.playBetrayal();
       store.beginCurrentRound();
@@ -530,11 +535,11 @@ function renderRoundIntro(state) {
     card.appendChild(goBtn);
   } else if (round.type === 'defend') {
     card.appendChild(
-      makeSantaStage('verdict', 'Court is in session! One suspect gets 10 seconds to defend themselves.', 'sm')
+      makeSantaStage('verdict', t('group.defendSpeech'), 'sm')
     );
-    card.appendChild(el('h1', 'question-text', '⚖️ Defend Yourself!'));
-    card.appendChild(el('p', 'text-muted', 'Convince the group you’re innocent (-10 pts) or face the jury (+5 pts).'));
-    const goBtn = el('button', 'btn btn--primary', 'Call the Suspect →');
+    card.appendChild(el('h1', 'question-text', t('group.defendTitle')));
+    card.appendChild(el('p', 'text-muted', t('group.defendSub')));
+    const goBtn = el('button', 'btn btn--primary', t('group.callSuspectBtn'));
     goBtn.addEventListener('click', () => {
       sound.playStamp();
       store.beginCurrentRound();
@@ -554,14 +559,14 @@ function renderPassDevice(state) {
   const card = el('div', 'card card--burgundy privacy-card');
 
   card.appendChild(
-    el('div', 'dossier-tag dossier-tag--gold', `SECRET BALLOT · VOTER ${state.currentVoterIndex + 1}/${state.players.length}`)
+    el('div', 'dossier-tag dossier-tag--gold', t('group.secretBallot', { current: state.currentVoterIndex + 1, total: state.players.length }))
   );
   card.appendChild(makeAvatarBadge(voter.avatarId, 'xl'));
-  card.appendChild(el('p', 'privacy-sub', 'Pass the phone to'));
+  card.appendChild(el('p', 'privacy-sub', t('group.passPhoneTo')));
   card.appendChild(el('h1', 'privacy-player-name', voter.name));
-  card.appendChild(el('p', 'privacy-sub', 'No peeking! Previous votes are completely hidden.'));
+  card.appendChild(el('p', 'privacy-sub', t('group.noPeeking')));
 
-  const readyBtn = el('button', 'btn btn--gold', "I'm Ready — Show Ballot");
+  const readyBtn = el('button', 'btn btn--gold', t('group.readyBallotBtn'));
   readyBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.SECRET_VOTING);
@@ -581,8 +586,8 @@ function renderSecretVoting(state) {
   const card = el('div', 'card card--compact');
 
   const header = el('div', 'voting-header');
-  header.appendChild(el('div', 'voting-voter-chip', `Voting privately as ${voter.name}`));
-  header.appendChild(el('h1', 'voting-question', round.question.text));
+  header.appendChild(el('div', 'voting-voter-chip', t('group.votingAs', { name: voter.name })));
+  header.appendChild(el('h1', 'voting-question', t(`groupQuestions.${round.question.id}`, null, round.question.text)));
   card.appendChild(header);
 
   const grid = el('div', `vote-grid ${state.players.length > 4 ? 'vote-grid--many' : ''}`);
@@ -596,7 +601,7 @@ function renderSecretVoting(state) {
     btn.appendChild(makeAvatarBadge(candidate.avatarId));
     btn.appendChild(el('span', 'vote-option__name', candidate.name));
     if (candidate.id === voter.id) {
-      btn.appendChild(el('span', 'vote-option__self', '(You)'));
+      btn.appendChild(el('span', 'vote-option__self', t('group.selfTag')));
     }
 
     btn.addEventListener('click', () => {
@@ -624,21 +629,21 @@ function renderRevealCountdown() {
   const screen = el('section', 'screen');
   const card = el('div', 'card card--burgundy countdown-stage');
 
-  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', 'ALL VOTES LOCKED'));
-  const title = el('h1', 'title-display', 'Everyone Ready?');
+  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', t('group.allVotesLocked')));
+  const title = el('h1', 'title-display', t('group.everyoneReady'));
   title.style.fontSize = '1.8rem';
   card.appendChild(title);
 
   const numEl = el('div', 'countdown-num', '👀');
   card.appendChild(numEl);
 
-  const hint = el('p', 'privacy-sub', 'Put the phone where everyone can see — hit reveal!');
+  const hint = el('p', 'privacy-sub', t('group.revealHint'));
   card.appendChild(hint);
 
-  const revealBtn = el('button', 'btn btn--gold', 'Reveal Verdict! (3-2-1)');
+  const revealBtn = el('button', 'btn btn--gold', t('group.revealBtn'));
   revealBtn.addEventListener('click', () => {
     revealBtn.disabled = true;
-    revealBtn.textContent = 'Opening Case File…';
+    revealBtn.textContent = t('group.openingCase');
     const seq = ['3', '2', '1'];
     seq.forEach((digit, idx) => {
       scheduleTimer(() => {
@@ -687,7 +692,7 @@ function renderRoundVerdict(state) {
   const winnerNames = v.presentation.winners.map((w) => w.name).join(' & ');
   winnerWrap.appendChild(el('h1', 'verdict-winner__names', winnerNames || 'Everyone!'));
   winnerWrap.appendChild(
-    el('p', 'text-muted', `${v.tally.maxVotes} of ${v.tally.totalVoters} votes`)
+    el('p', 'text-muted', t('group.votesOfTotal', { max: v.tally.maxVotes, total: v.tally.totalVoters }))
   );
   card.appendChild(winnerWrap);
 
@@ -705,18 +710,18 @@ function renderRoundVerdict(state) {
 
     const row = el('div', 'vote-bar-row');
     const meta = el('div', 'vote-bar-meta');
-    meta.appendChild(el('span', '', `${p.name} (${d.votes} ${d.votes === 1 ? 'vote' : 'votes'})`));
+    meta.appendChild(el('span', '', `${p.name} (${d.votes} ${d.votes === 1 ? t('group.voteSingular') : t('group.votePlural')})`));
 
-    let deltaLabel = '0 pts';
+    let deltaLabel = t('group.ptsZero');
     let deltaClass = 'vote-bar-delta';
     if (d.immunityUsed) {
-      deltaLabel = '🎫 IMMUNE!';
+      deltaLabel = t('group.immuneLabel');
       deltaClass += ' vote-bar-delta--shield';
     } else if (d.appliedDelta > 0) {
-      deltaLabel = `+${d.appliedDelta} naughty`;
+      deltaLabel = `+${d.appliedDelta} ${t('card.naughty')}`;
       deltaClass += ' vote-bar-delta--bad';
     } else if (d.appliedDelta < 0) {
-      deltaLabel = `${d.appliedDelta} naughty`;
+      deltaLabel = `${d.appliedDelta} ${t('card.naughty')}`;
       deltaClass += ' vote-bar-delta--good';
     }
     meta.appendChild(el('span', deltaClass, deltaLabel));
@@ -739,7 +744,7 @@ function renderRoundVerdict(state) {
   const contBtn = el(
     'button',
     'btn btn--primary',
-    isLast ? 'Final Investigation Analysis →' : 'Continue to Next Round →'
+    isLast ? t('group.finalAnalysisBtn') : t('group.nextRoundBtn')
   );
   contBtn.style.marginTop = '16px';
   contBtn.addEventListener('click', () => {
@@ -767,20 +772,27 @@ function renderMysteryGift(state) {
   const card = el('div', 'card');
 
   card.appendChild(
-    el('div', 'dossier-tag dossier-tag--gold', `MYSTERY GIFT · PLAYER ${mg.currentPlayerIndex + 1}/${state.players.length}`)
+    el('div', 'dossier-tag dossier-tag--gold', t('group.mysteryGiftPlayer', { current: mg.currentPlayerIndex + 1, total: state.players.length }))
   );
 
   const head = el('div', 'verdict-winner');
   head.style.margin = '10px 0';
   head.appendChild(makeAvatarBadge(player.avatarId, 'lg'));
-  head.appendChild(el('h1', 'title-display', `${player.name}, Pick a Present!`));
+  head.appendChild(el('h1', 'title-display', t('group.pickPresent', { name: player.name })));
   card.appendChild(head);
 
   const existing = mg.outcomes[player.id];
 
   if (!existing) {
     const grid = el('div', 'gift-grid');
-    const labels = ['Red Box', 'Gold Box', 'Pine Box', 'Ribbon Box', 'Sparkle Box', 'Secret Box'];
+    const labels = [
+      t('giftBoxes.0', null, 'Red Box'),
+      t('giftBoxes.1', null, 'Gold Box'),
+      t('giftBoxes.2', null, 'Pine Box'),
+      t('giftBoxes.3', null, 'Ribbon Box'),
+      t('giftBoxes.4', null, 'Sparkle Box'),
+      t('giftBoxes.5', null, 'Secret Box'),
+    ];
     const emojis = ['🎁', '🎀', '🎄', '📦', '✨', '🧦'];
 
     labels.forEach((lbl, idx) => {
@@ -806,9 +818,9 @@ function renderMysteryGift(state) {
     const rev = el('div', 'gift-reveal-card');
     rev.appendChild(el('div', '', gift.emoji));
     rev.firstChild.style.fontSize = '3.1rem';
-    rev.appendChild(el('div', 'rubber-stamp anim-stamp rubber-stamp--gold', gift.badge));
-    rev.appendChild(el('h2', 'title-display', gift.name));
-    rev.appendChild(el('p', 'text-muted', gift.description));
+    rev.appendChild(el('div', 'rubber-stamp anim-stamp rubber-stamp--gold', t(`gifts.${gift.id}.badge`, null, gift.badge)));
+    rev.appendChild(el('h2', 'title-display', t(`gifts.${gift.id}.name`, null, gift.name)));
+    rev.appendChild(el('p', 'text-muted', t(`gifts.${gift.id}.description`, null, gift.description)));
     card.appendChild(rev);
 
     const santaBox = makeSantaStage(gift.santaMood, null, 'sm');
@@ -819,7 +831,7 @@ function renderMysteryGift(state) {
     const nextBtn = el(
       'button',
       'btn btn--primary',
-      isLastPlayer ? 'Continue to Round 5 →' : `Next Player: ${state.players[mg.currentPlayerIndex + 1].name} →`
+      isLastPlayer ? t('group.nextRoundBtn') : t('group.nextPlayerBtn', { name: state.players[mg.currentPlayerIndex + 1].name })
     );
     nextBtn.style.marginTop = '14px';
     nextBtn.addEventListener('click', () => {
@@ -844,13 +856,13 @@ function renderBetrayal(state) {
 
   if (bs.step === 'pass') {
     const card = el('div', 'card card--burgundy privacy-card');
-    card.appendChild(el('div', 'dossier-tag dossier-tag--gold', 'CLASSIFIED OFFER'));
+    card.appendChild(el('div', 'dossier-tag dossier-tag--gold', t('group.classifiedOffer')));
     card.appendChild(makeAvatarBadge(actor.avatarId, 'xl'));
-    card.appendChild(el('p', 'privacy-sub', 'Pass the phone privately to'));
+    card.appendChild(el('p', 'privacy-sub', t('group.passPrivatelyTo')));
     card.appendChild(el('h1', 'privacy-player-name', actor.name));
-    card.appendChild(el('p', 'privacy-sub', 'Santa wants to make you a secret deal…'));
+    card.appendChild(el('p', 'privacy-sub', t('group.santaDealHint')));
 
-    const btn = el('button', 'btn btn--gold', 'Open Santa’s Offer');
+    const btn = el('button', 'btn btn--gold', t('group.openOfferBtn'));
     btn.addEventListener('click', () => {
       sound.playBetrayal();
       store.setBetrayalStep('offer');
@@ -862,11 +874,11 @@ function renderBetrayal(state) {
 
   if (bs.step === 'offer') {
     const card = el('div', 'card');
-    card.appendChild(el('div', 'dossier-tag', 'SANTA’S SECRET DEAL'));
+    card.appendChild(el('div', 'dossier-tag', t('group.secretDealBadge')));
     card.appendChild(
       makeSantaStage(
         'suspicious',
-        `"${actor.name}, you can remove 15 naughty points from your record. However, another friend must receive them."`,
+        t('group.betrayOfferSpeech', { actor: actor.name }),
         'sm'
       )
     );
@@ -874,13 +886,13 @@ function renderBetrayal(state) {
     const stack = el('div', 'btn-stack');
     stack.style.marginTop = '14px';
 
-    const loyalBtn = el('button', 'btn btn--pine', '🛡️ Stay Loyal (-5 pts for you)');
+    const loyalBtn = el('button', 'btn btn--pine', t('group.stayLoyalBtn'));
     loyalBtn.addEventListener('click', () => {
       sound.playBells();
       store.resolveBetrayalStayLoyal();
     });
 
-    const betrayBtn = el('button', 'btn btn--primary', '🗡️ Betray a Friend (Transfer 15 pts)');
+    const betrayBtn = el('button', 'btn btn--primary', t('group.betrayBtn'));
     betrayBtn.addEventListener('click', () => {
       sound.playBetrayal();
       store.setBetrayalStep('choose_target');
@@ -894,8 +906,8 @@ function renderBetrayal(state) {
 
   if (bs.step === 'choose_target') {
     const card = el('div', 'card');
-    card.appendChild(el('div', 'dossier-tag', 'CHOOSE YOUR VICTIM'));
-    const h1 = el('h1', 'title-display', 'Who takes your 15 naughty points?');
+    card.appendChild(el('div', 'dossier-tag', t('group.chooseVictimBadge')));
+    const h1 = el('h1', 'title-display', t('group.whoTakesPoints'));
     h1.style.margin = '8px 0 12px';
     h1.style.fontSize = '1.45rem';
     card.appendChild(h1);
@@ -916,7 +928,7 @@ function renderBetrayal(state) {
       });
     card.appendChild(grid);
 
-    const cancelBtn = el('button', 'btn btn--cream btn--sm', '← Wait, Go Back');
+    const cancelBtn = el('button', 'btn btn--cream btn--sm', t('group.waitGoBack'));
     cancelBtn.style.marginTop = '12px';
     cancelBtn.addEventListener('click', () => {
       sound.playClick();
@@ -934,7 +946,7 @@ function renderBetrayal(state) {
     el(
       'div',
       `rubber-stamp anim-stamp ${isBetrayal ? '' : 'rubber-stamp--pine'}`,
-      isBetrayal ? 'BETRAYAL CONFIRMED' : 'LOYALTY CONFIRMED'
+      isBetrayal ? t('group.betrayalConfirmed') : t('group.loyaltyConfirmed')
     )
   );
   card.appendChild(makeSantaStage(isBetrayal ? 'shocked' : 'happy', bs.resultText, 'sm'));
@@ -942,7 +954,7 @@ function renderBetrayal(state) {
     card.appendChild(el('p', 'privacy-sub', bs.cappedNote));
   }
 
-  const nextBtn = el('button', 'btn btn--gold', 'Continue to Round 8 →');
+  const nextBtn = el('button', 'btn btn--gold', t('group.nextRoundBtn'));
   nextBtn.addEventListener('click', () => {
     sound.playClick();
     store.advanceToNextRound();
@@ -962,14 +974,14 @@ function renderDefendYourself(state) {
   const screen = el('section', 'screen');
   const card = el('div', 'card question-card');
 
-  card.appendChild(el('div', 'dossier-tag', 'NORTH POLE TRIBUNAL'));
+  card.appendChild(el('div', 'dossier-tag', t('group.tribunalBadge')));
   card.appendChild(makeAvatarBadge(player.avatarId, 'lg'));
-  card.appendChild(el('h1', 'title-display', `${player.name}, Defend Yourself!`));
-  card.appendChild(el('p', 'santa-speech', `Accusation: "${ds.accusation}"`));
+  card.appendChild(el('h1', 'title-display', t('group.defendYourselfTitle', { name: player.name })));
+  card.appendChild(el('p', 'santa-speech', t('group.accusationPrefix', { text: ds.accusation })));
 
   if (ds.step === 'ready') {
-    card.appendChild(el('p', 'text-muted', 'You have 10 seconds to convince your friends you’re innocent.'));
-    const startBtn = el('button', 'btn btn--primary', '⏱️ I’m Ready — Start 10s Timer');
+    card.appendChild(el('p', 'text-muted', t('group.tenSecHint')));
+    const startBtn = el('button', 'btn btn--primary', t('group.startTimerBtn'));
     startBtn.addEventListener('click', () => {
       sound.playTick();
       store.setDefendStep('speaking');
@@ -978,7 +990,7 @@ function renderDefendYourself(state) {
   } else if (ds.step === 'speaking') {
     const ring = el('div', 'timer-ring', '10');
     card.appendChild(ring);
-    card.appendChild(el('p', 'text-muted', 'Talk fast! The jury is listening…'));
+    card.appendChild(el('p', 'text-muted', t('group.talkFastHint')));
 
     let remaining = 10;
     const tick = () => {
@@ -996,7 +1008,7 @@ function renderDefendYourself(state) {
     };
     scheduleTimer(tick, 1000);
 
-    const doneEarly = el('button', 'btn btn--cream btn--sm', 'Done Speaking → Group Vote');
+    const doneEarly = el('button', 'btn btn--cream btn--sm', t('group.doneSpeakingBtn'));
     doneEarly.addEventListener('click', () => {
       clearTimers();
       sound.playClick();
@@ -1004,17 +1016,17 @@ function renderDefendYourself(state) {
     });
     card.appendChild(doneEarly);
   } else if (ds.step === 'vote') {
-    card.appendChild(el('p', 'text-muted', 'Time’s up! Group, what is your verdict?'));
+    card.appendChild(el('p', 'text-muted', t('group.timesUpHint')));
     const row = el('div', 'btn-row');
     row.style.width = '100%';
 
-    const forgiveBtn = el('button', 'btn btn--pine', '😇 Forgiven (-10 pts)');
+    const forgiveBtn = el('button', 'btn btn--pine', t('group.forgivenBtn'));
     forgiveBtn.addEventListener('click', () => {
       sound.playBells();
       store.resolveDefendVerdict('forgiven');
     });
 
-    const guiltyBtn = el('button', 'btn btn--primary', '🚨 Guilty (+5 pts)');
+    const guiltyBtn = el('button', 'btn btn--primary', t('group.guiltyBtn'));
     guiltyBtn.addEventListener('click', () => {
       sound.playStamp();
       store.resolveDefendVerdict('guilty');
@@ -1028,12 +1040,12 @@ function renderDefendYourself(state) {
       el(
         'div',
         `rubber-stamp anim-stamp ${isForgiven ? 'rubber-stamp--pine' : ''}`,
-        isForgiven ? 'CASE DISMISSED' : 'GUILTY AS CHARGED'
+        isForgiven ? t('group.caseDismissed') : t('group.guiltyAsCharged')
       )
     );
     card.appendChild(makeSantaStage(isForgiven ? 'happy' : 'laughing', ds.reactionText, 'sm'));
 
-    const nextBtn = el('button', 'btn btn--primary', 'Final Round: Wholesome Finale →');
+    const nextBtn = el('button', 'btn btn--primary', t('group.finalRoundBtn'));
     nextBtn.addEventListener('click', () => {
       sound.playClick();
       store.advanceToNextRound();
@@ -1049,8 +1061,8 @@ function renderFinalAnalysis() {
   const screen = el('section', 'screen');
   const card = el('div', 'card card--burgundy');
 
-  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', 'COMPILING 2026 DOSSIER'));
-  const h1 = el('h1', 'title-display', 'Finalizing Naughty List…');
+  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', t('group.compilingBadge')));
+  const h1 = el('h1', 'title-display', t('group.finalizingTitle'));
   h1.style.margin = '8px 0 12px';
   h1.style.fontSize = '1.6rem';
   card.appendChild(h1);
@@ -1060,8 +1072,9 @@ function renderFinalAnalysis() {
   const log = el('div', 'analysis-log');
   log.style.marginTop = '12px';
 
-  const lineEls = ANALYSIS_LINES.map((text) => {
-    const line = el('div', 'analysis-line', `▸ ${text}`);
+  const lineEls = ANALYSIS_LINES.map((text, idx) => {
+    const localized = t(`analysisLines.${idx}`, null, text);
+    const line = el('div', 'analysis-line', `▸ ${localized}`);
     log.appendChild(line);
     return line;
   });
@@ -1080,7 +1093,7 @@ function renderFinalAnalysis() {
     store.goTo(SCREENS.GROUP_RESULTS);
   }, ANALYSIS_LINES.length * 650 + 500);
 
-  const skipBtn = el('button', 'btn btn--ghost btn--sm', 'Skip Analysis →');
+  const skipBtn = el('button', 'btn btn--ghost btn--sm', t('group.skipAnalysisBtn'));
   skipBtn.style.marginTop = '14px';
   skipBtn.addEventListener('click', () => {
     clearTimers();
@@ -1101,15 +1114,15 @@ function renderGroupResults(state) {
   const card = el('div', 'card');
 
   const header = el('div', 'report-header');
-  header.appendChild(el('div', 'report-bureau', `${EDITION_CONFIG.bureauTitle} · CHRISTMAS ${EDITION_CONFIG.year}`));
-  header.appendChild(el('h1', 'report-title', EDITION_CONFIG.reportSubtitle));
+  header.appendChild(el('div', 'report-bureau', t('card.bureauYear', { year: EDITION_CONFIG.year })));
+  header.appendChild(el('h1', 'report-title', t('card.officialReport')));
   card.appendChild(header);
 
   // Santa Group Roast
   const roast = el('div', 'roast-box');
   roast.style.margin = '14px 0';
-  roast.appendChild(el('div', 'roast-box__label', "SANTA'S GROUP ROAST"));
-  roast.appendChild(el('p', '', `"${report.groupRoast}"`));
+  roast.appendChild(el('div', 'roast-box__label', t('card.santasRoast')));
+  roast.appendChild(el('p', '', `"${resolveGroupRoast(report)}"`));
   card.appendChild(roast);
 
   // Rankings List
@@ -1122,12 +1135,13 @@ function renderGroupResults(state) {
 
     const info = el('div', 'ranking-card__info');
     info.appendChild(el('div', 'ranking-card__name', entry.player.name));
-    info.appendChild(el('div', 'ranking-card__title', `${entry.personality.emoji} ${entry.personality.title}`));
+    const grpPTitle = t(`personalities.${entry.personality.title}`, null, entry.personality.title);
+    info.appendChild(el('div', 'ranking-card__title', `${entry.personality.emoji} ${grpPTitle}`));
     top.appendChild(info);
 
     const scoreBox = el('div', 'ranking-card__score');
     scoreBox.appendChild(el('div', 'ranking-card__pct', `${entry.naughty}%`));
-    scoreBox.appendChild(el('div', 'ranking-card__subpct', `${entry.nice}% Nice`));
+    scoreBox.appendChild(el('div', 'ranking-card__subpct', t('group.nicePct', { nice: entry.nice })));
     top.appendChild(scoreBox);
 
     item.appendChild(top);
@@ -1138,61 +1152,63 @@ function renderGroupResults(state) {
     meter.appendChild(fill);
     item.appendChild(meter);
 
-    item.appendChild(el('div', 'award-pill', `${entry.award.emoji} ${entry.award.title}`));
-    item.appendChild(el('p', 'ranking-card__blurb', entry.blurb));
+    const awardTitle = t(`awards.${entry.award.id}.title`, null, entry.award.title);
+    const awardBlurb = resolveBlurb(entry);
+    item.appendChild(el('div', 'award-pill', `${entry.award.emoji} ${awardTitle}`));
+    item.appendChild(el('p', 'ranking-card__blurb', awardBlurb));
 
     list.appendChild(item);
   });
   card.appendChild(list);
 
   // Warm Christmas Closing
-  const closing = el('p', 'hand-note text-center', report.closingMessage);
+  const closing = el('p', 'hand-note text-center', resolveClosingMessage(report));
   closing.style.margin = '16px 0';
   card.appendChild(closing);
 
   // Action Buttons
   const actions = el('div', 'btn-stack');
 
-  const dlBtn = el('button', 'btn btn--primary', '📸 Download Group Story Card (PNG)');
+  const dlBtn = el('button', 'btn btn--primary', t('final.downloadStory'));
   dlBtn.addEventListener('click', async () => {
     sound.playClick();
     dlBtn.disabled = true;
-    dlBtn.textContent = 'Rendering 1080×1920 Card…';
+    dlBtn.textContent = t('final.renderingStory');
     try {
       const canvas = await renderGroupStoryCard(report);
       downloadCanvasPng(canvas, 'exposed-christmas-2026-group.png');
     } finally {
       dlBtn.disabled = false;
-      dlBtn.textContent = '📸 Download Group Story Card (PNG)';
+      dlBtn.textContent = t('final.downloadStory');
     }
   });
 
-  const shareBtn = el('button', 'btn btn--gold', '🚀 Share Results & Preview Card');
+  const shareBtn = el('button', 'btn btn--gold', t('group.sharePreviewBtn'));
   shareBtn.addEventListener('click', () => {
     sound.playClick();
     store.openShareScreen({ type: 'group' });
   });
 
-  const certBtn = el('button', 'btn btn--pine', '📜 View Individual Certificates');
+  const certBtn = el('button', 'btn btn--pine', t('group.viewCertsBtn'));
   certBtn.addEventListener('click', () => {
     sound.playPaper();
     store.openIndividualCertificate(report.rankings[0].player.id);
   });
 
   const row = el('div', 'btn-row');
-  const replayBtn = el('button', 'btn btn--cream btn--sm', '🔁 Play Again');
+  const replayBtn = el('button', 'btn btn--cream btn--sm', t('final.playAgain'));
   replayBtn.addEventListener('click', () => {
     sound.playClick();
     store.replayWithSamePlayers();
   });
-  const newGrpBtn = el('button', 'btn btn--cream btn--sm', '👥 New Group');
+  const newGrpBtn = el('button', 'btn btn--cream btn--sm', t('group.newGroupBtn'));
   newGrpBtn.addEventListener('click', () => {
     sound.playClick();
     store.startNewGroup();
   });
   row.append(replayBtn, newGrpBtn);
 
-  const homeBtn = el('button', 'btn btn--ink-ghost btn--sm', '🏠 Return Home');
+  const homeBtn = el('button', 'btn btn--ink-ghost btn--sm', t('solo.returnHomeBtn'));
   homeBtn.addEventListener('click', () => {
     sound.playClick();
     store.resetToHome({ clearStorage: true });
@@ -1215,7 +1231,7 @@ function renderIndividualCert(state) {
   const screen = el('section', 'screen screen--top');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag', 'INDIVIDUAL CERTIFICATES'));
+  card.appendChild(el('div', 'dossier-tag', t('cert.tag')));
 
   // Player Switcher Pills
   const tabs = el('div', 'question-badge-row');
@@ -1241,49 +1257,60 @@ function renderIndividualCert(state) {
   const top = el('div', 'verdict-winner');
   top.appendChild(makeAvatarBadge(selectedEntry.player.avatarId, 'xl'));
   top.appendChild(el('h1', 'title-display', selectedEntry.player.name));
-  top.appendChild(el('div', 'award-pill', `${selectedEntry.award.emoji} ${selectedEntry.award.title}`));
+  const certAwardTitle = t(`awards.${selectedEntry.award.id}.title`, null, selectedEntry.award.title);
+  top.appendChild(el('div', 'award-pill', `${selectedEntry.award.emoji} ${certAwardTitle}`));
   top.appendChild(
     el(
       'div',
       'rubber-stamp anim-stamp',
-      `${selectedEntry.naughty}% NAUGHTY · ${selectedEntry.nice}% NICE`
+      t('cert.naughtyNice', { naughty: selectedEntry.naughty, nice: selectedEntry.nice })
     )
   );
   dossier.appendChild(top);
 
-  dossier.appendChild(
-    el('p', 'text-center title-display', `${selectedEntry.personality.emoji} ${selectedEntry.personality.title}`)
+  const certPTitle = t(
+    `personalities.${selectedEntry.personality.title}`,
+    null,
+    selectedEntry.personality.title
   );
-  dossier.appendChild(el('p', 'text-center text-muted', `"${selectedEntry.blurb}"`));
+  const certReward = t(
+    `rewards.${selectedEntry.personality.reward}`,
+    null,
+    selectedEntry.personality.reward
+  );
   dossier.appendChild(
-    el('p', 'text-center hand-note', `Christmas Reward: ${selectedEntry.personality.reward}`)
+    el('p', 'text-center title-display', `${selectedEntry.personality.emoji} ${certPTitle}`)
+  );
+  dossier.appendChild(el('p', 'text-center text-muted', `"${resolveBlurb(selectedEntry)}"`));
+  dossier.appendChild(
+    el('p', 'text-center hand-note', t('cert.reward', { reward: certReward }))
   );
   card.appendChild(dossier);
 
   const actions = el('div', 'btn-stack');
   actions.style.marginTop = '14px';
 
-  const dlBtn = el('button', 'btn btn--primary', '⬇️ Download Certificate PNG (1080×1350)');
+  const dlBtn = el('button', 'btn btn--primary', t('cert.downloadPng'));
   dlBtn.addEventListener('click', async () => {
     sound.playClick();
     const canvas = await renderIndividualCertificate(selectedEntry);
     downloadCanvasPng(canvas, `exposed-certificate-${selectedEntry.player.name.toLowerCase().replace(/\s+/g, '-')}.png`);
   });
 
-  const shareBtn = el('button', 'btn btn--gold', '🚀 Share This Certificate');
+  const shareBtn = el('button', 'btn btn--gold', t('cert.shareCert'));
   shareBtn.addEventListener('click', () => {
     sound.playClick();
     store.openShareScreen({ type: 'individual', playerId: selectedEntry.player.id });
   });
 
-  const challengeBtn = el('button', 'btn btn--cream btn--sm', '🔗 Copy Personal Challenge Link');
+  const challengeBtn = el('button', 'btn btn--cream btn--sm', t('cert.copyChallenge'));
   challengeBtn.addEventListener('click', () => {
     sound.playClick();
     const link = buildChallengeUrl(selectedEntry.player.name, selectedEntry.naughty);
-    copyToClipboard(link, 'Challenge link copied!');
+    copyToClipboard(link, t('cert.challengeCopied'));
   });
 
-  const backBtn = el('button', 'btn btn--ink-ghost btn--sm', '← Back to Group Report');
+  const backBtn = el('button', 'btn btn--ink-ghost btn--sm', t('cert.backToReport'));
   backBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.GROUP_RESULTS);
@@ -1301,8 +1328,8 @@ function renderShareResults(state) {
   const screen = el('section', 'screen screen--top');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', 'SHAREABLE SOCIAL CARD'));
-  const h1 = el('h1', 'title-display', 'Preview & Share');
+  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', t('share.tag')));
+  const h1 = el('h1', 'title-display', t('share.title'));
   h1.style.margin = '8px 0 12px';
   h1.style.fontSize = '1.55rem';
   card.appendChild(h1);
@@ -1310,7 +1337,7 @@ function renderShareResults(state) {
   const previewWrap = el('div', 'share-preview-wrap');
   const previewImg = el('img', 'share-preview-img');
   previewImg.alt = 'Shareable EXPOSED Christmas result card preview';
-  const loadingMsg = el('p', '', 'Generating high-res PNG card…');
+  const loadingMsg = el('p', '', t('share.generating'));
   loadingMsg.style.color = '#FFF4DC';
   previewWrap.appendChild(loadingMsg);
   card.appendChild(previewWrap);
@@ -1332,7 +1359,13 @@ function renderShareResults(state) {
         renderedCanvas = await renderIndividualCertificate(entry);
         filename = `exposed-cert-${entry.player.name.toLowerCase().replace(/\s+/g, '-')}.png`;
         shareUrl = buildChallengeUrl(entry.player.name, entry.naughty);
-        caption = `Santa rated ${entry.player.name} ${entry.naughty}% Naughty (${entry.award.title}) 🎅🚨 Beat it at ${shareUrl}`;
+        const indAwardTitle = t(`awards.${entry.award.id}.title`, null, entry.award.title);
+        caption = t('share.indCaption', {
+          name: entry.player.name,
+          naughty: entry.naughty,
+          award: indAwardTitle,
+          url: shareUrl,
+        });
       } else if (ctx.type === 'solo' && state.solo) {
         const res = computeSoloResults(state.solo);
         renderedCanvas = await renderSoloChallengeCard(res);
@@ -1347,21 +1380,21 @@ function renderShareResults(state) {
         previewWrap.appendChild(previewImg);
       }
     } catch {
-      loadingMsg.textContent = 'Could not render preview. Try again.';
+      loadingMsg.textContent = t('share.renderError');
     }
   })();
 
   const actions = el('div', 'btn-stack');
   actions.style.marginTop = '14px';
 
-  const dlBtn = el('button', 'btn btn--primary', '⬇️ Download PNG');
+  const dlBtn = el('button', 'btn btn--primary', t('share.downloadPng'));
   dlBtn.addEventListener('click', () => {
     if (!renderedCanvas) return;
     sound.playClick();
     downloadCanvasPng(renderedCanvas, filename);
   });
 
-  const nativeBtn = el('button', 'btn btn--gold', '📲 Share Image / Story');
+  const nativeBtn = el('button', 'btn btn--gold', t('share.shareImage'));
   nativeBtn.addEventListener('click', () => {
     if (!renderedCanvas) return;
     sound.playClick();
@@ -1373,26 +1406,26 @@ function renderShareResults(state) {
     });
   });
 
-  const waBtn = el('button', 'btn btn--pine', '💬 Share on WhatsApp');
+  const waBtn = el('button', 'btn btn--pine', t('share.shareWhatsapp'));
   waBtn.addEventListener('click', () => {
     sound.playClick();
     shareViaWhatsApp(caption, '');
   });
 
   const row = el('div', 'btn-row');
-  const copyLinkBtn = el('button', 'btn btn--cream btn--sm', '🔗 Copy Link');
+  const copyLinkBtn = el('button', 'btn btn--cream btn--sm', t('share.copyLink'));
   copyLinkBtn.addEventListener('click', () => {
     sound.playClick();
-    copyToClipboard(shareUrl, 'Link copied!');
+    copyToClipboard(shareUrl, t('share.linkCopied'));
   });
-  const copyCapBtn = el('button', 'btn btn--cream btn--sm', '📋 Copy Caption');
+  const copyCapBtn = el('button', 'btn btn--cream btn--sm', t('share.copyCaption'));
   copyCapBtn.addEventListener('click', () => {
     sound.playClick();
-    copyToClipboard(caption, 'Caption copied!');
+    copyToClipboard(caption, t('share.captionCopied'));
   });
   row.append(copyLinkBtn, copyCapBtn);
 
-  const backBtn = el('button', 'btn btn--ink-ghost btn--sm', '← Back to Results');
+  const backBtn = el('button', 'btn btn--ink-ghost btn--sm', t('share.backToResults'));
   backBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(ctx.type === 'solo' ? SCREENS.SOLO_RESULTS : SCREENS.GROUP_RESULTS);
@@ -1544,7 +1577,8 @@ function renderSoloResults(state) {
       t('solo.scoreStamp', { naughty: res.naughty, nice: res.nice })
     )
   );
-  scoreWrap.appendChild(el('h2', 'title-display', `${res.personality.emoji} ${res.personality.title}`));
+  const pTitle = t(`personalities.${res.personality.title}`, null, res.personality.title);
+  scoreWrap.appendChild(el('h2', 'title-display', `${res.personality.emoji} ${pTitle}`));
   scoreWrap.appendChild(el('p', 'hand-note', t('solo.rewardLabel', { reward: res.personality.reward })));
   card.appendChild(scoreWrap);
 

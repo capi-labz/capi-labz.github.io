@@ -41,33 +41,32 @@
     <div id="confetti-layer" class="confetti-layer"></div>
   </div>
 
+  <!-- Fixed Side Back-to-Home Button -->
+  <a href="../" class="home-back-btn" id="btn-back-homepage" aria-label="Back to CAPI Labz homepage" title="Back to Home Page">
+    <svg class="home-back-btn__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M19 12H5M12 19l-7-7 7-7" />
+    </svg>
+    <span class="home-back-btn__label" data-i18n="nav.backHome">Home</span>
+  </a>
+
   <!-- App Shell -->
   <div id="app" class="app-shell">
     <!-- Persistent Top Bar -->
     <header class="top-bar" id="top-bar">
-      <div class="top-bar__left">
-        <a href="../" class="home-back-btn" id="btn-back-homepage" aria-label="Back to CAPI Labz homepage" title="Back to Home Page">
-          <svg class="home-back-btn__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          <span class="home-back-btn__label" data-i18n="nav.backHome">Home</span>
-        </a>
-
-        <button type="button" class="brand-chip" id="btn-home-brand" aria-label="EXPOSED by CAPI — Return to home">
-          <img
-            src="./assets/branding/capi-christmas-icon.png"
-            alt="CAPI"
-            class="brand-chip__icon"
-            width="28"
-            height="28"
-          />
-          <span class="brand-chip__text">
-            <span class="brand-chip__capi">CAPI</span>
-            <span class="brand-chip__dot" aria-hidden="true">·</span>
-            <span class="brand-chip__game">EXPOSED.</span>
-          </span>
-        </button>
-      </div>
+      <button type="button" class="brand-chip" id="btn-home-brand" aria-label="EXPOSED by CAPI — Return to home">
+        <img
+          src="./assets/branding/capi-christmas-icon.png"
+          alt="CAPI"
+          class="brand-chip__icon"
+          width="28"
+          height="28"
+        />
+        <span class="brand-chip__text">
+          <span class="brand-chip__capi">CAPI</span>
+          <span class="brand-chip__dot" aria-hidden="true">·</span>
+          <span class="brand-chip__game">EXPOSED.</span>
+        </span>
+      </button>
 
       <div class="top-bar__center" id="top-bar-status" aria-live="polite"></div>
 

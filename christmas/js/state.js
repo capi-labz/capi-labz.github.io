@@ -10,6 +10,7 @@ import { tallySecretBallots, buildVerdictPresentation } from './voting.js';
 import { buildFinalGroupReport } from './awards.js';
 import { rollMysteryGift } from '../data/gifts.js';
 import { BETRAYAL_COPY, DEFEND_COPY, formatTemplate, pickRandom } from '../data/reactions.js';
+import { t, getLang } from './i18n.js';
 import { createSoloSession, parseChallengeParams } from './solo.js';
 import { saveSessionState, loadSessionState, clearSessionState } from './storage.js';
 
@@ -322,7 +323,11 @@ class GameStore {
           p.awardEvidence[key] = (p.awardEvidence[key] || 0) + 1;
         }
         if (round.question.recordBlurb) {
-          p.highlights.push(round.question.recordBlurb);
+          p.highlights.push({
+            type: 'question',
+            id: round.question.id,
+            text: round.question.recordBlurb,
+          });
         }
       });
 
@@ -422,7 +427,10 @@ class GameStore {
       const before = actor.naughtyScore;
       actor.naughtyScore = clampScore(before + EDITION_CONFIG.scoring.betrayalLoyaltyBonus);
       actor.stayedLoyal = true;
-      actor.highlights.push('Turned down Santa’s betrayal deal out of pure loyalty.');
+      actor.highlights.push({
+        type: 'loyalDeal',
+        text: 'Turned down Santa’s betrayal deal out of pure loyalty.',
+      });
       actor.scoreHistory.push({
         round: round.number,
         delta: actor.naughtyScore - before,
@@ -433,7 +441,8 @@ class GameStore {
 
     bs.choice = 'loyal';
     bs.step = 'result';
-    bs.resultText = formatTemplate(pickRandom(BETRAYAL_COPY.loyalReactions), { actor: actor.name });
+    const loyalPool = getLang() === 'si' ? t('reactions.loyal', null, BETRAYAL_COPY.loyalReactions) : BETRAYAL_COPY.loyalReactions;
+    bs.resultText = formatTemplate(pickRandom(Array.isArray(loyalPool) ? loyalPool : BETRAYAL_COPY.loyalReactions), { actor: actor.name });
     bs.cappedNote = '';
     this.notify();
   }
@@ -455,7 +464,12 @@ class GameStore {
       target.naughtyScore = transferInfo.targetAfter;
       actor.betrayedSomeone = true;
       target.wasBetrayed = true;
-      actor.highlights.push(`Sacrificed ${target.name} in Santa’s Deal for ${transferInfo.actualTransfer} points.`);
+      actor.highlights.push({
+        type: 'sacrificedDeal',
+        target: target.name,
+        amount: transferInfo.actualTransfer,
+        text: `Sacrificed ${target.name} in Santa’s Deal for ${transferInfo.actualTransfer} points.`,
+      });
       actor.scoreHistory.push({
         round: round.number,
         delta: -transferInfo.actualTransfer,
@@ -472,12 +486,13 @@ class GameStore {
     bs.choice = 'betray';
     bs.targetId = target.id;
     bs.step = 'result';
-    bs.resultText = formatTemplate(pickRandom(BETRAYAL_COPY.betrayReactions), {
+    const betrayPool = getLang() === 'si' ? t('reactions.betray', null, BETRAYAL_COPY.betrayReactions) : BETRAYAL_COPY.betrayReactions;
+    bs.resultText = formatTemplate(pickRandom(Array.isArray(betrayPool) ? betrayPool : BETRAYAL_COPY.betrayReactions), {
       actor: actor.name,
       target: target.name,
       amount: transferInfo.actualTransfer,
     });
-    bs.cappedNote = transferInfo.wasCapped ? BETRAYAL_COPY.cappedNote : '';
+    bs.cappedNote = transferInfo.wasCapped ? t('reactions.cappedNote', null, BETRAYAL_COPY.cappedNote) : '';
     this.notify();
   }
 
@@ -513,8 +528,14 @@ class GameStore {
 
     ds.verdict = verdict;
     ds.step = 'result';
+    const defPool =
+      getLang() === 'si'
+        ? t(verdict === 'forgiven' ? 'reactions.defendForgiven' : 'reactions.defendGuilty')
+        : verdict === 'forgiven'
+          ? DEFEND_COPY.forgiven
+          : DEFEND_COPY.guilty;
     ds.reactionText = formatTemplate(
-      pickRandom(verdict === 'forgiven' ? DEFEND_COPY.forgiven : DEFEND_COPY.guilty),
+      pickRandom(Array.isArray(defPool) ? defPool : verdict === 'forgiven' ? DEFEND_COPY.forgiven : DEFEND_COPY.guilty),
       { player: player.name }
     );
     this.notify();

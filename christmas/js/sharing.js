@@ -6,6 +6,7 @@
 
 import { EDITION_CONFIG } from './config.js';
 import { showToast } from './animations.js';
+import { t } from './i18n.js';
 
 export function canvasToBlob(canvas) {
   return new Promise((resolve) => {
@@ -21,7 +22,7 @@ export function downloadCanvasPng(canvas, filename) {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  showToast('PNG card saved! Ready to share 🎄');
+  showToast(t('share.pngSaved', null, 'PNG card saved! Ready to share 🎄'));
 }
 
 export async function shareCanvasFile(canvas, { filename, title, text, url }) {
@@ -107,14 +108,14 @@ export function openImagePreviewDialog(canvas, filename, captionText) {
   const dlBtn = document.createElement('button');
   dlBtn.type = 'button';
   dlBtn.className = 'btn btn--primary';
-  dlBtn.textContent = '⬇️ Download PNG';
+  dlBtn.textContent = t('share.downloadPng', null, '⬇️ Download PNG');
   dlBtn.addEventListener('click', () => downloadCanvasPng(canvas, filename));
 
   const copyBtn = document.createElement('button');
   copyBtn.type = 'button';
   copyBtn.className = 'btn btn--cream btn--sm';
-  copyBtn.textContent = '📋 Copy Caption';
-  copyBtn.addEventListener('click', () => copyToClipboard(captionText, 'Caption copied!'));
+  copyBtn.textContent = t('share.copyCaption', null, '📋 Copy Caption');
+  copyBtn.addEventListener('click', () => copyToClipboard(captionText, t('share.captionCopied', null, 'Caption copied!')));
 
   actionsEl.append(dlBtn, copyBtn);
   dialog.showModal();
