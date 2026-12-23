@@ -11,6 +11,7 @@ import { generatePlayerId, validateDraftPlayers, sanitizeDisplayName } from './p
 import { ANALYSIS_LINES } from '../data/reactions.js';
 import { computeSoloResults, buildChallengeUrl } from './solo.js';
 import { sound } from './audio.js';
+import { t } from './i18n.js';
 import { launchConfetti, showToast, showConfirmDialog } from './animations.js';
 import {
   renderGroupStoryCard,
@@ -118,8 +119,8 @@ function renderLanding(state) {
   // Optional Session Recovery Banner
   if (store.hasRecoverableGame()) {
     const resume = el('div', 'resume-banner');
-    const txt = el('div', 'resume-banner__text', 'Unfinished Christmas case file found in this tab.');
-    const btn = el('button', 'btn btn--gold btn--sm', 'Resume');
+    const txt = el('div', 'resume-banner__text', t('landing.resumeBanner'));
+    const btn = el('button', 'btn btn--gold btn--sm', t('landing.resumeBtn'));
     btn.style.width = 'auto';
     btn.addEventListener('click', () => {
       sound.playClick();
@@ -130,15 +131,15 @@ function renderLanding(state) {
   }
 
   const hero = el('div', 'landing-hero');
-  hero.appendChild(el('div', 'landing-presents', EDITION_CONFIG.brandPresents));
+  hero.appendChild(el('div', 'landing-presents', t('landing.brandPresents')));
   hero.appendChild(el('h1', 'landing-title', EDITION_CONFIG.productName));
-  hero.appendChild(el('div', 'landing-edition', EDITION_CONFIG.editionTitle));
-  hero.appendChild(el('p', 'landing-tagline', EDITION_CONFIG.tagline));
+  hero.appendChild(el('div', 'landing-edition', t('landing.editionTitle')));
+  hero.appendChild(el('p', 'landing-tagline', t('landing.tagline')));
 
   hero.appendChild(
     makeSantaStage(
       'dossier',
-      '"Santa has received some disturbing reports about your friend group. It\'s time to find out who\'s really been naughty this year."',
+      t('landing.santaIntro'),
       'lg'
     )
   );
@@ -146,13 +147,13 @@ function renderLanding(state) {
 
   const actions = el('div', 'btn-stack');
 
-  const btnGroup = el('button', 'btn btn--primary', '🎅 Expose My Friends');
+  const btnGroup = el('button', 'btn btn--primary', t('landing.exposeFriends'));
   btnGroup.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.PLAYER_SETUP);
   });
 
-  const btnSolo = el('button', 'btn btn--gold', '🕵️ Investigate Me (Solo)');
+  const btnSolo = el('button', 'btn btn--gold', t('landing.investigateSolo'));
   btnSolo.addEventListener('click', () => {
     sound.playClick();
     store.startSoloGame('');
@@ -161,16 +162,16 @@ function renderLanding(state) {
   actions.append(btnGroup, btnSolo);
   screen.appendChild(actions);
 
-  screen.appendChild(el('p', 'landing-meta', '3–8 friends. One phone. Questionable friendships.'));
+  screen.appendChild(el('p', 'landing-meta', t('landing.meta')));
 
   const links = el('div', 'landing-links');
-  const howBtn = el('button', 'text-link-btn', 'How to Play');
+  const howBtn = el('button', 'text-link-btn', t('landing.howToPlay'));
   howBtn.addEventListener('click', () => {
     sound.playPaper();
     store.goTo(SCREENS.HOW_TO_PLAY);
   });
 
-  const modeBtn = el('button', 'text-link-btn', 'Choose Mode');
+  const modeBtn = el('button', 'text-link-btn', t('landing.chooseMode'));
   modeBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.MODE_SELECT);
@@ -186,17 +187,17 @@ function renderHowToPlay() {
   const screen = el('section', 'screen screen--top');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag', 'FIELD MANUAL'));
-  const h1 = el('h1', 'title-display', 'How EXPOSED. Works');
+  card.appendChild(el('div', 'dossier-tag', t('howToPlay.badge')));
+  const h1 = el('h1', 'title-display', t('howToPlay.title'));
   h1.style.marginTop = '10px';
   h1.style.fontSize = '1.65rem';
   card.appendChild(h1);
 
   const steps = [
-    ['Gather 3–8 friends', 'Add nicknames (English or Sinhala) and pick cute Christmas avatars on one phone.'],
-    ['Pass the phone & vote secretly', 'Each player taps "I\'m Ready" and votes anonymously. Individual ballots are NEVER revealed!'],
-    ['Survive Santa’s twists', 'Expect Mystery Gifts (including Golden Ticket immunity), a Betrayal Deal, and a 10-second Defend Yourself trial.'],
-    ['Share the Official Report', 'Download your 1080×1920 Instagram Story card and Individual Certificates to expose your squad!'],
+    [t('howToPlay.step1Title'), t('howToPlay.step1Desc')],
+    [t('howToPlay.step2Title'), t('howToPlay.step2Desc')],
+    [t('howToPlay.step3Title'), t('howToPlay.step3Desc')],
+    [t('howToPlay.step4Title'), t('howToPlay.step4Desc')],
   ];
 
   const list = el('ol', 'howto-list');
@@ -214,12 +215,12 @@ function renderHowToPlay() {
 
   const btnRow = el('div', 'btn-row');
   btnRow.style.marginTop = '16px';
-  const backBtn = el('button', 'btn btn--cream', '← Back');
+  const backBtn = el('button', 'btn btn--cream', t('howToPlay.back'));
   backBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.LANDING);
   });
-  const playBtn = el('button', 'btn btn--primary', 'Start Group Game');
+  const playBtn = el('button', 'btn btn--primary', t('howToPlay.startGroup'));
   playBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.PLAYER_SETUP);
@@ -235,8 +236,8 @@ function renderModeSelect() {
   const screen = el('section', 'screen');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag', 'CASE SELECTION'));
-  const h1 = el('h1', 'title-display', 'Choose Your Investigation');
+  card.appendChild(el('div', 'dossier-tag', t('modeSelect.badge')));
+  const h1 = el('h1', 'title-display', t('modeSelect.title'));
   h1.style.margin = '10px 0 14px';
   h1.style.fontSize = '1.6rem';
   card.appendChild(h1);
@@ -246,8 +247,8 @@ function renderModeSelect() {
   const groupBtn = el('button', 'choice-card');
   groupBtn.appendChild(el('div', 'choice-card__icon', '👥'));
   const gInfo = el('div');
-  gInfo.appendChild(el('div', 'choice-card__title', 'Expose My Friends (3–8 Players)'));
-  gInfo.appendChild(el('div', 'choice-card__desc', '10 chaotic rounds, secret voting, Betrayal deal, Defend Yourself & Group Story Card.'));
+  gInfo.appendChild(el('div', 'choice-card__title', t('landing.exposeFriends')));
+  gInfo.appendChild(el('div', 'choice-card__desc', t('modeSelect.mixedDesc')));
   groupBtn.appendChild(gInfo);
   groupBtn.addEventListener('click', () => {
     sound.playClick();
@@ -257,8 +258,8 @@ function renderModeSelect() {
   const soloBtn = el('button', 'choice-card');
   soloBtn.appendChild(el('div', 'choice-card__icon', '🕵️'));
   const sInfo = el('div');
-  sInfo.appendChild(el('div', 'choice-card__title', 'Dear Santa, I Can Explain (Solo)'));
-  sInfo.appendChild(el('div', 'choice-card__desc', '8 rapid-fire questions, personal criminal record, bribe Santa twist & Challenge Card.'));
+  sInfo.appendChild(el('div', 'choice-card__title', t('landing.investigateSolo')));
+  sInfo.appendChild(el('div', 'choice-card__desc', t('modeSelect.soloDesc')));
   soloBtn.appendChild(sInfo);
   soloBtn.addEventListener('click', () => {
     sound.playClick();
@@ -268,7 +269,7 @@ function renderModeSelect() {
   grid.append(groupBtn, soloBtn);
   card.appendChild(grid);
 
-  const backBtn = el('button', 'btn btn--cream btn--sm', '← Back Home');
+  const backBtn = el('button', 'btn btn--cream btn--sm', t('modeSelect.back'));
   backBtn.style.marginTop = '14px';
   backBtn.addEventListener('click', () => {
     sound.playClick();
@@ -284,13 +285,13 @@ function renderPlayerSetup(state) {
   const screen = el('section', 'screen screen--top');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag', 'SUSPECT ROSTER · 3–8 PLAYERS'));
-  const h1 = el('h1', 'title-display', 'Who’s Getting Exposed?');
+  card.appendChild(el('div', 'dossier-tag', t('setup.badge')));
+  const h1 = el('h1', 'title-display', t('setup.title'));
   h1.style.margin = '8px 0 4px';
   h1.style.fontSize = '1.55rem';
   card.appendChild(h1);
   card.appendChild(
-    el('p', 'text-muted', 'Tap any avatar to switch characters. English & Sinhala names supported (max 16 chars).')
+    el('p', 'text-muted', t('setup.subtitle'))
   );
 
   const drafts = state.draftPlayers.map((d) => ({ ...d }));
@@ -1728,9 +1729,9 @@ export async function handleBrandHomeClick() {
 
   if (isInProgress) {
     const ok = await showConfirmDialog({
-      title: 'Leave current investigation?',
-      message: 'You can resume it later from the home screen, or start a fresh game.',
-      confirmLabel: 'Go Home',
+      title: t('dialog.homeConfirmTitle'),
+      message: t('dialog.homeConfirmMsg'),
+      confirmLabel: t('dialog.homeConfirmBtn'),
     });
     if (!ok) return;
   }

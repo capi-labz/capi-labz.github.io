@@ -45,24 +45,44 @@
   <div id="app" class="app-shell">
     <!-- Persistent Top Bar -->
     <header class="top-bar" id="top-bar">
-      <button type="button" class="brand-chip" id="btn-home-brand" aria-label="EXPOSED by CAPI — Return to home">
-        <img
-          src="./assets/branding/capi-christmas-icon.png"
-          alt="CAPI"
-          class="brand-chip__icon"
-          width="28"
-          height="28"
-        />
-        <span class="brand-chip__text">
-          <span class="brand-chip__capi">CAPI</span>
-          <span class="brand-chip__dot" aria-hidden="true">·</span>
-          <span class="brand-chip__game">EXPOSED.</span>
-        </span>
-      </button>
+      <div class="top-bar__left">
+        <a href="../" class="home-back-btn" id="btn-back-homepage" aria-label="Back to CAPI Labz homepage" title="Back to Home Page">
+          <svg class="home-back-btn__icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          <span class="home-back-btn__label" data-i18n="nav.backHome">Home</span>
+        </a>
+
+        <button type="button" class="brand-chip" id="btn-home-brand" aria-label="EXPOSED by CAPI — Return to home">
+          <img
+            src="./assets/branding/capi-christmas-icon.png"
+            alt="CAPI"
+            class="brand-chip__icon"
+            width="28"
+            height="28"
+          />
+          <span class="brand-chip__text">
+            <span class="brand-chip__capi">CAPI</span>
+            <span class="brand-chip__dot" aria-hidden="true">·</span>
+            <span class="brand-chip__game">EXPOSED.</span>
+          </span>
+        </button>
+      </div>
 
       <div class="top-bar__center" id="top-bar-status" aria-live="polite"></div>
 
       <div class="top-bar__actions">
+        <button
+          type="button"
+          class="lang-toggle-btn"
+          id="btn-lang-toggle"
+          aria-label="Switch language to Sinhala"
+          title="Switch Language (EN / සිං)"
+        >
+          <span class="lang-toggle__slider" aria-hidden="true"></span>
+          <span class="lang-toggle__opt lang-toggle__opt--en">EN</span>
+          <span class="lang-toggle__opt lang-toggle__opt--si">සිං</span>
+        </button>
         <button
           type="button"
           class="icon-btn"
@@ -88,9 +108,9 @@
     <main id="screen-root" class="screen-root" tabindex="-1" aria-live="polite">
       <section class="screen screen--loading" aria-label="Loading">
         <div class="loading-card">
-          <div class="loading-badge">NORTH POLE INVESTIGATION BUREAU</div>
+          <div class="loading-badge" data-i18n="loading.badge">NORTH POLE INVESTIGATION BUREAU</div>
           <h1 class="loading-title">EXPOSED.</h1>
-          <p class="loading-sub">Opening confidential Christmas files…</p>
+          <p class="loading-sub" data-i18n="loading.subtitle">Opening confidential Christmas files…</p>
         </div>
       </section>
     </main>
@@ -102,12 +122,12 @@
   <!-- Native Confirm Dialog (accessible modal) -->
   <dialog id="confirm-dialog" class="modal-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
     <div class="modal-dialog__body">
-      <div class="dossier-tag">CASE FILE NOTICE</div>
-      <h1 id="confirm-dialog-title" class="modal-dialog__title">Are you sure?</h1>
+      <div class="dossier-tag" data-i18n="dialog.notice">CASE FILE NOTICE</div>
+      <h1 id="confirm-dialog-title" class="modal-dialog__title" data-i18n="dialog.areYouSure">Are you sure?</h1>
       <p id="confirm-dialog-message" class="modal-dialog__message"></p>
       <form method="dialog" class="modal-dialog__actions">
-        <button type="submit" value="cancel" class="btn btn--cream" autofocus>Keep Playing</button>
-        <button type="submit" value="confirm" class="btn btn--berry" id="confirm-dialog-ok">Confirm</button>
+        <button type="submit" value="cancel" class="btn btn--cream" data-i18n="dialog.keepPlaying" autofocus>Keep Playing</button>
+        <button type="submit" value="confirm" class="btn btn--berry" id="confirm-dialog-ok" data-i18n="dialog.confirm">Confirm</button>
       </form>
     </div>
   </dialog>
@@ -116,7 +136,7 @@
   <dialog id="preview-dialog" class="modal-dialog modal-dialog--wide" closedby="any" aria-labelledby="preview-dialog-title">
     <div class="modal-dialog__body">
       <div class="modal-dialog__head">
-        <h1 id="preview-dialog-title" class="modal-dialog__title">Your Share Card</h1>
+        <h1 id="preview-dialog-title" class="modal-dialog__title" data-i18n="dialog.shareCard">Your Share Card</h1>
         <form method="dialog">
           <button type="submit" value="close" class="icon-btn icon-btn--dark" aria-label="Close preview">✕</button>
         </form>

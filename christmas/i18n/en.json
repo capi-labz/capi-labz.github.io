@@ -1,0 +1,99 @@
+{
+  "meta": {
+    "langName": "English",
+    "shortCode": "EN"
+  },
+  "nav": {
+    "backHome": "Home",
+    "backHomeAria": "Back to CAPI Labz homepage",
+    "toggleLangAria": "Switch language to Sinhala",
+    "soundOnToast": "Festive sound & bells ON 🔊",
+    "soundOffToast": "Sound muted 🔇",
+    "snowPausedToast": "Background snow paused",
+    "snowResumedToast": "Background snow resumed ❄️",
+    "langChangedToast": "Language switched to English 🇬🇧"
+  },
+  "loading": {
+    "badge": "NORTH POLE INVESTIGATION BUREAU",
+    "subtitle": "Opening confidential Christmas files…"
+  },
+  "dialog": {
+    "notice": "CASE FILE NOTICE",
+    "areYouSure": "Are you sure?",
+    "keepPlaying": "Keep Playing",
+    "confirm": "Confirm",
+    "shareCard": "Your Share Card",
+    "homeConfirmTitle": "Leave Investigation?",
+    "homeConfirmMsg": "Return to the EXPOSED. start screen? Your current round progress will be cleared.",
+    "homeConfirmBtn": "Return to Start"
+  },
+  "landing": {
+    "brandPresents": "CAPI PRESENTS",
+    "editionTitle": "THE CHRISTMAS EDITION",
+    "tagline": "Your friends know too much.",
+    "santaIntro": "\"Santa has received some disturbing reports about your friend group. It's time to find out who's really been naughty this year.\"",
+    "exposeFriends": "🎅 Expose My Friends",
+    "investigateSolo": "🕵️ Investigate Me (Solo)",
+    "meta": "3–8 friends. One phone. Questionable friendships.",
+    "howToPlay": "How to Play",
+    "chooseMode": "Choose Mode",
+    "resumeBanner": "Unfinished Christmas case file found in this tab.",
+    "resumeBtn": "Resume"
+  },
+  "howToPlay": {
+    "badge": "FIELD MANUAL",
+    "title": "How EXPOSED. Works",
+    "step1Title": "Gather 3–8 friends",
+    "step1Desc": "Add nicknames (English or Sinhala) and pick cute Christmas avatars on one phone.",
+    "step2Title": "Pass the phone & vote secretly",
+    "step2Desc": "Each player taps \"I'm Ready\" and votes anonymously. Individual ballots are NEVER revealed!",
+    "step3Title": "Survive Santa’s twists",
+    "step3Desc": "Expect Mystery Gifts (including Golden Ticket immunity), a Betrayal Deal, and a 10-second Defend Yourself trial.",
+    "step4Title": "Share the Official Report",
+    "step4Desc": "Download your 1080×1920 Instagram Story card and Individual Certificates to expose your squad!",
+    "back": "← Back",
+    "startGroup": "Start Group Game"
+  },
+  "modeSelect": {
+    "badge": "CASE SELECTION",
+    "title": "Choose Your Investigation",
+    "back": "← Back",
+    "friendlyTitle": "😇 Friendly & Wholesome",
+    "friendlyDesc": "Warm, funny, zero-drama questions safe for family & work squads.",
+    "savageTitle": "🔥 Savage Mode",
+    "savageDesc": "Spicy truths, dramatic callouts, and brutal squad exposure.",
+    "mixedTitle": "🎄 Classic Christmas Mix",
+    "mixedDesc": "Balanced blend of everyday chaos, Sri Lankan jokes & festive twists.",
+    "soloTitle": "🕵️ Solo Naughty Check",
+    "soloDesc": "10 rapid-fire personal questions to get your own Santa certificate."
+  },
+  "setup": {
+    "badge": "SQUAD ROSTER",
+    "title": "Who's Under Investigation?",
+    "subtitle": "Add 3–8 friends on this phone. Tap an avatar to switch.",
+    "placeholder": "Enter friend's nickname…",
+    "addBtn": "+ Add",
+    "startBtn": "Start Investigation →",
+    "back": "← Back"
+  },
+  "game": {
+    "roundLabel": "Round {current} of {total}",
+    "passTitle": "Pass the phone to",
+    "passHint": "Make sure nobody else is peeking at the screen!",
+    "readyBtn": "I'm Ready →",
+    "voteHint": "Tap the person most guilty of this. Votes stay 100% secret!",
+    "openCaseFile": "Open Case File 🔍",
+    "openingCase": "Opening Case File…",
+    "nextRound": "Next Round →",
+    "seeFinalReport": "See Final Report 📜",
+    "backToHome": "← Back to Main Site"
+  },
+  "final": {
+    "badge": "OFFICIAL NORTH POLE REPORT",
+    "title": "Case Closed!",
+    "downloadStory": "📸 Download Group Story Card (PNG)",
+    "renderingStory": "Rendering 1080×1920 Card…",
+    "playAgain": "🎄 Play Again",
+    "backMainSite": "🏠 Back to CAPI Home"
+  }
+}
