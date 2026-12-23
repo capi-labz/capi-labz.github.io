@@ -563,11 +563,14 @@ class GameStore {
 
     solo.answers[solo.currentIndex] = {
       questionId: question.id,
+      optionIndex,
       weight: chosen.weight,
       label: chosen.label,
       crime: chosen.crime,
     };
     solo.lastReaction = {
+      questionId: question.id,
+      optionIndex,
       text: chosen.reaction,
       mood: chosen.mood || 'suspicious',
     };

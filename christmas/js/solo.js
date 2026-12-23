@@ -7,9 +7,34 @@ import { SOLO_QUESTIONS } from '../data/solo-questions.js';
 import { shuffleArray } from './rounds.js';
 import { clampScore, getNiceScore, getPersonalityTitle } from './scoring.js';
 import { sanitizeDisplayName } from './players.js';
+import { t } from './i18n.js';
+
+const LAST_SOLO_IDS_KEY = 'capi_exposed_last_solo_ids_v1';
 
 export function createSoloSession(playerName = '', rng = Math.random) {
-  const picked = shuffleArray(SOLO_QUESTIONS, rng).slice(0, EDITION_CONFIG.solo.questionCount);
+  const count = EDITION_CONFIG.solo.questionCount;
+  let lastIds = [];
+  try {
+    const raw = window.sessionStorage.getItem(LAST_SOLO_IDS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) lastIds = parsed;
+    }
+  } catch {
+    // Ignore storage unavailability
+  }
+
+  // Exclude the previous person's questions so each player gets fresh random questions
+  const freshPool = SOLO_QUESTIONS.filter((q) => !lastIds.includes(q.id));
+  const pool = freshPool.length >= count ? freshPool : SOLO_QUESTIONS;
+  const picked = shuffleArray(pool, rng).slice(0, count);
+
+  try {
+    window.sessionStorage.setItem(LAST_SOLO_IDS_KEY, JSON.stringify(picked.map((q) => q.id)));
+  } catch {
+    // Ignore storage unavailability
+  }
+
   return {
     playerName: sanitizeDisplayName(playerName) || 'Suspect #1',
     questions: picked,
@@ -32,28 +57,33 @@ export function computeSoloResults(solo) {
 
   const criminalRecord = solo.answers
     .filter((a) => a.crime)
-    .map((a) => a.crime)
+    .map((a) => {
+      if (a.questionId && a.optionIndex !== undefined) {
+        return t(`soloQuestions.${a.questionId}.options.${a.optionIndex}.crime`, null, a.crime);
+      }
+      return a.crime;
+    })
     .slice(0, 5);
 
   if (solo.appealOutcome === 'bribe') {
-    criminalRecord.unshift('Attempted to bribe Santa Claus during official audit (+10 pts)');
+    criminalRecord.unshift(t('solo.bribeCrime'));
   } else if (solo.appealOutcome === 'honest') {
-    criminalRecord.push('Apologized politely to the North Pole Bureau');
+    criminalRecord.push(t('solo.honestRecord'));
   }
 
   if (criminalRecord.length === 0) {
-    criminalRecord.push('Suspiciously spotless record — Santa checked twice!');
+    criminalRecord.push(t('solo.spotlessRecord'));
   }
 
   let santaMessage = '';
   if (naughty >= 75) {
-    santaMessage = 'Honestly, I’m impressed you admitted all of that out loud. Coal express is already en route.';
+    santaMessage = t('solo.verdict75');
   } else if (naughty >= 45) {
-    santaMessage = 'A chaotic masterpiece of questionable choices — but you’re fun to have around!';
+    santaMessage = t('solo.verdict45');
   } else if (naughty >= 20) {
-    santaMessage = 'Mostly wholesome with just enough mischief to keep Christmas interesting.';
+    santaMessage = t('solo.verdict20');
   } else {
-    santaMessage = 'Certified Nice List royalty! My elves are polishing your VIP sleigh seat right now.';
+    santaMessage = t('solo.verdict0');
   }
 
   return {

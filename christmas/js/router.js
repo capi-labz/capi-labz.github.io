@@ -1422,7 +1422,7 @@ function renderSoloInvestigation(state) {
   const screen = el('section', 'screen screen--top');
   const card = el('div', 'card');
 
-  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', EDITION_CONFIG.solo.title));
+  card.appendChild(el('div', 'dossier-tag dossier-tag--gold', t('solo.title')));
 
   // Optional name input on Question 1 before answering
   if (solo.currentIndex === 0 && !solo.lastReaction) {
@@ -1431,10 +1431,10 @@ function renderSoloInvestigation(state) {
     const nameInput = document.createElement('input');
     nameInput.type = 'text';
     nameInput.className = 'player-input';
-    nameInput.placeholder = 'Your name for the certificate (optional)…';
+    nameInput.placeholder = t('solo.namePlaceholder');
     nameInput.value = solo.playerName === 'Suspect #1' ? '' : solo.playerName;
     nameInput.maxLength = 24;
-    nameInput.setAttribute('aria-label', 'Your nickname');
+    nameInput.setAttribute('aria-label', t('solo.nameAria'));
     nameInput.addEventListener('input', (e) => {
       solo.playerName = sanitizeDisplayName(e.target.value) || 'Suspect #1';
     });
@@ -1443,14 +1443,29 @@ function renderSoloInvestigation(state) {
   }
 
   const mood = solo.lastReaction ? solo.lastReaction.mood : 'suspicious';
-  const speech = solo.lastReaction
-    ? solo.lastReaction.text
-    : `Question ${solo.currentIndex + 1} of ${solo.questions.length} — answer honestly, I already know.`;
+  let speech = '';
+  if (solo.lastReaction) {
+    speech =
+      solo.lastReaction.questionId && solo.lastReaction.optionIndex !== undefined
+        ? t(
+            `soloQuestions.${solo.lastReaction.questionId}.options.${solo.lastReaction.optionIndex}.reaction`,
+            null,
+            solo.lastReaction.text
+          )
+        : solo.lastReaction.text;
+  } else {
+    speech = t('solo.questionPrompt', {
+      current: solo.currentIndex + 1,
+      total: solo.questions.length,
+    });
+  }
+
   const santaBox = makeSantaStage(mood, speech, 'sm');
   santaBox.style.margin = '12px 0';
   card.appendChild(santaBox);
 
-  const qTitle = el('h1', 'voting-question text-center', question.text);
+  const qText = t(`soloQuestions.${question.id}.text`, null, question.text);
+  const qTitle = el('h1', 'voting-question text-center', qText);
   qTitle.style.marginBottom = '12px';
   card.appendChild(qTitle);
 
@@ -1460,11 +1475,12 @@ function renderSoloInvestigation(state) {
 
   question.options.forEach((opt, idx) => {
     const isPicked = answered && answered.label === opt.label;
+    const optLabel = t(`soloQuestions.${question.id}.options.${idx}.label`, null, opt.label);
     const btn = el('button', `solo-option-btn ${isPicked ? 'solo-option-btn--picked' : ''}`);
     btn.type = 'button';
     btn.disabled = Boolean(answered);
     btn.appendChild(el('span', 'solo-option-letter', letters[idx]));
-    btn.appendChild(el('span', '', opt.label));
+    btn.appendChild(el('span', '', optLabel));
     btn.addEventListener('click', () => {
       sound.playClick();
       store.answerSoloQuestion(idx);
@@ -1478,7 +1494,7 @@ function renderSoloInvestigation(state) {
     const nextBtn = el(
       'button',
       'btn btn--primary',
-      isLast ? 'See My Christmas Verdict →' : 'Next Question →'
+      isLast ? t('solo.verdictBtn') : t('solo.nextQuestionBtn')
     );
     nextBtn.style.marginTop = '14px';
     nextBtn.addEventListener('click', () => {
@@ -1501,8 +1517,8 @@ function renderSoloResults(state) {
   const card = el('div', 'card');
 
   const header = el('div', 'report-header');
-  header.appendChild(el('div', 'report-bureau', `${EDITION_CONFIG.bureauTitle} · SOLO AUDIT`));
-  header.appendChild(el('h1', 'report-title', `${res.playerName}’s Report`));
+  header.appendChild(el('div', 'report-bureau', t('solo.reportBureau')));
+  header.appendChild(el('h1', 'report-title', t('solo.reportTitle', { name: res.playerName })));
   card.appendChild(header);
 
   // Challenge comparison banner if opened from a friend's challenge URL
@@ -1525,11 +1541,11 @@ function renderSoloResults(state) {
     el(
       'div',
       `rubber-stamp anim-stamp ${res.naughty <= 35 ? 'rubber-stamp--pine' : ''}`,
-      `${res.naughty}% NAUGHTY · ${res.nice}% NICE`
+      t('solo.scoreStamp', { naughty: res.naughty, nice: res.nice })
     )
   );
   scoreWrap.appendChild(el('h2', 'title-display', `${res.personality.emoji} ${res.personality.title}`));
-  scoreWrap.appendChild(el('p', 'hand-note', `Christmas Reward: ${res.personality.reward}`));
+  scoreWrap.appendChild(el('p', 'hand-note', t('solo.rewardLabel', { reward: res.personality.reward })));
   card.appendChild(scoreWrap);
 
   const meter = el('div', 'naughty-meter');
@@ -1541,7 +1557,7 @@ function renderSoloResults(state) {
   const santaBox = makeSantaStage(
     res.appealOutcome === 'bribe' ? 'angry' : res.naughty >= 55 ? 'shocked' : 'happy',
     res.appealOutcome === 'bribe'
-      ? 'BRIBERY DETECTED! Nice try — Santa added +10 naughty points to your permanent record!'
+      ? t('solo.briberyDetected')
       : res.santaMessage,
     'sm'
   );
@@ -1550,7 +1566,7 @@ function renderSoloResults(state) {
 
   // Criminal Record
   const dossier = el('div', 'cert-dossier');
-  dossier.appendChild(el('div', 'dossier-tag', '2026 CRIMINAL RECORD'));
+  dossier.appendChild(el('div', 'dossier-tag', t('solo.criminalRecordTag')));
   const ul = el('ul', 'criminal-list');
   res.criminalRecord.forEach((crime) => {
     ul.appendChild(el('li', '', crime));
@@ -1562,23 +1578,23 @@ function renderSoloResults(state) {
   if (!solo.appealUsed) {
     const appealBox = el('div', 'roast-box');
     appealBox.style.marginTop = '14px';
-    appealBox.appendChild(el('div', 'roast-box__label', 'OPTIONAL ONE-TIME APPEAL'));
-    appealBox.appendChild(el('p', '', 'Unhappy with your verdict? You get one shot to appeal to Santa.'));
+    appealBox.appendChild(el('div', 'roast-box__label', t('solo.appealLabel')));
+    appealBox.appendChild(el('p', '', t('solo.appealPrompt')));
     const row = el('div', 'btn-row');
     row.style.marginTop = '10px';
 
-    const honestBtn = el('button', 'btn btn--cream btn--sm', '🙏 Apologize Politely');
+    const honestBtn = el('button', 'btn btn--cream btn--sm', t('solo.apologizeBtn'));
     honestBtn.addEventListener('click', () => {
       sound.playBells();
       store.resolveSoloAppeal('honest');
-      showToast('Santa appreciates your politeness!');
+      showToast(t('solo.apologizeToast'));
     });
 
-    const bribeBtn = el('button', 'btn btn--gold btn--sm', '🍪 Bribe Santa with Cookies');
+    const bribeBtn = el('button', 'btn btn--gold btn--sm', t('solo.bribeBtn'));
     bribeBtn.addEventListener('click', () => {
       sound.playStamp();
       store.resolveSoloAppeal('bribe');
-      showToast('🚨 BRIBERY DETECTED! +10 Naughty Points!');
+      showToast(t('solo.bribeToast'));
     });
 
     row.append(honestBtn, bribeBtn);
@@ -1589,39 +1605,39 @@ function renderSoloResults(state) {
   const actions = el('div', 'btn-stack');
   actions.style.marginTop = '16px';
 
-  const dlBtn = el('button', 'btn btn--primary', '📸 Download Challenge Card (1080×1920)');
+  const dlBtn = el('button', 'btn btn--primary', t('solo.downloadCardBtn'));
   dlBtn.addEventListener('click', async () => {
     sound.playClick();
     const canvas = await renderSoloChallengeCard(res);
     downloadCanvasPng(canvas, 'exposed-christmas-2026-solo.png');
   });
 
-  const shareBtn = el('button', 'btn btn--gold', '🚀 Share & Challenge Friends');
+  const shareBtn = el('button', 'btn btn--gold', t('solo.shareBtn'));
   shareBtn.addEventListener('click', () => {
     sound.playClick();
     store.openShareScreen({ type: 'solo' });
   });
 
-  const linkBtn = el('button', 'btn btn--cream btn--sm', '🔗 Copy Challenge Link');
+  const linkBtn = el('button', 'btn btn--cream btn--sm', t('solo.copyLinkBtn'));
   linkBtn.addEventListener('click', () => {
     sound.playClick();
-    copyToClipboard(buildChallengeUrl(res.playerName, res.naughty), 'Challenge link copied!');
+    copyToClipboard(buildChallengeUrl(res.playerName, res.naughty), t('solo.copyLinkToast'));
   });
 
   const row = el('div', 'btn-row');
-  const retryBtn = el('button', 'btn btn--cream btn--sm', '🔁 Retake Audit');
+  const retryBtn = el('button', 'btn btn--cream btn--sm', t('solo.retakeBtn'));
   retryBtn.addEventListener('click', () => {
     sound.playClick();
     store.startSoloGame(res.playerName);
   });
-  const groupBtn = el('button', 'btn btn--pine btn--sm', '👥 Play Group Mode');
+  const groupBtn = el('button', 'btn btn--pine btn--sm', t('solo.playGroupBtn'));
   groupBtn.addEventListener('click', () => {
     sound.playClick();
     store.goTo(SCREENS.PLAYER_SETUP);
   });
   row.append(retryBtn, groupBtn);
 
-  const homeBtn = el('button', 'btn btn--ink-ghost btn--sm', '🏠 Return Home');
+  const homeBtn = el('button', 'btn btn--ink-ghost btn--sm', t('solo.returnHomeBtn'));
   homeBtn.addEventListener('click', () => {
     sound.playClick();
     store.resetToHome({ clearStorage: true });

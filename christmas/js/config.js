@@ -95,7 +95,7 @@ export const EDITION_CONFIG = {
 
   solo: {
     title: 'Dear Santa, I Can Explain.',
-    questionCount: 8,
+    questionCount: 5,
     bribePenalty: 10,
   },
 
