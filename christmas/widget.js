@@ -11,7 +11,7 @@
   host.id = 'capi-xmas-santa-launcher';
   host.style.position = 'fixed';
   host.style.right = 'max(20px, env(safe-area-inset-right, 20px))';
-  host.style.bottom = 'max(102px, calc(env(safe-area-inset-bottom, 0px) + 102px))';
+  host.style.bottom = 'max(20px, calc(env(safe-area-inset-bottom, 0px) + 20px))';
   host.style.zIndex = '2147483000';
   document.body.appendChild(host);
 

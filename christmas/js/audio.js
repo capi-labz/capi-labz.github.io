@@ -89,48 +89,49 @@ class SoundEngine {
   }
 
   playClick() {
-    this.tone(540, { duration: 0.06, type: 'triangle', gain: 0.09, slideTo: 720 });
+    this.tone(540, { duration: 0.06, type: 'triangle', gain: 0.14, slideTo: 720 });
   }
 
   playPaper() {
-    this.tone(320, { duration: 0.09, type: 'sine', gain: 0.06, slideTo: 210 });
+    this.tone(320, { duration: 0.09, type: 'sine', gain: 0.11, slideTo: 210 });
   }
 
   playTick() {
-    this.tone(880, { duration: 0.07, type: 'triangle', gain: 0.11 });
+    this.tone(880, { duration: 0.07, type: 'triangle', gain: 0.16 });
   }
 
   playStamp() {
-    this.tone(150, { duration: 0.18, type: 'sawtooth', gain: 0.16, slideTo: 52 });
-    this.tone(95, { duration: 0.22, type: 'triangle', gain: 0.18, delay: 0.02, slideTo: 40 });
+    this.tone(150, { duration: 0.18, type: 'sawtooth', gain: 0.22, slideTo: 52 });
+    this.tone(95, { duration: 0.22, type: 'triangle', gain: 0.24, delay: 0.02, slideTo: 40 });
   }
 
   playGift() {
     [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
-      this.tone(freq, { duration: 0.16, type: 'triangle', gain: 0.11, delay: idx * 0.06 });
+      this.tone(freq, { duration: 0.18, type: 'triangle', gain: 0.2, delay: idx * 0.06 });
     });
   }
 
   playBells() {
     [1046.5, 1318.5, 1568].forEach((freq, idx) => {
-      this.tone(freq, { duration: 0.24, type: 'sine', gain: 0.07, delay: idx * 0.08 });
+      this.tone(freq, { duration: 0.28, type: 'sine', gain: 0.18, delay: idx * 0.08 });
+      this.tone(freq * 2, { duration: 0.2, type: 'triangle', gain: 0.06, delay: idx * 0.08 });
     });
   }
 
   playBetrayal() {
-    this.tone(311.13, { duration: 0.24, type: 'sawtooth', gain: 0.1, slideTo: 220 });
-    this.tone(207.65, { duration: 0.35, type: 'triangle', gain: 0.12, delay: 0.18, slideTo: 155 });
+    this.tone(311.13, { duration: 0.24, type: 'sawtooth', gain: 0.16, slideTo: 220 });
+    this.tone(207.65, { duration: 0.35, type: 'triangle', gain: 0.18, delay: 0.18, slideTo: 155 });
   }
 
   playCelebrate() {
     [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
-      this.tone(freq, { duration: 0.25, type: 'triangle', gain: 0.1, delay: idx * 0.075 });
+      this.tone(freq, { duration: 0.28, type: 'triangle', gain: 0.2, delay: idx * 0.075 });
     });
   }
 
   startMusicLoop() {
     if (!this.enabled || this.musicTimer || document.hidden) return;
-    // Gentle cozy festive music-box arpeggio (original motif)
+    // Rich festive Christmas music-box & bell chime loop
     const melody = [
       659.25, 659.25, 659.25, 0,
       659.25, 659.25, 659.25, 0,
@@ -143,10 +144,18 @@ class SoundEngine {
     ];
     this.musicTimer = window.setInterval(() => {
       if (!this.enabled || document.hidden) return;
-      const freq = melody[this.noteStep % melody.length];
+      const step = this.noteStep % melody.length;
+      const freq = melody[step];
       this.noteStep += 1;
       if (freq > 0) {
-        this.tone(freq, { duration: 0.34, type: 'sine', gain: 0.022 });
+        // Primary festive music-box tone (boosted from 0.022 to 0.13)
+        this.tone(freq, { duration: 0.36, type: 'triangle', gain: 0.13 });
+        // Crisp sleigh-bell / chime harmonic shimmer
+        this.tone(freq * 2, { duration: 0.22, type: 'sine', gain: 0.045 });
+        // Warm festive bass note on downbeats
+        if (step % 4 === 0) {
+          this.tone(freq * 0.5, { duration: 0.42, type: 'sine', gain: 0.065 });
+        }
       }
     }, 380);
   }
