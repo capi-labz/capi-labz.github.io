@@ -1816,13 +1816,102 @@
           if (!modalFinale.classList.contains('active')) return;
           fctx.clearRect(0, 0, fCanvas.width, fCanvas.height);
 
-          // Sleigh
-          sleighX += 2.5;
-          if (sleighX > fCanvas.width + 120) sleighX = -100;
+          // Sleigh with Santa, Elves, and Reindeer
+          sleighX += 2.3;
+          if (sleighX > fCanvas.width + 240) sleighX = -220;
+          const sy = 56 + Math.sin(sleighX * 0.02) * 5;
+          fctx.save();
+          fctx.translate(sleighX, sy);
+          fctx.strokeStyle = '#1E293B';
+          fctx.lineWidth = 1.6;
+          fctx.lineJoin = 'round';
+          fctx.lineCap = 'round';
+
+          // Gold Reins
+          fctx.beginPath();
+          fctx.strokeStyle = '#FBBF24';
+          fctx.lineWidth = 1.5;
+          fctx.moveTo(46, 8);
+          fctx.lineTo(132, 4);
+          fctx.stroke();
+
+          // Reindeer (2 deer)
+          for (let d = 0; d < 2; d++) {
+            const dx = 88 + d * 42;
+            const dy = d === 0 ? 4 : 0;
+            fctx.save();
+            fctx.translate(dx, dy);
+            fctx.strokeStyle = '#1E293B';
+            fctx.lineWidth = 1.4;
+            // Legs
+            fctx.beginPath();
+            fctx.moveTo(-6, 10); fctx.lineTo(-9, 19);
+            fctx.moveTo(6, 10); fctx.lineTo(10, 19);
+            fctx.stroke();
+            // Body
+            fctx.fillStyle = '#92400E';
+            fctx.beginPath(); fctx.ellipse(0, 6, 11, 6, 0, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+            // Head
+            fctx.beginPath(); fctx.arc(11, -1, 4.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+            // Antlers
+            fctx.strokeStyle = '#D97706';
+            fctx.beginPath();
+            fctx.moveTo(9, -5); fctx.lineTo(6, -12);
+            fctx.moveTo(11, -5); fctx.lineTo(14, -12);
+            fctx.stroke();
+            // Red nose on lead deer
+            if (d === 1) {
+              fctx.fillStyle = '#EF4444';
+              fctx.beginPath(); fctx.arc(16, -1, 2.2, 0, Math.PI * 2); fctx.fill();
+            }
+            fctx.restore();
+          }
+
+          // Elf 1 (back) & Elf 2 (middle)
+          for (let e = 0; e < 2; e++) {
+            const ex = -12 + e * 16;
+            fctx.fillStyle = '#16A34A';
+            fctx.beginPath(); fctx.roundRect(ex - 5, -2, 10, 12, 3); fctx.fill(); fctx.stroke();
+            fctx.fillStyle = '#FDBA74';
+            fctx.beginPath(); fctx.arc(ex, -7, 4.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+            fctx.fillStyle = '#16A34A';
+            fctx.beginPath(); fctx.moveTo(ex - 5, -10); fctx.lineTo(ex, -19); fctx.lineTo(ex + 5, -10); fctx.closePath(); fctx.fill(); fctx.stroke();
+          }
+
+          // Santa (front)
           fctx.fillStyle = '#DC2626';
-          fctx.fillRect(sleighX, 50, 44, 18);
-          fctx.fillStyle = '#FBBF24';
-          fctx.fillRect(sleighX - 4, 68, 52, 4);
+          fctx.beginPath(); fctx.roundRect(20, -4, 14, 14, 4); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = '#FDBA74';
+          fctx.beginPath(); fctx.arc(27, -9, 5.5, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = '#FFFFFF';
+          fctx.beginPath(); fctx.moveTo(22, -8); fctx.quadraticCurveTo(27, 0, 32, -8); fctx.closePath(); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = '#DC2626';
+          fctx.beginPath(); fctx.moveTo(21, -12); fctx.lineTo(27, -22); fctx.lineTo(33, -12); fctx.closePath(); fctx.fill(); fctx.stroke();
+          fctx.fillStyle = '#FFFFFF';
+          fctx.beginPath(); fctx.arc(27, -23, 2.2, 0, Math.PI * 2); fctx.fill(); fctx.stroke();
+
+          // Sleigh Body
+          fctx.fillStyle = '#DC2626';
+          fctx.beginPath();
+          fctx.moveTo(-24, 4);
+          fctx.lineTo(40, 4);
+          fctx.quadraticCurveTo(48, 18, 34, 20);
+          fctx.lineTo(-18, 20);
+          fctx.quadraticCurveTo(-28, 16, -24, 4);
+          fctx.closePath();
+          fctx.fill();
+          fctx.stroke();
+
+          // Gold Runners
+          fctx.strokeStyle = '#FBBF24';
+          fctx.lineWidth = 2.6;
+          fctx.beginPath();
+          fctx.moveTo(-26, 25);
+          fctx.lineTo(40, 25);
+          fctx.quadraticCurveTo(50, 25, 48, 17);
+          fctx.stroke();
+
+          fctx.restore();
 
           // Fireworks
           if (Math.random() < 0.06) {
