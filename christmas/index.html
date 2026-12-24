@@ -3,143 +3,439 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#8B1E2D" />
-  <title>EXPOSED. Christmas Edition 2026 | CAPI</title>
-  <meta name="description" content="Your friends know too much. A hilarious Christmas party investigation game presented by CAPI. 3–8 friends, one phone, questionable friendships." />
-
-  <!-- Open Graph / Social Preview -->
-  <meta property="og:title" content="EXPOSED. — The Christmas Edition 2026" />
-  <meta property="og:description" content="Santa has received some disturbing reports about your friend group. Find out who's really been naughty this year." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.capilabz.com/christmas/" />
-  <meta property="og:image" content="https://www.capilabz.com/christmas/assets/branding/capi-christmas-icon.png" />
-
-  <link rel="icon" type="image/png" href="./assets/branding/capi-christmas-icon.png" />
-
-  <!-- Google Fonts with Sinhala support -->
+  <meta name="theme-color" content="#12372A" />
+  <title>Christmas Arcade 2026 — Choose Your Path | CAPI Labz</title>
+  <meta name="description" content="Choose your CAPI Labz Christmas adventure: EXPOSED. Christmas Edition or Find the Hidden Santa." />
+  <link rel="icon" type="image/png" href="../assests/CAPI_christmas_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,500&family=Fredoka:wght@500;600;700&family=Noto+Sans+Sinhala:wght@500;600;700&family=Special+Elite&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Stylesheets (relative paths for subdirectory hosting) -->
-  <link rel="stylesheet" href="./css/variables.css" />
-  <link rel="stylesheet" href="./css/base.css?v=2" />
-  <link rel="stylesheet" href="./css/components.css" />
-  <link rel="stylesheet" href="./css/screens.css" />
-  <link rel="stylesheet" href="./css/animations.css" />
-  <link rel="stylesheet" href="./css/responsive.css" />
+  <style>
+    :root {
+      --pine-dark: #0A221A;
+      --pine-mid: #12372A;
+      --pine-light: #1B4E3C;
+      --cream: #FFF4DC;
+      --cream-card: #FFFDF8;
+      --gold: #E8B84B;
+      --berry: #8B1E2D;
+      --berry-bright: #D63B45;
+      --ink: #36251E;
+      --muted: #63493E;
+      --border: #E2CCA0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1C4D3B 0%, var(--pine-mid) 45%, var(--pine-dark) 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Decorative Snowflakes */
+    .snow-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 253, 248, 0.28);
+      animation: fall linear infinite;
+      user-select: none;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh) rotate(360deg); }
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 22px;
+      max-width: 960px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.12);
+      border: 1.5px solid rgba(232, 184, 75, 0.45);
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .back-btn:hover {
+      background: rgba(255, 244, 220, 0.22);
+      transform: translateX(-2px);
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(10, 34, 26, 0.65);
+      border: 1.5px solid rgba(232, 184, 75, 0.4);
+      color: var(--gold);
+      font-family: "Fredoka", sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .brand-pill img {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: #FFFDF8;
+    }
+
+    /* Main Card */
+    .stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 18px 42px;
+    }
+    .hub-card {
+      width: 100%;
+      max-width: 600px;
+      border-radius: 30px;
+      background: var(--cream);
+      border: 4px solid var(--gold);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(139, 30, 45, 0.24);
+      overflow: hidden;
+    }
+
+    .hub-header {
+      padding: 24px 24px 20px;
+      background: linear-gradient(155deg, #163F30 0%, #0E2B20 100%);
+      color: var(--cream);
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .lights {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .bulb {
+      width: 10px;
+      height: 14px;
+      border-radius: 50% 50% 45% 45%;
+      box-shadow: 0 0 12px currentColor;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+    .bulb:nth-child(3n+1) { background: #FF5964; color: #FF5964; animation-delay: 0s; }
+    .bulb:nth-child(3n+2) { background: #FFD166; color: #FFD166; animation-delay: 0.45s; }
+    .bulb:nth-child(3n)   { background: #52E5A8; color: #52E5A8; animation-delay: 0.9s; }
+    @keyframes twinkle {
+      from { opacity: 0.55; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.1); }
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(232, 184, 75, 0.18);
+      border: 1px solid rgba(232, 184, 75, 0.5);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .hub-header h1 {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      color: #FFFDF8;
+      margin-bottom: 4px;
+    }
+    .hub-header p {
+      font-size: 14px;
+      color: rgba(255, 244, 220, 0.85);
+    }
+
+    .hub-body {
+      padding: 22px 24px 26px;
+    }
+
+    /* Tab Selector */
+    .tablist {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 18px;
+      background: #EFE0BE;
+      border: 2px solid #DEC89B;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: "Fredoka", "DM Sans", sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn:hover {
+      color: var(--ink);
+      background: rgba(255, 253, 248, 0.5);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: linear-gradient(160deg, #B52B3C 0%, var(--berry) 100%);
+      color: #FFFDF8;
+      box-shadow: 0 4px 14px rgba(139, 30, 45, 0.3);
+    }
+    .tab-pill {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 184, 75, 0.25);
+    }
+    .tab-btn[aria-selected="true"] .tab-pill {
+      background: var(--gold);
+      color: var(--ink);
+    }
+
+    .tabpanel { display: none; }
+    .tabpanel.active {
+      display: block;
+      animation: slideIn 0.25s ease-out both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .path-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .path-emblem {
+      flex-shrink: 0;
+      width: 74px;
+      height: 74px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #163F30, #0F2C21);
+      border: 2.5px solid var(--gold);
+      font-size: 36px;
+    }
+    .path-info h2 {
+      font-family: "Fredoka", sans-serif;
+      font-size: 20px;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+    .path-info p {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      color: #4A352C;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .cta-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-family: "Fredoka", "DM Sans", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFDF8;
+      background: linear-gradient(160deg, var(--berry-bright) 0%, var(--berry) 100%);
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 5px 0 #5E111C, 0 12px 24px rgba(139, 30, 45, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .cta-btn:hover { transform: translateY(-2px); }
+    .cta-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5E111C; }
+    .cta-btn--pine {
+      background: linear-gradient(160deg, #1E5A44 0%, var(--pine-mid) 100%);
+      box-shadow: 0 5px 0 #092017, 0 12px 24px rgba(18, 55, 42, 0.28);
+    }
+    .cta-btn--pine:active { box-shadow: 0 2px 0 #092017; }
+
+    @media (max-width: 520px) {
+      .path-card { flex-direction: column; text-align: center; }
+      .chips { justify-content: center; }
+      .hub-body { padding: 18px; }
+    }
+  </style>
 </head>
 <body>
-  <!-- Ambient Christmas Layers (non-interactive) -->
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-vignette"></div>
-    <div id="fairy-lights" class="fairy-lights"></div>
-    <div id="snow-layer" class="snow-layer"></div>
-    <div id="confetti-layer" class="confetti-layer"></div>
-  </div>
+  <div class="snow-bg" id="snow-bg" aria-hidden="true"></div>
 
-  <!-- App Shell -->
-  <div id="app" class="app-shell">
-    <!-- Persistent Top Bar -->
-    <header class="top-bar" id="top-bar">
-      <a href="../" class="brand-chip" id="btn-back-homepage" aria-label="Back to CAPI Labz homepage" title="Back to CAPI Labz">
-        <img
-          src="./assets/branding/capi-christmas-icon.png"
-          alt="CAPI"
-          class="brand-chip__icon"
-          width="28"
-          height="28"
-        />
-        <span class="brand-chip__text">
-          <span class="brand-chip__capi">CAPI</span>
-        </span>
-      </a>
+  <header class="topbar">
+    <a href="../" class="back-btn">← Back to CAPI Labz</a>
+    <div class="brand-pill">
+      <img src="../assests/CAPI_christmas_icon.png" alt="CAPI" />
+      <span>CAPI CHRISTMAS</span>
+    </div>
+  </header>
 
-      <div class="top-bar__center" id="top-bar-status" aria-live="polite"></div>
-
-      <div class="top-bar__actions">
-        <button
-          type="button"
-          class="lang-toggle-btn"
-          id="btn-lang-toggle"
-          aria-label="Switch language to Sinhala"
-          title="Switch Language (EN / සිං)"
-        >
-          <span class="lang-toggle__slider" aria-hidden="true"></span>
-          <span class="lang-toggle__opt lang-toggle__opt--en">EN</span>
-          <span class="lang-toggle__opt lang-toggle__opt--si">සිං</span>
-        </button>
-        <button
-          type="button"
-          class="icon-btn"
-          id="btn-motion-toggle"
-          aria-label="Pause background snow and lights"
-          title="Toggle background snow"
-        >
-          <span class="icon-btn__glyph" aria-hidden="true">❄️</span>
-        </button>
-        <button
-          type="button"
-          class="icon-btn"
-          id="btn-sound-toggle"
-          aria-label="Turn sound on"
-          title="Toggle sound effects"
-        >
-          <span class="icon-btn__glyph" aria-hidden="true">🔇</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- Main Dynamic Screen Container -->
-    <main id="screen-root" class="screen-root" tabindex="-1" aria-live="polite">
-      <section class="screen screen--loading" aria-label="Loading">
-        <div class="loading-card">
-          <div class="loading-badge" data-i18n="loading.badge">NORTH POLE INVESTIGATION BUREAU</div>
-          <h1 class="loading-title">EXPOSED.</h1>
-          <p class="loading-sub" data-i18n="loading.subtitle">Opening confidential Christmas files…</p>
+  <main class="stage">
+    <section class="hub-card" aria-labelledby="hub-title">
+      <div class="hub-header">
+        <div class="lights" aria-hidden="true">
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- Toast Live Region -->
-  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
-
-  <!-- Native Confirm Dialog (accessible modal) -->
-  <dialog id="confirm-dialog" class="modal-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
-    <div class="modal-dialog__body">
-      <div class="dossier-tag" data-i18n="dialog.notice">CASE FILE NOTICE</div>
-      <h1 id="confirm-dialog-title" class="modal-dialog__title" data-i18n="dialog.areYouSure">Are you sure?</h1>
-      <p id="confirm-dialog-message" class="modal-dialog__message"></p>
-      <form method="dialog" class="modal-dialog__actions">
-        <button type="submit" value="cancel" class="btn btn--cream" data-i18n="dialog.keepPlaying" autofocus>Keep Playing</button>
-        <button type="submit" value="confirm" class="btn btn--berry" id="confirm-dialog-ok" data-i18n="dialog.confirm">Confirm</button>
-      </form>
-    </div>
-  </dialog>
-
-  <!-- Native Image Preview / Save Fallback Dialog -->
-  <dialog id="preview-dialog" class="modal-dialog modal-dialog--wide" closedby="any" aria-labelledby="preview-dialog-title">
-    <div class="modal-dialog__body">
-      <div class="modal-dialog__head">
-        <h1 id="preview-dialog-title" class="modal-dialog__title" data-i18n="dialog.shareCard">Your Share Card</h1>
-        <form method="dialog">
-          <button type="submit" value="close" class="icon-btn icon-btn--dark" aria-label="Close preview">✕</button>
-        </form>
+        <span class="eyebrow">CAPI Labz · Christmas Arcade 2026</span>
+        <h1 id="hub-title">Choose Your Christmas Path</h1>
+        <p>Select a festive game path below to begin playing</p>
       </div>
-      <div class="preview-dialog__stage">
-        <img id="preview-dialog-img" class="preview-dialog__img" alt="Generated shareable Christmas card preview" />
-      </div>
-      <p id="preview-dialog-hint" class="preview-dialog__hint">
-        Tap Download PNG or press &amp; hold the image to save it to your phone.
-      </p>
-      <div class="modal-dialog__actions modal-dialog__actions--stack" id="preview-dialog-actions"></div>
-    </div>
-  </dialog>
 
-  <script type="module" src="./js/app.js"></script>
+      <div class="hub-body">
+        <div class="tablist" role="tablist" aria-label="Christmas Games">
+          <button type="button" class="tab-btn" role="tab" id="tab-exposed" aria-selected="true" aria-controls="panel-exposed">
+            <span>🕵️ EXPOSED.</span>
+            <span class="tab-pill">PARTY</span>
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-hidden" aria-selected="false" aria-controls="panel-hidden">
+            <span>🎅 Hidden Santa</span>
+            <span class="tab-pill">PUZZLE</span>
+          </button>
+        </div>
+
+        <div class="tabpanel active" id="panel-exposed" role="tabpanel" aria-labelledby="tab-exposed">
+          <div class="path-card">
+            <div class="path-emblem" aria-hidden="true">📜</div>
+            <div class="path-info">
+              <h2>EXPOSED. — Christmas Edition</h2>
+              <p>Santa has received disturbing reports about your squad. Vote secretly, survive betrayals, or audit yourself solo!</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">👥 3–8 Friends or Solo</span>
+            <span class="chip">🌐 English &amp; සිංහල</span>
+            <span class="chip">🎁 Mystery Gifts</span>
+            <span class="chip">📸 Shareable PNG Cards</span>
+          </div>
+          <a class="cta-btn" href="./exposed/">Enter EXPOSED. Path →</a>
+        </div>
+
+        <div class="tabpanel" id="panel-hidden" role="tabpanel" aria-labelledby="tab-hidden">
+          <div class="path-card">
+            <div class="path-emblem" aria-hidden="true">🔍</div>
+            <div class="path-info">
+              <h2>Find the Hidden Santa</h2>
+              <p>Spot the real Santa hiding inside festive scenes in just 30 seconds per level. Watch out for decoys!</p>
+            </div>
+          </div>
+          <div class="chips">
+            <span class="chip">⏱️ 30s Speed Rounds</span>
+            <span class="chip">🔎 Zoom &amp; Hints</span>
+            <span class="chip">🎄 3 Festive Levels</span>
+            <span class="chip">🏆 Grand Finale Score</span>
+          </div>
+          <a class="cta-btn cta-btn--pine" href="./hidden-santa/">Enter Hidden Santa Path →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const snowBg = document.getElementById('snow-bg');
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('span');
+        el.className = 'flake';
+        el.textContent = i % 2 === 0 ? '❄' : '✦';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (10 + Math.random() * 12) + 'px';
+        el.style.animationDuration = (7 + Math.random() * 7) + 's';
+        el.style.animationDelay = (-Math.random() * 10) + 's';
+        snowBg.appendChild(el);
+      }
+
+      const tabs = [document.getElementById('tab-exposed'), document.getElementById('tab-hidden')];
+      const panels = [document.getElementById('panel-exposed'), document.getElementById('panel-hidden')];
+
+      function selectTab(idx) {
+        tabs.forEach((tab, i) => {
+          const active = i === idx;
+          tab.setAttribute('aria-selected', String(active));
+          panels[i].classList.toggle('active', active);
+        });
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => selectTab(idx));
+        tab.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            const next = (idx + 1) % tabs.length;
+            selectTab(next);
+            tabs[next].focus();
+          }
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
