@@ -5,17 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#12372A" />
   <title>Christmas Arcade 2026 — Choose Your Path | CAPI Labz</title>
-  <meta name="description" content="Choose your CAPI Labz Christmas adventure: EXPOSED. Christmas Edition or Find the Hidden Santa." />
   <link rel="icon" type="image/png" href="../assests/CAPI_christmas_icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
       --pine-dark: #0A221A;
       --pine-mid: #12372A;
-      --pine-light: #1B4E3C;
       --cream: #FFF4DC;
       --cream-card: #FFFDF8;
       --gold: #E8B84B;
@@ -25,316 +23,143 @@
       --muted: #63493E;
       --border: #E2CCA0;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "DM Sans", "Noto Sans Sinhala", -apple-system, sans-serif;
       background: radial-gradient(circle at 50% 0%, #1C4D3B 0%, var(--pine-mid) 45%, var(--pine-dark) 100%);
       color: var(--ink);
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
     }
+    .snow-bg { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .flake { position: absolute; top: -20px; color: rgba(255,253,248,0.28); animation: fall linear infinite; user-select: none; }
+    @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
 
-    /* Decorative Snowflakes */
-    .snow-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-    .flake {
-      position: absolute;
-      top: -20px;
-      color: rgba(255, 253, 248, 0.28);
-      animation: fall linear infinite;
-      user-select: none;
-    }
-    @keyframes fall {
-      to { transform: translateY(105vh) rotate(360deg); }
-    }
-
-    /* Top Bar */
     .topbar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 22px;
-      max-width: 960px;
-      width: 100%;
-      margin: 0 auto;
+      position: relative; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px; max-width: 960px; width: 100%; margin: 0 auto;
     }
     .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(255, 244, 220, 0.12);
-      border: 1.5px solid rgba(232, 184, 75, 0.45);
-      color: var(--cream);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      transition: background 0.15s ease, transform 0.15s ease;
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px;
+      border-radius: 999px; background: rgba(255,244,220,0.12);
+      border: 1.5px solid rgba(232,184,75,0.45); color: var(--cream);
+      text-decoration: none; font-size: 13.5px; font-weight: 700;
     }
-    .back-btn:hover {
-      background: rgba(255, 244, 220, 0.22);
-      transform: translateX(-2px);
+    .back-btn:hover { background: rgba(255,244,220,0.22); }
+    .lang-pill {
+      display: inline-flex; padding: 3px; border-radius: 999px;
+      background: rgba(10,34,26,0.7); border: 1.5px solid rgba(232,184,75,0.45);
+      cursor: pointer;
     }
-    .brand-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(10, 34, 26, 0.65);
-      border: 1.5px solid rgba(232, 184, 75, 0.4);
-      color: var(--gold);
-      font-family: "Fredoka", sans-serif;
-      font-size: 13px;
-      font-weight: 700;
+    .lang-pill span {
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; color: var(--cream);
     }
-    .brand-pill img {
-      width: 22px;
-      height: 22px;
-      border-radius: 999px;
-      background: #FFFDF8;
-    }
+    .lang-pill span.active { background: var(--gold); color: var(--ink); }
 
-    /* Main Card */
     .stage {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 18px 42px;
+      position: relative; z-index: 2; flex: 1;
+      display: flex; align-items: center; justify-content: center; padding: 16px 18px 42px;
     }
     .hub-card {
-      width: 100%;
-      max-width: 600px;
-      border-radius: 30px;
-      background: var(--cream);
-      border: 4px solid var(--gold);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5), 0 0 0 8px rgba(139, 30, 45, 0.24);
+      width: 100%; max-width: 480px; border-radius: 28px;
+      background: var(--cream); border: 4px solid var(--gold);
+      box-shadow: 0 26px 70px rgba(0,0,0,0.5), 0 0 0 7px rgba(139,30,45,0.24);
       overflow: hidden;
     }
-
     .hub-header {
-      padding: 24px 24px 20px;
+      padding: 22px 22px 18px;
       background: linear-gradient(155deg, #163F30 0%, #0E2B20 100%);
-      color: var(--cream);
-      text-align: center;
-      border-bottom: 3px solid var(--gold);
+      color: var(--cream); text-align: center; border-bottom: 3px solid var(--gold);
     }
-    .lights {
-      display: flex;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 14px;
-    }
-    .bulb {
-      width: 10px;
-      height: 14px;
-      border-radius: 50% 50% 45% 45%;
-      box-shadow: 0 0 12px currentColor;
-      animation: twinkle 1.8s ease-in-out infinite alternate;
-    }
-    .bulb:nth-child(3n+1) { background: #FF5964; color: #FF5964; animation-delay: 0s; }
+    .lights { display: flex; justify-content: center; gap: 15px; margin-bottom: 12px; }
+    .bulb { width: 9px; height: 12px; border-radius: 50% 50% 45% 45%; box-shadow: 0 0 10px currentColor; animation: twinkle 1.8s ease-in-out infinite alternate; }
+    .bulb:nth-child(3n+1) { background: #FF5964; color: #FF5964; }
     .bulb:nth-child(3n+2) { background: #FFD166; color: #FFD166; animation-delay: 0.45s; }
     .bulb:nth-child(3n)   { background: #52E5A8; color: #52E5A8; animation-delay: 0.9s; }
-    @keyframes twinkle {
-      from { opacity: 0.55; transform: scale(0.92); }
-      to { opacity: 1; transform: scale(1.1); }
-    }
-
+    @keyframes twinkle { from { opacity: 0.55; transform: scale(0.92); } to { opacity: 1; transform: scale(1.1); } }
     .eyebrow {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: rgba(232, 184, 75, 0.18);
-      border: 1px solid rgba(232, 184, 75, 0.5);
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+      display: inline-block; padding: 3px 11px; border-radius: 999px;
+      background: rgba(232,184,75,0.18); border: 1px solid rgba(232,184,75,0.5);
+      color: var(--gold); font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; margin-bottom: 7px;
     }
-    .hub-header h1 {
-      font-family: "Fredoka", sans-serif;
-      font-size: clamp(1.6rem, 4vw, 2.1rem);
-      color: #FFFDF8;
-      margin-bottom: 4px;
-    }
-    .hub-header p {
-      font-size: 14px;
-      color: rgba(255, 244, 220, 0.85);
-    }
+    .hub-header h1 { font-family: "Fredoka", "Noto Sans Sinhala", sans-serif; font-size: 1.65rem; color: #FFFDF8; margin-bottom: 4px; }
+    .hub-header p { font-size: 13.5px; color: rgba(255,244,220,0.85); }
 
-    .hub-body {
-      padding: 22px 24px 26px;
+    .crossroads-scene {
+      position: relative; width: 100%; height: 176px; border-radius: 18px; overflow: hidden;
+      background: #0E2920; border: 2px solid #DEC89B;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.25); margin-bottom: 14px; user-select: none;
     }
+    .crossroads-svg { width: 100%; height: 100%; display: block; }
+    .road-hit { cursor: pointer; }
+    .road-glow { transition: opacity 0.3s ease; }
+    .sign-group { cursor: pointer; transition: transform 0.22s ease; }
+    .sign-group:hover { transform: translateY(-2px) scale(1.03); }
+    .child-group { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: 205px 144px; }
+    .crossroads-scene[data-active="exposed"] .child-group { transform: translateX(-8px) rotate(-3deg); }
+    .crossroads-scene[data-active="hidden"] .child-group { transform: translateX(8px) rotate(3deg); }
+    @keyframes qFloat { 0%, 100% { transform: translateY(0); opacity: 0.85; } 50% { transform: translateY(-4px); opacity: 1; } }
+    .q-mark { animation: qFloat 1.7s ease-in-out infinite; }
+    .q-mark--2 { animation-delay: 0.55s; }
 
-    /* Tab Selector */
+    .hub-body { padding: 18px 20px 22px; }
     .tablist {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding: 6px;
-      border-radius: 18px;
-      background: #EFE0BE;
-      border: 2px solid #DEC89B;
-      margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 5px;
+      border-radius: 16px; background: #EFE0BE; border: 2px solid #DEC89B; margin-bottom: 16px;
     }
     .tab-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-family: "Fredoka", "DM Sans", sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .tab-btn:hover {
-      color: var(--ink);
-      background: rgba(255, 253, 248, 0.5);
+      display: flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 10px;
+      border-radius: 12px; border: 0; background: transparent; color: var(--muted);
+      font-family: "Fredoka", "Noto Sans Sinhala", sans-serif; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .tab-btn[aria-selected="true"] {
       background: linear-gradient(160deg, #B52B3C 0%, var(--berry) 100%);
-      color: #FFFDF8;
-      box-shadow: 0 4px 14px rgba(139, 30, 45, 0.3);
+      color: #FFFDF8; box-shadow: 0 4px 12px rgba(139,30,45,0.3);
     }
-    .tab-pill {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: rgba(232, 184, 75, 0.25);
-    }
-    .tab-btn[aria-selected="true"] .tab-pill {
-      background: var(--gold);
-      color: var(--ink);
-    }
+    .tab-pill { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(232,184,75,0.25); }
+    .tab-btn[aria-selected="true"] .tab-pill { background: var(--gold); color: var(--ink); }
 
     .tabpanel { display: none; }
-    .tabpanel.active {
-      display: block;
-      animation: slideIn 0.25s ease-out both;
-    }
-    @keyframes slideIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .tabpanel.active { display: block; animation: slideIn 0.22s ease-out both; }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .path-card {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px;
-      border-radius: 20px;
-      background: var(--cream-card);
-      border: 2px solid var(--border);
-      margin-bottom: 16px;
+      display: flex; align-items: center; gap: 14px; padding: 16px;
+      border-radius: 18px; background: var(--cream-card); border: 2px solid var(--border); margin-bottom: 14px;
     }
     .path-emblem {
-      flex-shrink: 0;
-      width: 74px;
-      height: 74px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(145deg, #163F30, #0F2C21);
-      border: 2.5px solid var(--gold);
-      font-size: 36px;
+      flex-shrink: 0; width: 64px; height: 64px; border-radius: 16px;
+      display: grid; place-items: center; background: linear-gradient(145deg, #163F30, #0F2C21);
+      border: 2px solid var(--gold); font-size: 30px;
     }
-    .path-info h2 {
-      font-family: "Fredoka", sans-serif;
-      font-size: 20px;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-    .path-info p {
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: var(--muted);
-    }
+    .path-info h2 { font-family: "Fredoka", "Noto Sans Sinhala", sans-serif; font-size: 18px; color: var(--ink); margin-bottom: 4px; }
+    .path-info p { font-size: 13px; line-height: 1.45; color: var(--muted); }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-    .chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 11px;
-      border-radius: 11px;
-      background: var(--cream-card);
-      border: 1.5px solid var(--border);
-      color: #4A352C;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
+    .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { padding: 6px 11px; border-radius: 999px; background: var(--cream-card); border: 1.5px solid var(--border); color: #4A352C; font-size: 12px; font-weight: 700; }
 
     .cta-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 16px;
-      text-decoration: none;
-      font-family: "Fredoka", "DM Sans", sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: #FFFDF8;
+      display: flex; align-items: center; justify-content: center; width: 100%; padding: 14px 18px;
+      border-radius: 14px; text-decoration: none; font-family: "Fredoka", "Noto Sans Sinhala", sans-serif;
+      font-size: 15.5px; font-weight: 700; color: #FFFDF8;
       background: linear-gradient(160deg, var(--berry-bright) 0%, var(--berry) 100%);
-      border: 2.5px solid var(--gold);
-      box-shadow: 0 5px 0 #5E111C, 0 12px 24px rgba(139, 30, 45, 0.28);
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      border: 2px solid var(--gold); box-shadow: 0 5px 0 #5E111C;
     }
-    .cta-btn:hover { transform: translateY(-2px); }
-    .cta-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #5E111C; }
-    .cta-btn--pine {
-      background: linear-gradient(160deg, #1E5A44 0%, var(--pine-mid) 100%);
-      box-shadow: 0 5px 0 #092017, 0 12px 24px rgba(18, 55, 42, 0.28);
-    }
-    .cta-btn--pine:active { box-shadow: 0 2px 0 #092017; }
-
-    @media (max-width: 520px) {
-      .path-card { flex-direction: column; text-align: center; }
-      .chips { justify-content: center; }
-      .hub-body { padding: 18px; }
-    }
+    .cta-btn--pine { background: linear-gradient(160deg, #1E5A44 0%, var(--pine-mid) 100%); box-shadow: 0 5px 0 #092017; }
   </style>
 </head>
 <body>
   <div class="snow-bg" id="snow-bg" aria-hidden="true"></div>
 
   <header class="topbar">
-    <a href="../" class="back-btn">← Back to CAPI Labz</a>
-    <div class="brand-pill">
-      <img src="../assests/CAPI_christmas_icon.png" alt="CAPI" />
-      <span>CAPI CHRISTMAS</span>
-    </div>
+    <a href="../" class="back-btn" id="back-home">← Back to CAPI Labz</a>
+    <button type="button" class="lang-pill" id="hub-lang-btn" aria-label="Switch language">
+      <span id="hub-en">EN</span>
+      <span id="hub-si">සිං</span>
+    </button>
   </header>
 
   <main class="stage">
@@ -343,22 +168,128 @@
         <div class="lights" aria-hidden="true">
           <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
           <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-          <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+          <span class="bulb"></span><span class="bulb"></span>
         </div>
-        <span class="eyebrow">CAPI Labz · Christmas Arcade 2026</span>
-        <h1 id="hub-title">Choose Your Christmas Path</h1>
-        <p>Select a festive game path below to begin playing</p>
+        <span class="eyebrow" id="h-eyebrow"></span>
+        <h1 id="hub-title"></h1>
+        <p id="h-sub"></p>
       </div>
 
       <div class="hub-body">
-        <div class="tablist" role="tablist" aria-label="Christmas Games">
+        <div class="crossroads-scene" id="crossroads-scene" data-active="exposed">
+          <svg class="crossroads-svg" viewBox="0 0 410 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Snowy fork in the road with two signboards and a confused child">
+            <defs>
+              <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0B221A"/>
+                <stop offset="65%" stop-color="#174132"/>
+                <stop offset="100%" stop-color="#255D48"/>
+              </linearGradient>
+              <linearGradient id="snowGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E7F1EC"/>
+                <stop offset="55%" stop-color="#F6FAF8"/>
+                <stop offset="100%" stop-color="#FFFFFF"/>
+              </linearGradient>
+              <linearGradient id="roadBase" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#A88668"/>
+                <stop offset="100%" stop-color="#8A684B"/>
+              </linearGradient>
+              <linearGradient id="woodDark" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#5B3822"/>
+                <stop offset="50%" stop-color="#7B4E32"/>
+                <stop offset="100%" stop-color="#4B2D1A"/>
+              </linearGradient>
+              <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0B221A" flood-opacity="0.35"/>
+              </filter>
+            </defs>
+            <rect width="410" height="110" fill="url(#skyGrad)"/>
+            <circle cx="352" cy="26" r="18" fill="rgba(255,244,220,0.08)"/>
+            <circle cx="352" cy="26" r="9" fill="#FFF4DC" opacity="0.9"/>
+            <circle cx="52" cy="22" r="1.4" fill="#FFFDF8" opacity="0.7"/>
+            <circle cx="128" cy="14" r="1.2" fill="#E8B84B" opacity="0.8"/>
+            <circle cx="248" cy="18" r="1.3" fill="#FFFDF8" opacity="0.6"/>
+            <circle cx="305" cy="30" r="1.1" fill="#E8B84B" opacity="0.7"/>
+            <path d="M0,98 Q85,72 180,94 Q285,74 410,96 L410,115 L0,115 Z" fill="#1D4D3B" opacity="0.65"/>
+            <g opacity="0.92">
+              <polygon points="18,100 34,54 50,100" fill="#0D2A20"/>
+              <polygon points="24,74 34,54 44,74" fill="#DCEAE3" opacity="0.45"/>
+              <polygon points="44,102 58,66 72,102" fill="#133A2C"/>
+              <polygon points="344,100 360,52 376,100" fill="#0D2A20"/>
+              <polygon points="350,72 360,52 370,72" fill="#DCEAE3" opacity="0.45"/>
+              <polygon points="370,102 384,68 398,102" fill="#133A2C"/>
+            </g>
+            <path d="M0,96 Q105,86 205,94 Q305,86 410,96 L410,176 L0,176 Z" fill="url(#snowGrad)"/>
+            <path d="M164,176 C174,148 182,134 178,125 C166,112 108,101 38,97 L66,95 C130,98 182,108 205,116 C228,108 280,98 344,95 L372,97 C302,101 244,112 232,125 C228,134 236,148 246,176 Z" fill="#C9D8D1"/>
+            <path d="M170,176 C180,148 186,133 182,124 C168,111 112,100 44,96 L62,95 C128,98 182,109 205,118 C228,109 282,98 348,95 L366,96 C298,100 242,111 228,124 C224,133 230,148 240,176 Z" fill="url(#roadBase)"/>
+            <path id="road-left-glow" class="road-glow" d="M170,176 C180,148 186,133 182,124 C168,111 112,100 44,96 L62,95 C128,98 182,109 205,118 L205,176 Z" fill="rgba(214, 59, 69, 0.24)" opacity="1"/>
+            <path id="road-right-glow" class="road-glow" d="M240,176 C230,148 224,133 228,124 C242,111 298,100 366,96 L348,95 C282,98 228,109 205,118 L205,176 Z" fill="rgba(22, 101, 52, 0.24)" opacity="0"/>
+            <path id="road-left" class="road-hit" d="M35,92 L205,114 L205,176 L160,176 L35,98 Z" fill="transparent"/>
+            <path id="road-right" class="road-hit" d="M375,92 L205,114 L205,176 L250,176 L375,98 Z" fill="transparent"/>
+            <ellipse cx="205" cy="166" rx="7" ry="2.5" fill="#735339" opacity="0.35"/>
+            <ellipse cx="196" cy="153" rx="6" ry="2.2" fill="#735339" opacity="0.3"/>
+            <ellipse cx="214" cy="151" rx="5.5" ry="2" fill="#735339" opacity="0.3"/>
+            <ellipse cx="152" cy="111" rx="5" ry="1.8" fill="#735339" opacity="0.3"/>
+            <ellipse cx="258" cy="111" rx="5" ry="1.8" fill="#735339" opacity="0.3"/>
+            <g filter="url(#softShadow)">
+              <ellipse cx="205" cy="107" rx="10" ry="3.2" fill="#DCEAE3"/>
+              <rect x="200" y="34" width="10" height="73" rx="3.5" fill="url(#woodDark)" stroke="#36251E" stroke-width="1.6"/>
+              <ellipse cx="205" cy="34" rx="6.5" ry="2.5" fill="#FFFDF8" stroke="#36251E" stroke-width="1.2"/>
+              <g class="sign-group" id="sign-left" role="button" tabindex="0" aria-label="Select EXPOSED path">
+                <path id="board-left" d="M201,40 L76,40 L60,52 L76,64 L201,64 Z" fill="#8B1E2D" stroke="#E8B84B" stroke-width="2.2"/>
+                <path d="M77,40 Q105,36 135,40 Q168,36 199,40 L199,43 L77,43 Z" fill="#FFFDF8" opacity="0.92"/>
+                <circle cx="194" cy="52" r="1.8" fill="#E8B84B"/>
+                <text id="sign-left-txt" x="131" y="56" text-anchor="middle" fill="#FFFDF8" font-size="11.5" font-weight="800" font-family="sans-serif">← EXPOSED.</text>
+              </g>
+              <g class="sign-group" id="sign-right" role="button" tabindex="0" aria-label="Select Hidden Santa path">
+                <path id="board-right" d="M209,54 L334,54 L350,66 L334,78 L209,78 Z" fill="#FFF4DC" stroke="#4B2D1A" stroke-width="2"/>
+                <path d="M211,54 Q245,50 278,54 Q306,50 332,54 L332,57 L211,57 Z" fill="#FFFFFF" opacity="0.95"/>
+                <circle cx="216" cy="66" r="1.8" fill="#6D442B"/>
+                <text id="sign-right-txt" x="278" y="70" text-anchor="middle" fill="#36251E" font-size="11" font-weight="800" font-family="sans-serif">Hidden Santa →</text>
+              </g>
+            </g>
+            <g class="child-group" filter="url(#softShadow)">
+              <ellipse cx="205" cy="158" rx="14" ry="4" fill="rgba(54,37,30,0.22)"/>
+              <rect x="195" y="146" width="8" height="11" rx="3" fill="#3E2723"/>
+              <rect x="207" y="146" width="8" height="11" rx="3" fill="#3E2723"/>
+              <rect x="194" y="153" width="10" height="4" rx="2" fill="#271815"/>
+              <rect x="206" y="153" width="10" height="4" rx="2" fill="#271815"/>
+              <rect x="196" y="136" width="7" height="12" rx="2" fill="#283546"/>
+              <rect x="207" y="136" width="7" height="12" rx="2" fill="#283546"/>
+              <path d="M190,115 Q205,110 220,115 L223,139 Q205,142 187,139 Z" fill="#C92A37" stroke="#36251E" stroke-width="1.8"/>
+              <path d="M188,137 Q205,140 222,137" fill="none" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="205" cy="124" r="1.4" fill="#E8B84B"/>
+              <circle cx="205" cy="131" r="1.4" fill="#E8B84B"/>
+              <rect x="194" y="111" width="22" height="6.5" rx="3.2" fill="#165B43" stroke="#36251E" stroke-width="1.4"/>
+              <path d="M210,116 L214,126 L207,126 Z" fill="#165B43" stroke="#36251E" stroke-width="1.2"/>
+              <path d="M191,118 Q181,106 190,94" fill="none" stroke="#C92A37" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="190" cy="93" r="3.6" fill="#165B43" stroke="#36251E" stroke-width="1.3"/>
+              <path d="M219,118 Q229,122 226,129" fill="none" stroke="#C92A37" stroke-width="5.5" stroke-linecap="round"/>
+              <circle cx="226" cy="129" r="3.6" fill="#165B43" stroke="#36251E" stroke-width="1.3"/>
+              <circle cx="205" cy="100" r="12.5" fill="#FFD6B6" stroke="#36251E" stroke-width="1.8"/>
+              <ellipse cx="197.5" cy="102" rx="2.5" ry="1.4" fill="#F28B82" opacity="0.65"/>
+              <ellipse cx="212.5" cy="102" rx="2.5" ry="1.4" fill="#F28B82" opacity="0.65"/>
+              <circle cx="200.5" cy="99" r="1.5" fill="#36251E"/>
+              <circle cx="209.5" cy="98" r="1.5" fill="#36251E"/>
+              <path d="M198,95 Q201,93.5 203,95" fill="none" stroke="#36251E" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M207,94.5 Q210,92.5 212,94.5" fill="none" stroke="#36251E" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M201,105 Q205,103 209,105.5" fill="none" stroke="#36251E" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M192.5,94 Q205,78 217.5,94 Z" fill="#8B1E2D" stroke="#36251E" stroke-width="1.6"/>
+              <rect x="191.5" y="92" width="27" height="5.5" rx="2.8" fill="#FFFDF8" stroke="#36251E" stroke-width="1.4"/>
+              <circle cx="205" cy="80" r="3.8" fill="#FFFDF8" stroke="#36251E" stroke-width="1.4"/>
+              <text class="q-mark" x="175" y="88" fill="#E8B84B" font-size="16" font-weight="900">?</text>
+              <text class="q-mark q-mark--2" x="228" y="92" fill="#FFD166" font-size="14" font-weight="900">?</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="tablist" role="tablist">
           <button type="button" class="tab-btn" role="tab" id="tab-exposed" aria-selected="true" aria-controls="panel-exposed">
-            <span>🕵️ EXPOSED.</span>
-            <span class="tab-pill">PARTY</span>
+            <span id="t-exp-label"></span>
+            <span class="tab-pill" id="t-exp-pill"></span>
           </button>
           <button type="button" class="tab-btn" role="tab" id="tab-hidden" aria-selected="false" aria-controls="panel-hidden">
-            <span>🎅 Hidden Santa</span>
-            <span class="tab-pill">PUZZLE</span>
+            <span id="t-hid-label"></span>
+            <span class="tab-pill" id="t-hid-pill"></span>
           </button>
         </div>
 
@@ -366,34 +297,24 @@
           <div class="path-card">
             <div class="path-emblem" aria-hidden="true">📜</div>
             <div class="path-info">
-              <h2>EXPOSED. — Christmas Edition</h2>
-              <p>Santa has received disturbing reports about your squad. Vote secretly, survive betrayals, or audit yourself solo!</p>
+              <h2 id="p-exp-title"></h2>
+              <p id="p-exp-hook"></p>
             </div>
           </div>
-          <div class="chips">
-            <span class="chip">👥 3–8 Friends or Solo</span>
-            <span class="chip">🌐 English &amp; සිංහල</span>
-            <span class="chip">🎁 Mystery Gifts</span>
-            <span class="chip">📸 Shareable PNG Cards</span>
-          </div>
-          <a class="cta-btn" href="./exposed/">Enter EXPOSED. Path →</a>
+          <div class="chips" id="p-exp-chips"></div>
+          <a class="cta-btn" id="p-exp-cta" href="./exposed/"></a>
         </div>
 
         <div class="tabpanel" id="panel-hidden" role="tabpanel" aria-labelledby="tab-hidden">
           <div class="path-card">
             <div class="path-emblem" aria-hidden="true">🔍</div>
             <div class="path-info">
-              <h2>Find the Hidden Santa</h2>
-              <p>Spot the real Santa hiding inside festive scenes in just 30 seconds per level. Watch out for decoys!</p>
+              <h2 id="p-hid-title"></h2>
+              <p id="p-hid-hook"></p>
             </div>
           </div>
-          <div class="chips">
-            <span class="chip">⏱️ 30s Speed Rounds</span>
-            <span class="chip">🔎 Zoom &amp; Hints</span>
-            <span class="chip">🎄 3 Festive Levels</span>
-            <span class="chip">🏆 Grand Finale Score</span>
-          </div>
-          <a class="cta-btn cta-btn--pine" href="./hidden-santa/">Enter Hidden Santa Path →</a>
+          <div class="chips" id="p-hid-chips"></div>
+          <a class="cta-btn cta-btn--pine" id="p-hid-cta" href="./hidden-santa/"></a>
         </div>
       </div>
     </section>
@@ -401,8 +322,100 @@
 
   <script>
     (function () {
+      const PREF_KEY = 'capi_exposed_xmas2026_prefs_v1';
+      const LANG_KEY = 'capi_xmas_lang_v1';
+      const COPY = {
+        en: {
+          back: '← Back to CAPI Labz',
+          eyebrow: 'CAPI CHRISTMAS ARCADE',
+          title: 'Hmm… Which Path? 🤔',
+          sub: 'Two festive adventures. One holiday dilemma.',
+          tabExposed: '🕵️ EXPOSED.',
+          tabExposedPill: 'SQUAD',
+          tabHidden: '🎅 Hidden Santa',
+          tabHiddenPill: 'SPEED',
+          exposedTitle: 'Expose the Squad',
+          exposedHook: 'Secret votes, spicy Santa roasts & betrayals.',
+          exposedPills: ['👥 3–8 Friends or Solo', '🎁 Mystery Gifts'],
+          exposedCta: 'Take This Path →',
+          hiddenTitle: 'Spot the Real Santa',
+          hiddenHook: '30 seconds on the clock. Decoys everywhere!',
+          hiddenPills: ['⏱️ 30s Rounds', '🔍 3 Levels'],
+          hiddenCta: 'Take This Path →',
+        },
+        si: {
+          back: '← CAPI Labz මුල් පිටුවට',
+          eyebrow: 'CAPI නත්තල් විශේෂ',
+          title: 'හ්ම්… කොයි පාරෙද යන්නේ? 🤔',
+          sub: 'විනෝදජනක නත්තල් අභියෝග දෙකක්. එකක් තෝරන්න!',
+          tabExposed: '🕵️ EXPOSED.',
+          tabExposedPill: 'කණ්ඩායම්',
+          tabHidden: '🎅 Hidden Santa',
+          tabHiddenPill: 'වේගවත්',
+          exposedTitle: 'යාළුවන්ගේ රහස් එළියට',
+          exposedHook: 'රහස් ඡන්ද, සැන්ටාගේ විහිළු සහ පාවාදීම්!',
+          exposedPills: ['👥 3–8 යාළුවෝ / තනියම', '🎁 අබිරහස් තෑගි'],
+          exposedCta: 'මේ පාරෙන් යමු →',
+          hiddenTitle: 'සැඟවුණු සැන්ටාව සොයන්න',
+          hiddenHook: 'තත්පර 30යි! බොරු සැන්ටාලා හැමතැනම.',
+          hiddenPills: ['⏱️ තත්පර 30 අභියෝග', '🔍 අදියර 3ක්'],
+          hiddenCta: 'මේ පාරෙන් යමු →',
+        },
+      };
+
+      let lang = 'en';
+      try {
+        const raw = localStorage.getItem(PREF_KEY);
+        const p = raw ? JSON.parse(raw) : null;
+        lang = (p && (p.lang === 'si' || p.lang === 'en')) ? p.lang : (localStorage.getItem(LANG_KEY) === 'si' ? 'si' : 'en');
+      } catch {}
+
+      function saveLang(l) {
+        lang = l;
+        try {
+          localStorage.setItem(LANG_KEY, l);
+          const raw = localStorage.getItem(PREF_KEY);
+          const p = raw ? JSON.parse(raw) : {};
+          p.lang = l;
+          localStorage.setItem(PREF_KEY, JSON.stringify(p));
+        } catch {}
+      }
+
+      function render() {
+        const c = COPY[lang] || COPY.en;
+        document.getElementById('back-home').textContent = c.back;
+        document.getElementById('h-eyebrow').textContent = c.eyebrow;
+        document.getElementById('hub-title').textContent = c.title;
+        document.getElementById('h-sub').textContent = c.sub;
+        document.getElementById('t-exp-label').textContent = c.tabExposed;
+        document.getElementById('t-exp-pill').textContent = c.tabExposedPill;
+        document.getElementById('t-hid-label').textContent = c.tabHidden;
+        document.getElementById('t-hid-pill').textContent = c.tabHiddenPill;
+        document.getElementById('p-exp-title').textContent = c.exposedTitle;
+        document.getElementById('p-exp-hook').textContent = c.exposedHook;
+        document.getElementById('p-exp-chips').innerHTML = c.exposedPills.map((t) => `<span class="chip">${t}</span>`).join('');
+        const expCta = document.getElementById('p-exp-cta');
+        expCta.textContent = c.exposedCta;
+        expCta.href = `./exposed/?lang=${lang}`;
+
+        document.getElementById('p-hid-title').textContent = c.hiddenTitle;
+        document.getElementById('p-hid-hook').textContent = c.hiddenHook;
+        document.getElementById('p-hid-chips').innerHTML = c.hiddenPills.map((t) => `<span class="chip">${t}</span>`).join('');
+        const hidCta = document.getElementById('p-hid-cta');
+        hidCta.textContent = c.hiddenCta;
+        hidCta.href = `./hidden-santa/?lang=${lang}`;
+
+        document.getElementById('hub-en').classList.toggle('active', lang === 'en');
+        document.getElementById('hub-si').classList.toggle('active', lang === 'si');
+      }
+
+      document.getElementById('hub-lang-btn').addEventListener('click', () => {
+        saveLang(lang === 'en' ? 'si' : 'en');
+        render();
+      });
+
       const snowBg = document.getElementById('snow-bg');
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 20; i++) {
         const el = document.createElement('span');
         el.className = 'flake';
         el.textContent = i % 2 === 0 ? '❄' : '✦';
@@ -415,26 +428,42 @@
 
       const tabs = [document.getElementById('tab-exposed'), document.getElementById('tab-hidden')];
       const panels = [document.getElementById('panel-exposed'), document.getElementById('panel-hidden')];
+      const scene = document.getElementById('crossroads-scene');
+      const roadLeft = document.getElementById('road-left');
+      const roadRight = document.getElementById('road-right');
+      const roadLeftGlow = document.getElementById('road-left-glow');
+      const roadRightGlow = document.getElementById('road-right-glow');
+      const boardLeft = document.getElementById('board-left');
+      const boardRight = document.getElementById('board-right');
+      const signLeftTxt = document.getElementById('sign-left-txt');
+      const signRightTxt = document.getElementById('sign-right-txt');
 
       function selectTab(idx) {
-        tabs.forEach((tab, i) => {
-          const active = i === idx;
-          tab.setAttribute('aria-selected', String(active));
-          panels[i].classList.toggle('active', active);
+        tabs.forEach((t, i) => {
+          t.setAttribute('aria-selected', String(i === idx));
+          panels[i].classList.toggle('active', i === idx);
         });
+        const isExposed = idx === 0;
+        scene.setAttribute('data-active', isExposed ? 'exposed' : 'hidden');
+        roadLeftGlow.setAttribute('opacity', isExposed ? '1' : '0');
+        roadRightGlow.setAttribute('opacity', isExposed ? '0' : '1');
+        boardLeft.setAttribute('fill', isExposed ? '#8B1E2D' : '#FFF4DC');
+        boardLeft.setAttribute('stroke', isExposed ? '#E8B84B' : '#4B2D1A');
+        signLeftTxt.setAttribute('fill', isExposed ? '#FFFDF8' : '#36251E');
+        boardRight.setAttribute('fill', isExposed ? '#FFF4DC' : '#163F30');
+        boardRight.setAttribute('stroke', isExposed ? '#4B2D1A' : '#E8B84B');
+        signRightTxt.setAttribute('fill', isExposed ? '#36251E' : '#FFFDF8');
       }
 
       tabs.forEach((tab, idx) => {
         tab.addEventListener('click', () => selectTab(idx));
-        tab.addEventListener('keydown', (e) => {
-          if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-            e.preventDefault();
-            const next = (idx + 1) % tabs.length;
-            selectTab(next);
-            tabs[next].focus();
-          }
-        });
       });
+      document.getElementById('sign-left').addEventListener('click', () => selectTab(0));
+      roadLeft.addEventListener('click', () => selectTab(0));
+      document.getElementById('sign-right').addEventListener('click', () => selectTab(1));
+      roadRight.addEventListener('click', () => selectTab(1));
+
+      render();
     })();
   </script>
 </body>

@@ -19,8 +19,19 @@ function resolvePath(obj, key) {
 
 export async function initI18n() {
   const prefs = loadPreferences();
-  if (prefs.lang && SUPPORTED_LANGS.includes(prefs.lang)) {
-    currentLang = prefs.lang;
+  try {
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    if (urlLang && SUPPORTED_LANGS.includes(urlLang)) {
+      currentLang = urlLang;
+      prefs.lang = urlLang;
+      savePreferences(prefs);
+    } else if (prefs.lang && SUPPORTED_LANGS.includes(prefs.lang)) {
+      currentLang = prefs.lang;
+    }
+  } catch {
+    if (prefs.lang && SUPPORTED_LANGS.includes(prefs.lang)) {
+      currentLang = prefs.lang;
+    }
   }
 
   try {

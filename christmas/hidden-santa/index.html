@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../../Logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -20,7 +20,7 @@
       --blue: #0066FF;
       --blue-hover: #0052CC;
       --red: #DC2626;
-      --font: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font: 'Geist', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     * {
@@ -88,6 +88,29 @@
       display: flex;
       align-items: center;
       gap: 8px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #F1F5F9;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-pill span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: all 0.15s ease;
+    }
+    .lang-pill span.active {
+      background: var(--blue);
+      color: #FFFFFF;
     }
 
     .btn {
@@ -372,7 +395,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-left">
-      <a href="../../index.html" class="back-link">← Back to portfolio</a>
+      <a href="../../index.html" class="back-link" id="back-link-top">← Back to portfolio</a>
       <div class="slim-hud" aria-live="polite">
         <span id="hud-level">Level 1/3</span>
         <span id="hud-time">30s</span>
@@ -380,6 +403,10 @@
       </div>
     </div>
     <div class="topbar-actions">
+      <button id="lang-toggle-btn" type="button" class="lang-pill" aria-label="Switch language (EN / සිං)">
+        <span id="lang-opt-en" class="active">EN</span>
+        <span id="lang-opt-si">සිං</span>
+      </button>
       <button id="hint-btn" type="button" class="btn" disabled>Hint (-8s)</button>
       <button id="mute-btn" type="button" class="btn" aria-pressed="true">Muted</button>
     </div>
@@ -402,8 +429,8 @@
       <!-- Start Screen -->
       <div id="modal-start" class="overlay active">
         <div class="dialog">
-          <h1>Find the Hidden Santa</h1>
-          <p>Find Santa in 30 seconds.</p>
+          <h1 id="start-title">Find the Hidden Santa</h1>
+          <p id="start-desc">Find Santa in 30 seconds.</p>
           <canvas id="santa-ref-start" class="santa-preview" width="90" height="100"></canvas>
           <div class="dialog-actions">
             <button id="play-btn" type="button" class="btn btn-primary">Play</button>
@@ -425,8 +452,8 @@
       <!-- Timeout -->
       <div id="modal-timeout" class="overlay">
         <div class="dialog">
-          <h2>Time's Up!</h2>
-          <p>Santa was hiding in the highlighted spot.</p>
+          <h2 id="timeout-title">Time's Up!</h2>
+          <p id="timeout-desc">Santa was hiding in the highlighted spot.</p>
           <div class="dialog-actions">
             <button id="timeout-next-btn" type="button" class="btn btn-primary">Next Level</button>
           </div>
@@ -436,29 +463,29 @@
       <!-- Grand Finale -->
       <div id="modal-finale" class="overlay">
         <div class="dialog" style="max-width:520px;">
-          <h2>Game Complete — Merry Christmas!</h2>
-          <p style="color:#0F172A;font-weight:500;">
+          <h2 id="finale-title">Game Complete — Merry Christmas!</h2>
+          <p id="finale-blessing" style="color:#0F172A;font-weight:500;">
             May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry
             Christmas!
           </p>
-          <div class="quote">
+          <div class="quote" id="finale-quote">
             “I will honour Christmas in my heart, and try to keep it all the year.”
             <span>— Charles Dickens, A Christmas Carol</span>
           </div>
           <p id="finale-score" style="font-weight:700;color:#0066FF;"></p>
           <div class="dialog-actions">
             <button id="again-btn" type="button" class="btn btn-primary">Play again</button>
-            <a href="../../index.html" class="btn">Back to portfolio</a>
+            <a href="../../index.html" class="btn" id="back-link-finale">Back to portfolio</a>
           </div>
         </div>
       </div>
     </div>
 
     <aside class="ref-panel" aria-label="Santa reference">
-      <div class="ref-title">Find This Santa</div>
+      <div class="ref-title" id="ref-title">Find This Santa</div>
       <canvas id="santa-ref-side" width="84" height="92"
         style="border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;"></canvas>
-      <ul class="ref-list">
+      <ul class="ref-list" id="ref-list">
         <li>Red hat + white pom-pom</li>
         <li>Full white beard</li>
         <li>Black belt + gold buckle</li>
@@ -474,7 +501,100 @@
       const WORLD_W = 1400;
       const WORLD_H = 950;
 
-      const LEVELS = [
+      const PREF_KEY = 'capi_exposed_xmas2026_prefs_v1';
+    const LANG_KEY = 'capi_xmas_lang_v1';
+    const HS_I18N = {
+      en: {
+        backTop: '← Back to portfolio',
+        backBtn: 'Back to portfolio',
+        levelHud: (n) => `Level ${n}/3`,
+        timeHud: (s) => `${s}s`,
+        scoreHud: (sc) => `Score: ${sc}`,
+        hintBtn: 'Hint (-8s)',
+        muted: 'Muted',
+        soundOn: 'Sound On',
+        resetZoom: 'Reset',
+        startTitle: 'Find the Hidden Santa',
+        startDesc: 'Find Santa in 30 seconds.',
+        play: 'Play',
+        wonTitle: (n) => `Level ${n} Complete!`,
+        wonDesc: (t, pts) => `Found Santa with ${t}s left (+${pts} pts).`,
+        nextLevel: 'Next Level',
+        timeoutTitle: "Time's Up!",
+        timeoutDesc: 'Santa was hiding in the highlighted spot.',
+        finaleTitle: 'Game Complete — Merry Christmas!',
+        finaleBlessing: 'May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry Christmas!',
+        finaleQuote: '“I will honour Christmas in my heart, and try to keep it all the year.”<span>— Charles Dickens, A Christmas Carol</span>',
+        finaleScore: (sc) => `Total Score: ${sc} pts`,
+        playAgain: 'Play again',
+        refTitle: 'Find This Santa',
+        refItems: ['Red hat + white pom-pom', 'Full white beard', 'Black belt + gold buckle'],
+        notSanta: 'Not Santa! (-3s)',
+        hintToast: 'Quarter highlighted! (-8s)',
+      },
+      si: {
+        backTop: '← මුල් පිටුවට',
+        backBtn: 'මුල් පිටුවට',
+        levelHud: (n) => `අදියර ${n}/3`,
+        timeHud: (s) => `තත්. ${s}`,
+        scoreHud: (sc) => `ලකුණු: ${sc}`,
+        hintBtn: 'ඉඟිය (-තත්. 8)',
+        muted: 'නිහඬයි',
+        soundOn: 'ශබ්දය ඇත',
+        resetZoom: 'යළි සකසන්න',
+        startTitle: 'සැඟවුණු සැන්ටාව සොයන්න',
+        startDesc: 'තත්පර 30ක් ඇතුළත සැන්ටාව සොයාගන්න.',
+        play: 'ක්‍රීඩා කරන්න',
+        wonTitle: (n) => `අදියර ${n} සම්පූර්ණයි!`,
+        wonDesc: (t, pts) => `තත්පර ${t}ක් ඉතිරිව තිබියදී සැන්ටාව සොයාගත්තා (+ලකුණු ${pts}).`,
+        nextLevel: 'ඊළඟ අදියර',
+        timeoutTitle: 'කාලය අවසන්!',
+        timeoutDesc: 'සැන්ටා සැඟවී සිටියේ ලකුණු කර ඇති ස්ථානයේයි.',
+        finaleTitle: 'ක්‍රීඩාව අවසන් — සුබ නත්තලක්!',
+        finaleBlessing: 'ඔබේ නිවස උණුසුමෙන්, සිත සතුටින් පිරී ඉතිරෙන, සාමය, නිරෝගීකම සහ සෞභාග්‍යය පිරි සුබ නව වසරක් හා සුබ නත්තලක් වේවා!',
+        finaleQuote: '“මම මගේ හදවතේ නත්තලට ගරු කරමින්, මුළු වසර පුරාම එය රැකගැනීමට උත්සාහ කරමි.”<span>— චාල්ස් ඩිකන්ස්, A Christmas Carol</span>',
+        finaleScore: (sc) => `මුළු ලකුණු: ${sc}`,
+        playAgain: 'නැවත ක්‍රීඩා කරන්න',
+        refTitle: 'මේ සැන්ටාව සොයන්න',
+        refItems: ['රතු තොප්පිය + සුදු බෝලය', 'සම්පූර්ණ සුදු රැවුල', 'කළු පටිය + රන් ගාංචුව'],
+        notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
+        hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
+      },
+    };
+
+    function detectInitialLang() {
+      try {
+        const q = new URLSearchParams(window.location.search).get('lang');
+        if (q === 'si' || q === 'en') return q;
+        const rawPrefs = window.localStorage.getItem(PREF_KEY);
+        if (rawPrefs) {
+          const parsed = JSON.parse(rawPrefs);
+          if (parsed && (parsed.lang === 'si' || parsed.lang === 'en')) return parsed.lang;
+        }
+        const saved = window.localStorage.getItem(LANG_KEY);
+        if (saved === 'si' || saved === 'en') return saved;
+      } catch {}
+      return 'en';
+    }
+
+    let currentLang = detectInitialLang();
+
+    function persistLang(lang) {
+      currentLang = lang;
+      try {
+        window.localStorage.setItem(LANG_KEY, lang);
+        const raw = window.localStorage.getItem(PREF_KEY);
+        const prefs = raw ? JSON.parse(raw) : {};
+        prefs.lang = lang;
+        window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+      } catch {}
+    }
+
+    function tr() {
+      return HS_I18N[currentLang] || HS_I18N.en;
+    }
+
+    const LEVELS = [
         { num: 1, name: 'Level 1', totalChars: 150, lookalikes: 5, hideMode: 'open' },
         { num: 2, name: 'Level 2', totalChars: 300, lookalikes: 15, hideMode: 'partial' },
         { num: 3, name: 'Level 3', totalChars: 500, lookalikes: 30, hideMode: 'peeking' }
@@ -517,34 +637,155 @@
       let hintQuad = null; // {qx, qy}
       let revealSanta = false;
       let timerId = null;
-      let isMuted = true;
+      let isMuted = false;
+      let userMutedExplicitly = false;
       let audioCtx = null;
+      let musicTimer = null;
+      let musicStep = 0;
 
       let entities = []; // sorted by y for top-down depth
       let santaEntity = null;
 
-      // ─── Sound ──────────────────────────────────────────────────────────────
-      function beep(freq, dur) {
-        if (isMuted) return;
+      // ─── Christmas Music ("We Wish You a Merry Christmas") & Web Audio SFX ─
+      function ensureAudio() {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
-          const o = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          o.frequency.value = freq;
-          g.gain.setValueAtTime(0.07, audioCtx.currentTime);
-          g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-          o.connect(g);
-          g.connect(audioCtx.destination);
-          o.start();
-          o.stop(audioCtx.currentTime + dur);
-        } catch (e) { }
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, { type = 'triangle', vol = 0.08, delay = 0 } = {}) {
+        if (isMuted) return;
+        const c = ensureAudio();
+        if (!c || !freq) return;
+        try {
+          const t0 = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        } catch {}
+      }
+
+      function playSleighTick(vol = 0.02) {
+        if (isMuted) return;
+        const c = ensureAudio();
+        if (!c) return;
+        try {
+          const t0 = c.currentTime;
+          const bufSize = Math.floor(c.sampleRate * 0.045);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i += 1) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.3));
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const hp = c.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 5200;
+          const g = c.createGain();
+          g.gain.value = vol;
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(c.destination);
+          src.start(t0);
+        } catch {}
+      }
+
+      // "We Wish You a Merry Christmas" (distinct from EXPOSED.'s Jingle Bells)
+      const MERRY_MELODY = [
+        [392.0, 0.36], [523.25, 0.36], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
+        [440.0, 0.36], [440.0, 0.36], [440.0, 0.36],
+        [587.33, 0.36], [587.33, 0.18], [659.25, 0.18], [587.33, 0.18], [523.25, 0.18],
+        [493.88, 0.36], [392.0, 0.36], [392.0, 0.36],
+        [659.25, 0.36], [659.25, 0.18], [698.46, 0.18], [659.25, 0.18], [587.33, 0.18],
+        [523.25, 0.36], [440.0, 0.36], [392.0, 0.18], [392.0, 0.18],
+        [440.0, 0.36], [587.33, 0.36], [493.88, 0.36],
+        [523.25, 0.72], [0, 0.25],
+      ];
+
+      function stopChristmasMusic() {
+        if (musicTimer) {
+          clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      function tickChristmasMusic() {
+        if (isMuted) return;
+        const [freq, dur] = MERRY_MELODY[musicStep % MERRY_MELODY.length];
+        musicStep += 1;
+        if (freq > 0) {
+          playTone(freq, dur * 0.9, { type: 'sine', vol: 0.16 });
+          playTone(freq * 0.5, dur * 0.85, { type: 'triangle', vol: 0.075 });
+          if (musicStep % 2 === 1) playSleighTick(0.045);
+        }
+        musicTimer = setTimeout(tickChristmasMusic, dur * 1000);
+      }
+
+      function startChristmasMusic() {
+        if (isMuted || musicTimer) return;
+        ensureAudio();
+        tickChristmasMusic();
+      }
+
+      function sfxStart() {
+        playTone(523.25, 0.12, { type: 'triangle', vol: 0.2, delay: 0 });
+        playTone(659.25, 0.12, { type: 'triangle', vol: 0.2, delay: 0.08 });
+        playTone(783.99, 0.22, { type: 'sine', vol: 0.22, delay: 0.16 });
+        playSleighTick(0.08);
+      }
+
+      function sfxFound() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 0.26, { type: 'sine', vol: 0.25, delay: i * 0.075 });
+        });
+        playSleighTick(0.09);
+      }
+
+      function sfxHint() {
+        [659.25, 880, 1174.66].forEach((f, i) => {
+          playTone(f, 0.18, { type: 'sine', vol: 0.2, delay: i * 0.065 });
+        });
+      }
+
+      function sfxWrong() {
+        playTone(210, 0.14, { type: 'sawtooth', vol: 0.11 });
+      }
+
+      function sfxTimeout() {
+        playTone(329.63, 0.18, { type: 'triangle', vol: 0.18, delay: 0 });
+        playTone(246.94, 0.28, { type: 'triangle', vol: 0.18, delay: 0.15 });
+      }
+
+      function sfxFinale() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          playTone(f, 0.35, { type: 'sine', vol: 0.26, delay: i * 0.08 });
+        });
+        playSleighTick(0.1);
       }
 
       muteBtn.addEventListener('click', () => {
         isMuted = !isMuted;
-        muteBtn.textContent = isMuted ? 'Muted' : 'Sound On';
+        userMutedExplicitly = isMuted;
+        muteBtn.textContent = isMuted ? tr().muted : tr().soundOn;
         muteBtn.setAttribute('aria-pressed', String(isMuted));
+        if (isMuted) {
+          stopChristmasMusic();
+        } else {
+          startChristmasMusic();
+        }
       });
 
       // ─── Drawing Primitives (Hand-drawn flat color + dark outline) ──────────
@@ -1033,11 +1274,11 @@
           const earned = timeLeft * LEVELS[levelIdx].num;
           score += earned;
           updateHUD();
-          beep(660, 0.25);
+          sfxFound();
 
           if (levelIdx < LEVELS.length - 1) {
-            document.getElementById('won-title').textContent = `Level ${LEVELS[levelIdx].num} Complete!`;
-            document.getElementById('won-desc').textContent = `Found Santa with ${timeLeft}s left (+${earned} pts).`;
+            document.getElementById('won-title').textContent = tr().wonTitle(LEVELS[levelIdx].num);
+            document.getElementById('won-desc').textContent = tr().wonDesc(timeLeft, earned);
             modalWon.classList.add('active');
           } else {
             startFinale();
@@ -1046,18 +1287,19 @@
           // Wrong tap
           timeLeft = Math.max(0, timeLeft - 3);
           updateHUD();
-          beep(200, 0.14);
-          showToast('Not Santa! (-3s)');
+          sfxWrong();
+          showToast(tr().notSanta);
           if (timeLeft <= 0) handleTimeout();
         }
       }
 
       // ─── Game Flow ──────────────────────────────────────────────────────────
       function updateHUD() {
-        hudLevel.textContent = `Level ${LEVELS[levelIdx].num}/3`;
-        hudTime.textContent = `${timeLeft}s`;
+        const L = tr();
+        hudLevel.textContent = L.levelHud(LEVELS[levelIdx].num);
+        hudTime.textContent = L.timeHud(timeLeft);
         hudTime.classList.toggle('urgent', timeLeft <= 10 && playing);
-        hudScore.textContent = `Score: ${score}`;
+        hudScore.textContent = L.scoreHud(score);
       }
 
       function startLevel(idx) {
@@ -1075,6 +1317,13 @@
         generateLevel(idx);
         resetCamera();
         updateHUD();
+        if (!userMutedExplicitly) {
+          isMuted = false;
+          muteBtn.textContent = tr().soundOn;
+          muteBtn.setAttribute('aria-pressed', 'false');
+          startChristmasMusic();
+          sfxStart();
+        }
 
         clearInterval(timerId);
         timerId = setInterval(() => {
@@ -1091,7 +1340,7 @@
         hintBtn.disabled = true;
         revealSanta = true;
         resetCamera();
-        beep(180, 0.25);
+        sfxTimeout();
         if (levelIdx < LEVELS.length - 1) {
           modalTimeout.classList.add('active');
         } else {
@@ -1110,7 +1359,8 @@
           qy: santaEntity.y < WORLD_H / 2 ? 0 : 1
         };
         render();
-        showToast('Quarter highlighted! (-8s)');
+        sfxHint();
+        showToast(tr().hintToast);
       });
 
       document.getElementById('play-btn').addEventListener('click', () => { score = 0; startLevel(0); });
@@ -1120,7 +1370,8 @@
 
       // ─── Grand Finale (Sleigh + Fireworks) ──────────────────────────────────
       function startFinale() {
-        document.getElementById('finale-score').textContent = `Total Score: ${score} pts`;
+        sfxFinale();
+        document.getElementById('finale-score').textContent = tr().finaleScore(score);
         modalFinale.classList.add('active');
         const fCanvas = document.getElementById('finale-canvas');
         fCanvas.classList.add('active');
@@ -1166,7 +1417,40 @@
         loop();
       }
 
+      function applyHiddenSantaLang() {
+        const L = tr();
+        document.documentElement.lang = currentLang;
+        document.getElementById('lang-opt-en').classList.toggle('active', currentLang === 'en');
+        document.getElementById('lang-opt-si').classList.toggle('active', currentLang === 'si');
+        document.getElementById('back-link-top').textContent = L.backTop;
+        document.getElementById('back-link-finale').textContent = L.backBtn;
+        document.getElementById('hint-btn').textContent = L.hintBtn;
+        document.getElementById('mute-btn').textContent = isMuted ? L.muted : L.soundOn;
+        document.getElementById('zoom-reset').textContent = L.resetZoom;
+        document.getElementById('start-title').textContent = L.startTitle;
+        document.getElementById('start-desc').textContent = L.startDesc;
+        document.getElementById('play-btn').textContent = L.play;
+        document.getElementById('next-btn').textContent = L.nextLevel;
+        document.getElementById('timeout-title').textContent = L.timeoutTitle;
+        document.getElementById('timeout-desc').textContent = L.timeoutDesc;
+        document.getElementById('timeout-next-btn').textContent = L.nextLevel;
+        document.getElementById('finale-title').textContent = L.finaleTitle;
+        document.getElementById('finale-blessing').textContent = L.finaleBlessing;
+        document.getElementById('finale-quote').innerHTML = L.finaleQuote;
+        document.getElementById('again-btn').textContent = L.playAgain;
+        document.getElementById('ref-title').textContent = L.refTitle;
+        document.getElementById('ref-list').innerHTML = L.refItems.map((item) => `<li>${item}</li>`).join('');
+        updateHUD();
+      }
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        persistLang(currentLang === 'en' ? 'si' : 'en');
+        applyHiddenSantaLang();
+      });
+
       window.addEventListener('resize', resetCamera);
+      persistLang(currentLang);
+      applyHiddenSantaLang();
       generateLevel(0);
       resetCamera();
     })();
