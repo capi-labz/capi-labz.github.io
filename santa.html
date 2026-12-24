@@ -1092,7 +1092,11 @@
         revealSanta = true;
         resetCamera();
         beep(180, 0.25);
-        modalTimeout.classList.add('active');
+        if (levelIdx < LEVELS.length - 1) {
+          modalTimeout.classList.add('active');
+        } else {
+          startFinale();
+        }
       }
 
       hintBtn.addEventListener('click', () => {
