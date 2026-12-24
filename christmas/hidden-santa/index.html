@@ -707,8 +707,16 @@
           refItems: ['Red hat + white pom-pom', 'Full white beard', 'Black belt + gold buckle'],
           notSanta: 'Not Santa! (-3s)',
           hintToast: 'Quarter highlighted! (-8s)',
-          namePlaceholder: 'Your name (optional)...',
-          defaultPlayer: 'Santa Seeker',
+          namePlaceholder: 'Your name (or go undercover)...',
+          mysteryNames: [
+            'Mystery Elf',
+            'Secret Snowman',
+            'Midnight Cookie Thief',
+            'Stealthy Reindeer',
+            'Chimney Detective',
+            'Sleigh Ninja',
+            'Undercover Gingerbread',
+          ],
           lbTitle: '🏆 Christmas Leaderboard',
           lbSub: 'Top scores across all players',
           lbSubLocal: 'Top scores saved on this device',
@@ -747,8 +755,16 @@
           refItems: ['රතු තොප්පිය + සුදු බෝලය', 'සම්පූර්ණ සුදු රැවුල', 'කළු පටිය + රන් ගාංචුව'],
           notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
           hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
-          namePlaceholder: 'ඔබේ නම (අත්‍යවශ්‍ය නොවේ)...',
-          defaultPlayer: 'ක්‍රීඩකයා',
+          namePlaceholder: 'ඔබේ නම (නැත්නම් රහස් නමකින්)...',
+          mysteryNames: [
+            'රහස් එල්ෆ්',
+            'හිම මිනිසා',
+            'රෑ කේක් හොරා',
+            'සැඟවුණු රේන්ඩියර්',
+            'දුම්බොක්කු රහස් පරීක්ෂක',
+            'කරත්ත නින්ජා',
+            'රහස් නත්තල් මිතුරා',
+          ],
           lbTitle: '🏆 නත්තල් ප්‍රමුඛ පුවරුව',
           lbSub: 'සියලුම ක්‍රීඩකයන්ගේ ඉහළම ලකුණු',
           lbSubLocal: 'මෙම උපාංගයේ සුරැකි ඉහළම ලකුණු',
@@ -1605,10 +1621,10 @@
         showToast(tr().hintToast);
       });
 
-      document.getElementById('play-btn').addEventListener('click', () => { score = 0; startLevel(0); });
+      document.getElementById('play-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
       document.getElementById('next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
       document.getElementById('timeout-next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
-      document.getElementById('again-btn').addEventListener('click', () => { score = 0; startLevel(0); });
+      document.getElementById('again-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
 
       // ─── Leaderboard (Google Sheet Web App + localStorage Fallback) ────────
       // Paste your deployed Google Apps Script Web App URL below:
@@ -1688,9 +1704,20 @@
         `).join('');
       }
 
+      function pickMysteryName() {
+        const list = tr().mysteryNames || ['Mystery Elf'];
+        const base = list[Math.floor(Math.random() * list.length)];
+        const tag = Math.floor(10 + Math.random() * 89);
+        return `${base} #${tag}`;
+      }
+
+      let cachedMysteryName = '';
       function getCurrentPlayerName() {
         const inp = document.getElementById('player-name-input');
-        return (inp && inp.value.trim()) || tr().defaultPlayer;
+        const typed = inp && inp.value.trim();
+        if (typed) return typed;
+        if (!cachedMysteryName) cachedMysteryName = pickMysteryName();
+        return cachedMysteryName;
       }
 
       // ─── Grand Finale (Sleigh + Fireworks) ──────────────────────────────────

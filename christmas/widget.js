@@ -13,7 +13,7 @@
 
   const COPY = {
     en: {
-      tooltip: '2 Christmas games inside… 🎄',
+      tooltip: 'Psst… Santa left 2 secret files here 👀🎄',
       eyebrow: 'CAPI CHRISTMAS ARCADE',
       title: 'Hmm… Which Path? 🤔',
       sub: 'Two festive adventures. One holiday dilemma.',
@@ -31,7 +31,7 @@
       hiddenCta: 'Take This Path →',
     },
     si: {
-      tooltip: 'නත්තල් ක්‍රීඩා 2ක් ඇතුළේ… 🎄',
+      tooltip: 'ශ්… සැන්ටා රහස් ලිපිගොනු 2ක් මෙතන දාලා ගිහින් 👀🎄',
       eyebrow: 'CAPI නත්තල් විශේෂ',
       title: 'හ්ම්… කොයි පාරෙද යන්නේ? 🤔',
       sub: 'විනෝදජනක නත්තල් අභියෝග දෙකක්. එකක් තෝරන්න!',
