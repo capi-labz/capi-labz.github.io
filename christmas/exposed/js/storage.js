@@ -35,7 +35,7 @@ export function clearSessionState() {
 }
 
 export function loadPreferences() {
-  const defaults = { soundEnabled: false, musicEnabled: false, motionPaused: false };
+  const defaults = { soundEnabled: true, musicEnabled: true, motionPaused: false };
   try {
     const raw = window.localStorage.getItem(PREF_KEY);
     if (!raw) return defaults;
