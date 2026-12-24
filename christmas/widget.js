@@ -216,6 +216,15 @@
         align-items: flex-end;
         gap: 10px;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Sinhala", Roboto, sans-serif;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(16px);
+        transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .wrap.revealed {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
       }
 
       /* Tooltip Bubble */
@@ -324,6 +333,8 @@
         position: relative;
         width: 100%;
         max-width: 360px;
+        max-height: calc(100dvh - 28px);
+        overflow-y: auto;
         border-radius: 26px;
         background: linear-gradient(170deg, #163F30 0%, #0D271D 100%);
         color: #FFF4DC;
@@ -408,12 +419,13 @@
         position: relative;
         width: 100%;
         max-width: 450px;
+        max-height: calc(100dvh - 28px);
+        overflow-y: auto;
         border-radius: 26px;
         background: #FFF4DC;
         color: #36251E;
         border: 3px solid #E8B84B;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 0 6px rgba(139, 30, 45, 0.28);
-        overflow: hidden;
         animation: cardPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
       }
       .modal-card.hidden { display: none; }
@@ -692,9 +704,21 @@
         box-shadow: 0 5px 0 #092017, 0 10px 20px rgba(18, 55, 42, 0.25);
       }
       .cta-btn--pine:active { box-shadow: 0 2px 0 #092017; }
+      @media (max-width: 440px) {
+        .modal-backdrop { padding: 12px; }
+        .modal-card, .lang-popup { border-radius: 20px; }
+        .modal-header { padding: 16px 14px 14px; }
+        .modal-title { font-size: 18px; }
+        .crossroads-scene { height: 146px; }
+        .tablist { gap: 6px; padding: 4px; }
+        .tab-btn { font-size: 12px; padding: 9px 6px; gap: 4px; }
+        .tab-pill { display: none; }
+        .path-hero { padding: 12px; gap: 10px; }
+        .path-icon { width: 48px; height: 48px; font-size: 24px; }
+      }
     </style>
 
-    <div class="wrap">
+    <div class="wrap" id="launcher-wrap">
       <div class="tooltip" id="tip" role="status">
         <button type="button" class="tooltip-trigger" id="open-from-tip"></button>
         <button type="button" class="close-tip" id="close-tip" aria-label="Dismiss notice">✕</button>
@@ -947,6 +971,29 @@
       </div>
     </div>
   `;
+
+  const launcherWrap = shadow.getElementById('launcher-wrap');
+  function revealLauncher() {
+    if (launcherWrap) launcherWrap.classList.add('revealed');
+  }
+  (function waitForIntroSplash() {
+    const splash = document.getElementById('splash-screen');
+    if (!splash || splash.classList.contains('splash-hidden') || splash.style.display === 'none') {
+      revealLauncher();
+      return;
+    }
+    const observer = new MutationObserver(() => {
+      if (splash.classList.contains('splash-hidden') || splash.style.display === 'none') {
+        observer.disconnect();
+        setTimeout(revealLauncher, 350);
+      }
+    });
+    observer.observe(splash, { attributes: true, attributeFilter: ['class', 'style'] });
+    setTimeout(() => {
+      observer.disconnect();
+      revealLauncher();
+    }, 4500);
+  })();
 
   const tip = shadow.getElementById('tip');
   const openFromTip = shadow.getElementById('open-from-tip');
