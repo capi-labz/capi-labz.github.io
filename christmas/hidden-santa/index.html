@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Find the Hidden Santa | CAPI Technologies</title>
+  <link rel="icon" type="image/png" href="../../Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #0E2B20;
+      --pine-mid: #12372A;
+      --surface: #FFF4DC;
+      --surface-card: #FFFDF8;
+      --text: #36251E;
+      --muted: #63493E;
+      --border: #E2CCA0;
+      --gold: #E8B84B;
+      --berry: #8B1E2D;
+      --berry-bright: #D63B45;
+      --blue: #8B1E2D;
+      --blue-hover: #A82436;
+      --red: #D63B45;
+      --font: 'DM Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font);
+      background: radial-gradient(circle at 50% 0%, #1B4B39 0%, #12372A 48%, #0A221A 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Festive Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 18px;
+      background: rgba(10, 34, 26, 0.85);
+      border-bottom: 2px solid rgba(232, 184, 75, 0.45);
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: #FFF4DC;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.12);
+      border: 1.5px solid rgba(232, 184, 75, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 244, 220, 0.22);
+      transform: translateX(-2px);
+    }
+
+    .slim-hud {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFF4DC;
+    }
+
+    .slim-hud span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.1);
+      border: 1px solid rgba(232, 184, 75, 0.28);
+    }
+
+    .slim-hud .urgent {
+      background: #D63B45;
+      border-color: #E8B84B;
+      color: #FFFDF8;
+      font-weight: 800;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(232, 184, 75, 0.48);
+      background: rgba(255, 244, 220, 0.14);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .lang-pill span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #FFF4DC;
+      transition: all 0.15s ease;
+    }
+
+    .lang-pill span.active {
+      background: var(--gold);
+      color: var(--text);
+    }
+
+    .btn {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      box-shadow: 0 3px 0 #D5BC8B;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: #FFF9EC;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D5BC8B;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(160deg, var(--berry-bright) 0%, var(--berry) 100%);
+      border: 2px solid var(--gold);
+      color: #FFFDF8;
+      box-shadow: 0 4px 0 #5E111C, 0 8px 18px rgba(139, 30, 45, 0.28);
+      font-weight: 700;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(160deg, #E24852 0%, #9E2334 100%);
+      border-color: var(--gold);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #5E111C;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      flex: 1;
+      display: flex;
+      gap: 14px;
+      padding: 12px 16px 16px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      min-height: 0;
+    }
+
+    .puzzle-area {
+      flex: 1;
+      position: relative;
+      background: #E7EFEA;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      min-height: 460px;
+      height: calc(100vh - 96px);
+      touch-action: none;
+      user-select: none;
+    }
+
+    canvas#puzzle-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+
+    canvas#puzzle-canvas:active {
+      cursor: grabbing;
+    }
+
+    /* Zoom Controls */
+    .zoom-controls {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #D5BC8B;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+
+    .zoom-btn:hover {
+      background: var(--surface-card);
+      transform: translateY(-1px);
+    }
+
+    /* Side Reference Panel (Desktop) / Compact Bar (Mobile) */
+    .ref-panel {
+      width: 184px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      align-self: flex-start;
+    }
+
+    .ref-title {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--berry);
+    }
+
+    .ref-list {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+      text-align: left;
+      width: 100%;
+      padding-left: 14px;
+    }
+
+    @media (max-width: 820px) {
+      .topbar {
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .topbar-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .slim-hud {
+        gap: 6px;
+        font-size: 12.5px;
+      }
+
+      .slim-hud span {
+        padding: 3px 8px;
+      }
+
+      .btn {
+        font-size: 12.5px;
+        padding: 6px 10px;
+      }
+
+      .workspace {
+        flex-direction: column;
+        padding: 10px;
+        gap: 10px;
+      }
+
+      .puzzle-area {
+        height: 62vh;
+        min-height: 320px;
+      }
+
+      .ref-panel {
+        width: 100%;
+        flex-direction: row;
+        justify-content: flex-start;
+        text-align: left;
+        padding: 10px 12px;
+      }
+
+      .ref-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        padding-left: 0;
+        list-style: none;
+      }
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--berry);
+      color: #FFF4DC;
+      border: 2px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 20;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Festive Parchment Modals */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(18, 55, 42, 0.85), rgba(10, 34, 26, 0.9));
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 30;
+    }
+
+    .overlay.active {
+      display: flex;
+    }
+
+    .dialog {
+      background: var(--surface);
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(139, 30, 45, 0.22);
+      padding: 26px 24px;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .dialog h1,
+    .dialog h2 {
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--berry);
+    }
+
+    .dialog p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .dialog .santa-preview {
+      margin: 0 auto 14px;
+      display: block;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-card);
+    }
+
+    .dialog .quote {
+      border-left: 3.5px solid var(--berry);
+      border-radius: 10px;
+      padding: 10px 14px;
+      text-align: left;
+      background: var(--surface-card);
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .dialog .quote span {
+      display: block;
+      font-style: normal;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Christmas Leaderboard Card (No Database — localStorage + Share Link) */
+    .xmas-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 9px 14px;
+      margin: 0 auto 14px;
+      display: block;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+
+    .xmas-input:focus {
+      border-color: var(--berry);
+    }
+
+    .challenger-banner {
+      display: none;
+      margin: 0 auto 12px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(139, 30, 45, 0.1);
+      border: 1.5px solid var(--berry);
+      color: var(--berry);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .challenger-banner.show {
+      display: block;
+    }
+
+    .lb-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+      text-align: left;
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 8px;
+    }
+
+    .lb-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 184, 75, 0.28);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .lb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #FFF9EC;
+      border: 1px solid #EFE0BE;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lb-row--top {
+      background: #FFF1EC;
+      border-color: #D63B45;
+    }
+
+    .lb-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px 0;
+    }
+
+    /* Finale Canvas */
+    canvas#finale-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+      display: none;
+    }
+
+    canvas#finale-canvas.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../../index.html" class="back-link" id="back-link-top">← Back to portfolio</a>
+      <div class="slim-hud" aria-live="polite">
+        <span id="hud-level">Level 1/3</span>
+        <span id="hud-time">30s</span>
+        <span id="hud-score">Score: 0</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="lang-toggle-btn" type="button" class="lang-pill" aria-label="Switch language (EN / සිං)">
+        <span id="lang-opt-en" class="active">EN</span>
+        <span id="lang-opt-si">සිං</span>
+      </button>
+      <button id="lb-open-btn" type="button" class="btn" title="Leaderboard">🏆</button>
+      <button id="hint-btn" type="button" class="btn" disabled>Hint (-8s)</button>
+      <button id="mute-btn" type="button" class="btn" aria-pressed="true">Muted</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <div id="puzzle-area" class="puzzle-area">
+      <canvas id="puzzle-canvas"></canvas>
+      <canvas id="finale-canvas"></canvas>
+
+      <div class="zoom-controls">
+        <button id="zoom-in" type="button" class="zoom-btn" aria-label="Zoom in">+</button>
+        <button id="zoom-out" type="button" class="zoom-btn" aria-label="Zoom out">−</button>
+        <button id="zoom-reset" type="button" class="zoom-btn" aria-label="Reset zoom"
+          style="font-size:12px;width:auto;padding:0 8px;">Reset</button>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+
+      <!-- Start Screen -->
+      <div id="modal-start" class="overlay active">
+        <div class="dialog">
+          <h1 id="start-title">Find the Hidden Santa</h1>
+          <p id="start-desc">Find Santa in 30 seconds.</p>
+          <div id="challenger-banner" class="challenger-banner"></div>
+          <canvas id="santa-ref-start" class="santa-preview" width="90" height="100"></canvas>
+          <input id="player-name-input" type="text" class="xmas-input" maxlength="20"
+            placeholder="Your name (optional)..." />
+          <div class="dialog-actions">
+            <button id="play-btn" type="button" class="btn btn-primary">Play</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Won -->
+      <div id="modal-won" class="overlay">
+        <div class="dialog">
+          <h2 id="won-title">Found Him!</h2>
+          <p id="won-desc"></p>
+          <div class="dialog-actions">
+            <button id="next-btn" type="button" class="btn btn-primary">Next Level</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeout -->
+      <div id="modal-timeout" class="overlay">
+        <div class="dialog">
+          <h2 id="timeout-title">Time's Up!</h2>
+          <p id="timeout-desc">Santa was hiding in the highlighted spot.</p>
+          <div class="dialog-actions">
+            <button id="timeout-next-btn" type="button" class="btn btn-primary">Next Level</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grand Finale -->
+      <div id="modal-finale" class="overlay">
+        <div class="dialog" style="max-width:520px;">
+          <h2 id="finale-title">Game Complete — Merry Christmas!</h2>
+          <p id="finale-blessing" style="color:#0F172A;font-weight:500;">
+            May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry
+            Christmas!
+          </p>
+          <div class="quote" id="finale-quote">
+            “I will honour Christmas in my heart, and try to keep it all the year.”
+            <span>— Charles Dickens, A Christmas Carol</span>
+          </div>
+          <p id="finale-score" style="font-weight:700;color:#8B1E2D;"></p>
+          <div class="lb-card">
+            <div class="lb-header">
+              <span id="finale-lb-title">🏆 Squad Leaderboard</span>
+              <span class="lb-badge" id="finale-lb-badge">THIS DEVICE</span>
+            </div>
+            <ul id="finale-lb-list" class="lb-list"></ul>
+          </div>
+          <div class="dialog-actions">
+            <button id="again-btn" type="button" class="btn btn-primary">Play again</button>
+            <button id="share-challenge-btn" type="button" class="btn">🔗 Challenge Friend</button>
+            <a href="../../index.html" class="btn" id="back-link-finale">Back to portfolio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standalone Leaderboard Modal -->
+      <div id="modal-lb" class="overlay">
+        <div class="dialog" style="max-width:420px;">
+          <h2 id="modal-lb-title">🏆 Christmas Leaderboard</h2>
+          <p id="modal-lb-sub" style="margin-bottom:12px;">Top scores saved on this device</p>
+          <div class="lb-card">
+            <ul id="modal-lb-list" class="lb-list"></ul>
+          </div>
+          <div class="dialog-actions">
+            <button id="lb-close-btn" type="button" class="btn btn-primary">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="ref-panel" aria-label="Santa reference">
+      <div class="ref-title" id="ref-title">Find This Santa</div>
+      <canvas id="santa-ref-side" width="84" height="92"
+        style="border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;"></canvas>
+      <ul class="ref-list" id="ref-list">
+        <li>Red hat + white pom-pom</li>
+        <li>Full white beard</li>
+        <li>Black belt + gold buckle</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // World dimensions (crowded puzzle canvas)
+      const WORLD_W = 1400;
+      const WORLD_H = 950;
+
+      const PREF_KEY = 'capi_exposed_xmas2026_prefs_v1';
+      const LANG_KEY = 'capi_xmas_lang_v1';
+      const HS_I18N = {
+        en: {
+          backTop: '← Back to portfolio',
+          backBtn: 'Back to portfolio',
+          levelHud: (n) => `Level ${n}/3`,
+          timeHud: (s) => `${s}s`,
+          scoreHud: (sc) => `Score: ${sc}`,
+          hintBtn: 'Hint (-8s)',
+          muted: 'Muted',
+          soundOn: 'Sound On',
+          resetZoom: 'Reset',
+          startTitle: 'Find the Hidden Santa',
+          startDesc: 'Find Santa in 30 seconds.',
+          play: 'Play',
+          wonTitle: (n) => `Level ${n} Complete!`,
+          wonDesc: (t, pts) => `Found Santa with ${t}s left (+${pts} pts).`,
+          nextLevel: 'Next Level',
+          timeoutTitle: "Time's Up!",
+          timeoutDesc: 'Santa was hiding in the highlighted spot.',
+          finaleTitle: 'Game Complete — Merry Christmas!',
+          finaleBlessing: 'May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry Christmas!',
+          finaleQuote: '“I will honour Christmas in my heart, and try to keep it all the year.”<span>— Charles Dickens, A Christmas Carol</span>',
+          finaleScore: (sc) => `Total Score: ${sc} pts`,
+          playAgain: 'Play again',
+          refTitle: 'Find This Santa',
+          refItems: ['Red hat + white pom-pom', 'Full white beard', 'Black belt + gold buckle'],
+          notSanta: 'Not Santa! (-3s)',
+          hintToast: 'Quarter highlighted! (-8s)',
+          namePlaceholder: 'Your name (or go undercover)...',
+          mysteryNames: [
+            'Mystery Elf',
+            'Secret Snowman',
+            'Midnight Cookie Thief',
+            'Stealthy Reindeer',
+            'Chimney Detective',
+            'Sleigh Ninja',
+            'Undercover Gingerbread',
+          ],
+          lbTitle: '🏆 Christmas Leaderboard',
+          lbSub: 'Top scores across all players',
+          lbSubLocal: 'Top scores saved on this device',
+          lbBadgeGlobal: 'GLOBAL',
+          lbBadge: 'THIS DEVICE',
+          lbEmpty: 'No scores yet — play a round!',
+          shareBtn: '🔗 Challenge Friend',
+          shareCopied: 'Challenge link copied!',
+          closeBtn: 'Close',
+          beatChallenger: (n, s) => `🎯 Challenge: Beat ${n}'s score of ${s} pts!`,
+        },
+        si: {
+          backTop: '← මුල් පිටුවට',
+          backBtn: 'මුල් පිටුවට',
+          levelHud: (n) => `අදියර ${n}/3`,
+          timeHud: (s) => `තත්. ${s}`,
+          scoreHud: (sc) => `ලකුණු: ${sc}`,
+          hintBtn: 'ඉඟිය (-තත්. 8)',
+          muted: 'නිහඬයි',
+          soundOn: 'ශබ්දය ඇත',
+          resetZoom: 'යළි සකසන්න',
+          startTitle: 'සැඟවුණු සැන්ටාව සොයන්න',
+          startDesc: 'තත්පර 30ක් ඇතුළත සැන්ටාව සොයාගන්න.',
+          play: 'ක්‍රීඩා කරන්න',
+          wonTitle: (n) => `අදියර ${n} සම්පූර්ණයි!`,
+          wonDesc: (t, pts) => `තත්පර ${t}ක් ඉතිරිව තිබියදී සැන්ටාව සොයාගත්තා (+ලකුණු ${pts}).`,
+          nextLevel: 'ඊළඟ අදියර',
+          timeoutTitle: 'කාලය අවසන්!',
+          timeoutDesc: 'සැන්ටා සැඟවී සිටියේ ලකුණු කර ඇති ස්ථානයේයි.',
+          finaleTitle: 'ක්‍රීඩාව අවසන් — සුබ නත්තලක්!',
+          finaleBlessing: 'ඔබේ නිවස උණුසුමෙන්, සිත සතුටින් පිරී ඉතිරෙන, සාමය, නිරෝගීකම සහ සෞභාග්‍යය පිරි සුබ නව වසරක් හා සුබ නත්තලක් වේවා!',
+          finaleQuote: '“මම මගේ හදවතේ නත්තලට ගරු කරමින්, මුළු වසර පුරාම එය රැකගැනීමට උත්සාහ කරමි.”<span>— චාල්ස් ඩිකන්ස්, A Christmas Carol</span>',
+          finaleScore: (sc) => `මුළු ලකුණු: ${sc}`,
+          playAgain: 'නැවත ක්‍රීඩා කරන්න',
+          refTitle: 'මේ සැන්ටාව සොයන්න',
+          refItems: ['රතු තොප්පිය + සුදු බෝලය', 'සම්පූර්ණ සුදු රැවුල', 'කළු පටිය + රන් ගාංචුව'],
+          notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
+          hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
+          namePlaceholder: 'ඔබේ නම (නැත්නම් රහස් නමකින්)...',
+          mysteryNames: [
+            'රහස් එල්ෆ්',
+            'හිම මිනිසා',
+            'රෑ කේක් හොරා',
+            'සැඟවුණු රේන්ඩියර්',
+            'දුම්බොක්කු රහස් පරීක්ෂක',
+            'කරත්ත නින්ජා',
+            'රහස් නත්තල් මිතුරා',
+          ],
+          lbTitle: '🏆 නත්තල් ප්‍රමුඛ පුවරුව',
+          lbSub: 'සියලුම ක්‍රීඩකයන්ගේ ඉහළම ලකුණු',
+          lbSubLocal: 'මෙම උපාංගයේ සුරැකි ඉහළම ලකුණු',
+          lbBadgeGlobal: 'සමස්ත',
+          lbBadge: 'මෙම උපාංගය',
+          lbEmpty: 'තවම ලකුණු නැත — ක්‍රීඩා කරන්න!',
+          shareBtn: '🔗 මිතුරෙකුට අභියෝග කරන්න',
+          shareCopied: 'අභියෝග ලින්ක් එක පිටපත් විය!',
+          closeBtn: 'වසන්න',
+          beatChallenger: (n, s) => `🎯 අභියෝගය: ${n} ගේ ලකුණු ${s} පරදවන්න!`,
+        },
+      };
+
+      function detectInitialLang() {
+        try {
+          const q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'si' || q === 'en') return q;
+          const rawPrefs = window.localStorage.getItem(PREF_KEY);
+          if (rawPrefs) {
+            const parsed = JSON.parse(rawPrefs);
+            if (parsed && (parsed.lang === 'si' || parsed.lang === 'en')) return parsed.lang;
+          }
+          const saved = window.localStorage.getItem(LANG_KEY);
+          if (saved === 'si' || saved === 'en') return saved;
+        } catch { }
+        return 'en';
+      }
+
+      let currentLang = detectInitialLang();
+
+      function persistLang(lang) {
+        currentLang = lang;
+        try {
+          window.localStorage.setItem(LANG_KEY, lang);
+          const raw = window.localStorage.getItem(PREF_KEY);
+          const prefs = raw ? JSON.parse(raw) : {};
+          prefs.lang = lang;
+          window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+        } catch { }
+      }
+
+      function tr() {
+        return HS_I18N[currentLang] || HS_I18N.en;
+      }
+
+      const LEVELS = [
+        { num: 1, name: 'Level 1', totalChars: 150, lookalikes: 5, hideMode: 'open' },
+        { num: 2, name: 'Level 2', totalChars: 300, lookalikes: 15, hideMode: 'partial' },
+        { num: 3, name: 'Level 3', totalChars: 500, lookalikes: 30, hideMode: 'peeking' }
+      ];
+
+      const COAT_COLORS = ['#2563EB', '#059669', '#D97706', '#7C3AED', '#0D9488', '#DB2777', '#4F46E5', '#EA580C', '#B91C1C'];
+      const HAT_COLORS = ['#2563EB', '#059669', '#F59E0B', '#7C3AED', '#1E293B', '#EC4899'];
+      const SKIN_TONES = ['#FDBA74', '#FED7AA', '#FDE68A', '#D97706', '#A16207'];
+
+      const canvas = document.getElementById('puzzle-canvas');
+      const ctx = canvas.getContext('2d');
+      const area = document.getElementById('puzzle-area');
+
+      const hudLevel = document.getElementById('hud-level');
+      const hudTime = document.getElementById('hud-time');
+      const hudScore = document.getElementById('hud-score');
+      const hintBtn = document.getElementById('hint-btn');
+      const muteBtn = document.getElementById('mute-btn');
+      const toastEl = document.getElementById('toast');
+
+      const modalStart = document.getElementById('modal-start');
+      const modalWon = document.getElementById('modal-won');
+      const modalTimeout = document.getElementById('modal-timeout');
+      const modalFinale = document.getElementById('modal-finale');
+
+      // Camera (Zoom & Pan)
+      let cam = { scale: 1, x: 0, y: 0 };
+      let isDragging = false;
+      let dragMoved = false;
+      let dragStart = { x: 0, y: 0 };
+      let camStart = { x: 0, y: 0 };
+      let pinchDist = 0;
+
+      // Game state
+      let levelIdx = 0;
+      let timeLeft = 30;
+      let score = 0;
+      let playing = false;
+      let hintUsed = false;
+      let hintQuad = null; // {qx, qy}
+      let revealSanta = false;
+      let timerId = null;
+      let isMuted = false;
+      let userMutedExplicitly = false;
+      let audioCtx = null;
+      let musicTimer = null;
+      let musicStep = 0;
+
+      let entities = []; // sorted by y for top-down depth
+      let santaEntity = null;
+
+      // ─── Christmas Music ("We Wish You a Merry Christmas") & Web Audio SFX ─
+      function ensureAudio() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, dur, { type = 'triangle', vol = 0.08, delay = 0 } = {}) {
+        if (isMuted) return;
+        const c = ensureAudio();
+        if (!c || !freq) return;
+        try {
+          const t0 = c.currentTime + delay;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, t0);
+          gain.gain.setValueAtTime(0.0001, t0);
+          gain.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0008, t0 + dur);
+          osc.connect(gain);
+          gain.connect(c.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.02);
+        } catch { }
+      }
+
+      function playSleighTick(vol = 0.02) {
+        if (isMuted) return;
+        const c = ensureAudio();
+        if (!c) return;
+        try {
+          const t0 = c.currentTime;
+          const bufSize = Math.floor(c.sampleRate * 0.045);
+          const buf = c.createBuffer(1, bufSize, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < bufSize; i += 1) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.3));
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const hp = c.createBiquadFilter();
+          hp.type = 'highpass';
+          hp.frequency.value = 5200;
+          const g = c.createGain();
+          g.gain.value = vol;
+          src.connect(hp);
+          hp.connect(g);
+          g.connect(c.destination);
+          src.start(t0);
+        } catch { }
+      }
+
+      // "We Wish You a Merry Christmas" (distinct from EXPOSED.'s Jingle Bells)
+      const MERRY_MELODY = [
+        [392.0, 0.36], [523.25, 0.36], [523.25, 0.18], [587.33, 0.18], [523.25, 0.18], [493.88, 0.18],
+        [440.0, 0.36], [440.0, 0.36], [440.0, 0.36],
+        [587.33, 0.36], [587.33, 0.18], [659.25, 0.18], [587.33, 0.18], [523.25, 0.18],
+        [493.88, 0.36], [392.0, 0.36], [392.0, 0.36],
+        [659.25, 0.36], [659.25, 0.18], [698.46, 0.18], [659.25, 0.18], [587.33, 0.18],
+        [523.25, 0.36], [440.0, 0.36], [392.0, 0.18], [392.0, 0.18],
+        [440.0, 0.36], [587.33, 0.36], [493.88, 0.36],
+        [523.25, 0.72], [0, 0.25],
+      ];
+
+      function stopChristmasMusic() {
+        if (musicTimer) {
+          clearTimeout(musicTimer);
+          musicTimer = null;
+        }
+      }
+
+      function tickChristmasMusic() {
+        if (isMuted) return;
+        const [freq, dur] = MERRY_MELODY[musicStep % MERRY_MELODY.length];
+        musicStep += 1;
+        if (freq > 0) {
+          playTone(freq, dur * 0.9, { type: 'sine', vol: 0.16 });
+          playTone(freq * 0.5, dur * 0.85, { type: 'triangle', vol: 0.075 });
+          if (musicStep % 2 === 1) playSleighTick(0.045);
+        }
+        musicTimer = setTimeout(tickChristmasMusic, dur * 1000);
+      }
+
+      function startChristmasMusic() {
+        if (isMuted || musicTimer) return;
+        ensureAudio();
+        tickChristmasMusic();
+      }
+
+      function sfxStart() {
+        playTone(523.25, 0.12, { type: 'triangle', vol: 0.2, delay: 0 });
+        playTone(659.25, 0.12, { type: 'triangle', vol: 0.2, delay: 0.08 });
+        playTone(783.99, 0.22, { type: 'sine', vol: 0.22, delay: 0.16 });
+        playSleighTick(0.08);
+      }
+
+      function sfxFound() {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          playTone(f, 0.26, { type: 'sine', vol: 0.25, delay: i * 0.075 });
+        });
+        playSleighTick(0.09);
+      }
+
+      function sfxHint() {
+        [659.25, 880, 1174.66].forEach((f, i) => {
+          playTone(f, 0.18, { type: 'sine', vol: 0.2, delay: i * 0.065 });
+        });
+      }
+
+      function sfxWrong() {
+        playTone(210, 0.14, { type: 'sawtooth', vol: 0.11 });
+      }
+
+      function sfxTimeout() {
+        playTone(329.63, 0.18, { type: 'triangle', vol: 0.18, delay: 0 });
+        playTone(246.94, 0.28, { type: 'triangle', vol: 0.18, delay: 0.15 });
+      }
+
+      function sfxFinale() {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => {
+          playTone(f, 0.35, { type: 'sine', vol: 0.26, delay: i * 0.08 });
+        });
+        playSleighTick(0.1);
+      }
+
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        userMutedExplicitly = isMuted;
+        muteBtn.textContent = isMuted ? tr().muted : tr().soundOn;
+        muteBtn.setAttribute('aria-pressed', String(isMuted));
+        if (isMuted) {
+          stopChristmasMusic();
+        } else {
+          startChristmasMusic();
+        }
+      });
+
+      // ─── Drawing Primitives (Hand-drawn flat color + dark outline) ──────────
+      function outline(lw = 1.8) {
+        ctx.strokeStyle = '#1E293B';
+        ctx.lineWidth = lw;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+      }
+
+      function drawTree(c, x, y, s = 1) {
+        c.save();
+        c.translate(x, y);
+        c.scale(s, s);
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 1.8;
+        // Trunk
+        c.fillStyle = '#78350F';
+        c.fillRect(-5, 16, 10, 12);
+        c.strokeRect(-5, 16, 10, 12);
+        // Layers
+        const layers = [
+          { w: 26, top: -6, bot: 18, col: '#15803D' },
+          { w: 20, top: -22, bot: 2, col: '#16A34A' },
+          { w: 14, top: -36, bot: -14, col: '#22C55E' }
+        ];
+        for (const l of layers) {
+          c.beginPath();
+          c.moveTo(0, l.top);
+          c.lineTo(l.w, l.bot);
+          c.lineTo(-l.w, l.bot);
+          c.closePath();
+          c.fillStyle = l.col;
+          c.fill();
+          c.stroke();
+        }
+        c.restore();
+      }
+
+      function drawStall(c, x, y) {
+        c.save();
+        c.translate(x, y);
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 2;
+        // Base
+        c.fillStyle = '#92400E';
+        c.fillRect(-34, -8, 68, 32);
+        c.strokeRect(-34, -8, 68, 32);
+        // Awning
+        c.beginPath();
+        c.moveTo(-40, -8);
+        c.lineTo(40, -8);
+        c.lineTo(32, -28);
+        c.lineTo(-32, -28);
+        c.closePath();
+        c.fillStyle = '#DC2626';
+        c.fill();
+        c.stroke();
+        // White stripes
+        c.fillStyle = '#FFFFFF';
+        c.fillRect(-20, -24, 10, 14);
+        c.fillRect(10, -24, 10, 14);
+        c.restore();
+      }
+
+      function drawSnowman(c, x, y) {
+        c.save();
+        c.translate(x, y);
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 1.8;
+        c.fillStyle = '#FFFFFF';
+        c.beginPath(); c.arc(0, 12, 13, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.beginPath(); c.arc(0, -3, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+        // Scarf
+        c.fillStyle = '#EF4444';
+        c.fillRect(-7, 2, 14, 4);
+        c.strokeRect(-7, 2, 14, 4);
+        // Carrot
+        c.fillStyle = '#F97316';
+        c.beginPath(); c.moveTo(0, -3); c.lineTo(8, -1); c.lineTo(0, 1); c.closePath(); c.fill();
+        c.restore();
+      }
+
+      function drawPerson(c, p, t = 0) {
+        const phase = (p.x * 0.037 + p.y * 0.053);
+        const bob = Math.sin(t * 3.4 + phase) * 1.6;
+        const sway = Math.sin(t * 2.1 + phase) * 0.035;
+        const wave = Math.sin(t * 5.2 + phase) * 3.2;
+
+        c.save();
+        c.translate(p.x, p.y + bob);
+        c.rotate(sway);
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 1.7;
+
+        // Legs
+        c.fillStyle = '#334155';
+        c.fillRect(-6, 12, 5, 10);
+        c.strokeRect(-6, 12, 5, 10);
+        c.fillRect(1, 12, 5, 10);
+        c.strokeRect(1, 12, 5, 10);
+
+        // Coat
+        c.fillStyle = p.coat;
+        c.beginPath();
+        c.roundRect(-10, -4, 20, 18, 5);
+        c.fill();
+        c.stroke();
+
+        // Belt & Buckle (if any)
+        if (p.hasBelt) {
+          c.fillStyle = '#0F172A';
+          c.fillRect(-10, 5, 20, 3.5);
+          if (p.hasGoldBuckle) {
+            c.fillStyle = '#FBBF24';
+            c.fillRect(-3, 4.5, 6, 4.5);
+            c.strokeRect(-3, 4.5, 6, 4.5);
+          }
+        }
+
+        // Arms (varying pose + live waving)
+        c.strokeStyle = '#1E293B';
+        c.lineWidth = 4.5;
+        c.beginPath();
+        c.moveTo(-10, 0);
+        c.lineTo(-14, p.pose === 1 ? -6 + wave : 8);
+        c.moveTo(10, 0);
+        c.lineTo(14, p.pose === 2 ? -6 - wave : 8);
+        c.stroke();
+        c.strokeStyle = p.coat;
+        c.lineWidth = 2.5;
+        c.stroke();
+
+        // Head
+        c.lineWidth = 1.7;
+        c.strokeStyle = '#1E293B';
+        c.fillStyle = p.skin;
+        c.beginPath();
+        c.arc(0, -11, 7.5, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // Eyes
+        c.fillStyle = '#0F172A';
+        c.beginPath();
+        c.arc(-2.5, -12, 1, 0, Math.PI * 2);
+        c.arc(2.5, -12, 1, 0, Math.PI * 2);
+        c.fill();
+
+        // Beard
+        if (p.beard === 'full') {
+          c.fillStyle = '#FFFFFF';
+          c.beginPath();
+          c.moveTo(-7, -10);
+          c.quadraticCurveTo(0, 2, 7, -10);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        } else if (p.beard === 'short') {
+          c.fillStyle = '#FFFFFF';
+          c.beginPath();
+          c.moveTo(-5, -8);
+          c.quadraticCurveTo(0, -3, 5, -8);
+          c.closePath();
+          c.fill();
+          c.stroke();
+        }
+
+        // Hat
+        if (p.hatColor) {
+          c.fillStyle = p.hatColor;
+          c.beginPath();
+          c.moveTo(-8, -15);
+          c.lineTo(0, -27);
+          c.lineTo(8, -15);
+          c.closePath();
+          c.fill();
+          c.stroke();
+
+          // White trim
+          c.fillStyle = '#FFFFFF';
+          c.fillRect(-8.5, -17, 17, 3.5);
+          c.strokeRect(-8.5, -17, 17, 3.5);
+
+          // Pom-pom
+          if (p.hasPomPom) {
+            c.fillStyle = '#FFFFFF';
+            c.beginPath();
+            c.arc(0, -28, 3, 0, Math.PI * 2);
+            c.fill();
+            c.stroke();
+          }
+        }
+
+        c.restore();
+      }
+
+      // Draw Santa Reference Previews
+      function drawSantaRef(canvasId) {
+        const rc = document.getElementById(canvasId);
+        const rctx = rc.getContext('2d');
+        rctx.clearRect(0, 0, rc.width, rc.height);
+        rctx.save();
+        rctx.translate(rc.width / 2, rc.height / 2 + 10);
+        rctx.scale(1.6, 1.6);
+        drawPerson(rctx, {
+          x: 0, y: 0,
+          coat: '#DC2626',
+          skin: '#FDBA74',
+          hatColor: '#DC2626',
+          hasPomPom: true,
+          beard: 'full',
+          hasBelt: true,
+          hasGoldBuckle: true,
+          pose: 1
+        });
+        rctx.restore();
+      }
+      drawSantaRef('santa-ref-start');
+      drawSantaRef('santa-ref-side');
+
+      // ─── Level Generator ────────────────────────────────────────────────────
+      function generateLevel(idx) {
+        const cfg = LEVELS[idx];
+        entities = [];
+
+        // 1. Place Santa first in a non-edge spot
+        const sx = 120 + Math.random() * (WORLD_W - 240);
+        const sy = 120 + Math.random() * (WORLD_H - 220);
+
+        santaEntity = {
+          type: 'person',
+          isSanta: true,
+          x: sx,
+          y: sy,
+          coat: '#DC2626',
+          skin: '#FDBA74',
+          hatColor: '#DC2626',
+          hasPomPom: true,
+          beard: 'full',
+          hasBelt: true,
+          hasGoldBuckle: true,
+          pose: 0
+        };
+        entities.push(santaEntity);
+
+        // If partial or peeking, place a blocker right in front (slightly higher y)
+        if (cfg.hideMode === 'partial') {
+          entities.push({ type: 'tree', x: sx + 14, y: sy + 14, s: 0.9 });
+        } else if (cfg.hideMode === 'peeking') {
+          entities.push({ type: 'person', x: sx + 2, y: sy + 11, coat: '#2563EB', skin: '#FED7AA', hatColor: '#059669', hasPomPom: true, beard: 'none', hasBelt: false, pose: 0 });
+        }
+
+        // 2. Place Look-alikes (each differs by EXACTLY ONE detail)
+        for (let i = 0; i < cfg.lookalikes; i++) {
+          const variant = i % 3;
+          entities.push({
+            type: 'person',
+            isSanta: false,
+            x: 40 + Math.random() * (WORLD_W - 80),
+            y: 60 + Math.random() * (WORLD_H - 100),
+            coat: '#DC2626',
+            skin: '#FDBA74',
+            hatColor: '#DC2626',
+            hasPomPom: variant !== 0, // Variant 0: missing pom-pom
+            beard: variant === 1 ? 'none' : 'full', // Variant 1: no beard
+            hasBelt: true,
+            hasGoldBuckle: variant !== 2, // Variant 2: no gold buckle
+            pose: i % 3
+          });
+        }
+
+        // 3. Fill with Crowd, Trees, Stalls, Snowmen
+        const remaining = cfg.totalChars - cfg.lookalikes - 1;
+        for (let i = 0; i < remaining; i++) {
+          const x = 30 + Math.random() * (WORLD_W - 60);
+          const y = 50 + Math.random() * (WORLD_H - 80);
+          const r = Math.random();
+          if (r < 0.12) {
+            entities.push({ type: 'tree', x, y, s: 0.75 + Math.random() * 0.4 });
+          } else if (r < 0.16) {
+            entities.push({ type: 'stall', x, y });
+          } else if (r < 0.21) {
+            entities.push({ type: 'snowman', x, y });
+          } else {
+            entities.push({
+              type: 'person',
+              isSanta: false,
+              x, y,
+              coat: COAT_COLORS[Math.floor(Math.random() * COAT_COLORS.length)],
+              skin: SKIN_TONES[Math.floor(Math.random() * SKIN_TONES.length)],
+              hatColor: Math.random() < 0.8 ? HAT_COLORS[Math.floor(Math.random() * HAT_COLORS.length)] : null,
+              hasPomPom: Math.random() < 0.5,
+              beard: Math.random() < 0.15 ? 'short' : 'none',
+              hasBelt: Math.random() < 0.4,
+              hasGoldBuckle: false,
+              pose: Math.floor(Math.random() * 3)
+            });
+          }
+        }
+
+        // Sort by Y for top-down overlap depth
+        entities.sort((a, b) => a.y - b.y);
+      }
+
+      // ─── Render Puzzle Canvas (Live Character Animation) ────────────────────
+      const sceneFlakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * WORLD_W,
+        y: Math.random() * WORLD_H,
+        r: 1.8 + Math.random() * 2.4,
+        vy: 18 + Math.random() * 22,
+        vx: -8 + Math.random() * 16,
+      }));
+
+      function render(nowMs = performance.now()) {
+        const t = nowMs * 0.001;
+        const dpr = window.devicePixelRatio || 1;
+        const w = area.clientWidth;
+        const h = area.clientHeight;
+        if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+          canvas.width = w * dpr;
+          canvas.height = h * dpr;
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        ctx.save();
+        ctx.translate(cam.x, cam.y);
+        ctx.scale(cam.scale, cam.scale);
+
+        // Bright daytime snow ground + subtle cobblestone paths
+        ctx.fillStyle = '#F1F5F9';
+        ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+        ctx.fillStyle = '#E2E8F0';
+        for (let py = 120; py < WORLD_H; py += 220) {
+          ctx.fillRect(0, py, WORLD_W, 44);
+        }
+
+        // Draw all entities with live animation
+        for (const ent of entities) {
+          if (ent.type === 'tree') drawTree(ctx, ent.x, ent.y, ent.s);
+          else if (ent.type === 'stall') drawStall(ctx, ent.x, ent.y);
+          else if (ent.type === 'snowman') {
+            ctx.save();
+            ctx.translate(ent.x, ent.y);
+            ctx.rotate(Math.sin(t * 2.2 + ent.x * 0.05) * 0.045);
+            ctx.translate(-ent.x, -ent.y);
+            drawSnowman(ctx, ent.x, ent.y);
+            ctx.restore();
+          } else {
+            drawPerson(ctx, ent, t);
+          }
+        }
+
+        // Gentle drifting snow over the plaza
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        for (const fl of sceneFlakes) {
+          const fx = ((fl.x + fl.vx * t) % WORLD_W + WORLD_W) % WORLD_W;
+          const fy = ((fl.y + fl.vy * t) % WORLD_H + WORLD_H) % WORLD_H;
+          ctx.beginPath();
+          ctx.arc(fx, fy, fl.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hint Quarter Highlight
+        if (hintQuad) {
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+          ctx.strokeStyle = '#D97706';
+          ctx.lineWidth = 4;
+          ctx.fillRect(hintQuad.qx * (WORLD_W / 2), hintQuad.qy * (WORLD_H / 2), WORLD_W / 2, WORLD_H / 2);
+          ctx.strokeRect(hintQuad.qx * (WORLD_W / 2), hintQuad.qy * (WORLD_H / 2), WORLD_W / 2, WORLD_H / 2);
+        }
+
+        // Timeout Reveal Circle
+        if (revealSanta && santaEntity) {
+          ctx.strokeStyle = '#EF4444';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(santaEntity.x, santaEntity.y - 4, 28 + Math.sin(t * 6) * 3, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function getMinScale() {
+        const w = Math.max(1, area.clientWidth);
+        const h = Math.max(1, area.clientHeight);
+        return Math.max(w / WORLD_W, h / WORLD_H);
+      }
+
+      function resetCamera() {
+        const w = area.clientWidth;
+        const h = area.clientHeight;
+        const fitScale = getMinScale();
+        cam.scale = fitScale;
+        cam.x = (w - WORLD_W * cam.scale) / 2;
+        cam.y = (h - WORLD_H * cam.scale) / 2;
+        render();
+      }
+
+      function clampCamera() {
+        const w = area.clientWidth;
+        const h = area.clientHeight;
+        const minScale = getMinScale();
+        if (cam.scale < minScale) cam.scale = minScale;
+        const minX = Math.min(0, w - WORLD_W * cam.scale);
+        const minY = Math.min(0, h - WORLD_H * cam.scale);
+        cam.x = Math.max(minX, Math.min(0, cam.x));
+        cam.y = Math.max(minY, Math.min(0, cam.y));
+      }
+
+      function zoomAt(factor, cx, cy) {
+        const oldScale = cam.scale;
+        const minScale = getMinScale();
+        const newScale = Math.max(minScale, Math.min(3.2, oldScale * factor));
+        cam.x = cx - (cx - cam.x) * (newScale / oldScale);
+        cam.y = cy - (cy - cam.y) * (newScale / oldScale);
+        cam.scale = newScale;
+        clampCamera();
+        render();
+      }
+
+      // ─── Pointer & Touch Zoom/Pan + Tap Detection ──────────────────────────
+      canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        zoomAt(e.deltaY < 0 ? 1.15 : 0.87, e.clientX - rect.left, e.clientY - rect.top);
+      }, { passive: false });
+
+      canvas.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        dragMoved = false;
+        dragStart = { x: e.clientX, y: e.clientY };
+        camStart = { x: cam.x, y: cam.y };
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        const dx = e.clientX - dragStart.x;
+        const dy = e.clientY - dragStart.y;
+        if (Math.hypot(dx, dy) > 5) dragMoved = true;
+        cam.x = camStart.x + dx;
+        cam.y = camStart.y + dy;
+        clampCamera();
+        render();
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!dragMoved) handleTap(e.clientX, e.clientY);
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          dragMoved = false;
+          dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          camStart = { x: cam.x, y: cam.y };
+        } else if (e.touches.length === 2) {
+          isDragging = false;
+          pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (e.touches.length === 1 && isDragging) {
+          const dx = e.touches[0].clientX - dragStart.x;
+          const dy = e.touches[0].clientY - dragStart.y;
+          if (Math.hypot(dx, dy) > 6) dragMoved = true;
+          cam.x = camStart.x + dx;
+          cam.y = camStart.y + dy;
+          clampCamera();
+          render();
+        } else if (e.touches.length === 2) {
+          const newDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (pinchDist > 0) {
+            const rect = canvas.getBoundingClientRect();
+            const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
+            const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
+            zoomAt(newDist / pinchDist, cx, cy);
+          }
+          pinchDist = newDist;
+        }
+      }, { passive: false });
+
+      canvas.addEventListener('touchend', (e) => {
+        if (e.touches.length === 0 && isDragging && !dragMoved && e.changedTouches[0]) {
+          handleTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+        }
+        isDragging = false;
+        pinchDist = 0;
+      });
+
+      document.getElementById('zoom-in').addEventListener('click', () => zoomAt(1.25, area.clientWidth / 2, area.clientHeight / 2));
+      document.getElementById('zoom-out').addEventListener('click', () => zoomAt(0.8, area.clientWidth / 2, area.clientHeight / 2));
+      document.getElementById('zoom-reset').addEventListener('click', resetCamera);
+
+      // ─── Tap Logic ──────────────────────────────────────────────────────────
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        setTimeout(() => toastEl.classList.remove('show'), 1400);
+      }
+
+      function handleTap(clientX, clientY) {
+        if (!playing || !santaEntity) return;
+        const rect = canvas.getBoundingClientRect();
+        const wx = (clientX - rect.left - cam.x) / cam.scale;
+        const wy = (clientY - rect.top - cam.y) / cam.scale;
+
+        const dist = Math.hypot(wx - santaEntity.x, wy - (santaEntity.y - 6));
+        if (dist <= 26) {
+          // Found Santa!
+          playing = false;
+          clearInterval(timerId);
+          hintBtn.disabled = true;
+          const earned = timeLeft * LEVELS[levelIdx].num;
+          score += earned;
+          updateHUD();
+          sfxFound();
+
+          if (levelIdx < LEVELS.length - 1) {
+            document.getElementById('won-title').textContent = tr().wonTitle(LEVELS[levelIdx].num);
+            document.getElementById('won-desc').textContent = tr().wonDesc(timeLeft, earned);
+            modalWon.classList.add('active');
+          } else {
+            startFinale();
+          }
+        } else {
+          // Wrong tap
+          timeLeft = Math.max(0, timeLeft - 3);
+          updateHUD();
+          sfxWrong();
+          showToast(tr().notSanta);
+          if (timeLeft <= 0) handleTimeout();
+        }
+      }
+
+      // ─── Game Flow ──────────────────────────────────────────────────────────
+      function updateHUD() {
+        const L = tr();
+        hudLevel.textContent = L.levelHud(LEVELS[levelIdx].num);
+        hudTime.textContent = L.timeHud(timeLeft);
+        hudTime.classList.toggle('urgent', timeLeft <= 10 && playing);
+        hudScore.textContent = L.scoreHud(score);
+      }
+
+      function startLevel(idx) {
+        levelIdx = idx;
+        timeLeft = 30;
+        playing = true;
+        hintUsed = false;
+        hintQuad = null;
+        revealSanta = false;
+        hintBtn.disabled = false;
+
+        [modalStart, modalWon, modalTimeout, modalFinale].forEach(m => m.classList.remove('active'));
+        document.getElementById('finale-canvas').classList.remove('active');
+
+        generateLevel(idx);
+        resetCamera();
+        updateHUD();
+        if (!userMutedExplicitly) {
+          isMuted = false;
+          muteBtn.textContent = tr().soundOn;
+          muteBtn.setAttribute('aria-pressed', 'false');
+          startChristmasMusic();
+          sfxStart();
+        }
+
+        clearInterval(timerId);
+        timerId = setInterval(() => {
+          if (!playing) return;
+          timeLeft = Math.max(0, timeLeft - 1);
+          updateHUD();
+          if (timeLeft <= 0) handleTimeout();
+        }, 1000);
+      }
+
+      function handleTimeout() {
+        playing = false;
+        clearInterval(timerId);
+        hintBtn.disabled = true;
+        revealSanta = true;
+        resetCamera();
+        sfxTimeout();
+        if (levelIdx < LEVELS.length - 1) {
+          modalTimeout.classList.add('active');
+        } else {
+          startFinale();
+        }
+      }
+
+      hintBtn.addEventListener('click', () => {
+        if (!playing || hintUsed || !santaEntity) return;
+        hintUsed = true;
+        hintBtn.disabled = true;
+        timeLeft = Math.max(1, timeLeft - 8);
+        updateHUD();
+        hintQuad = {
+          qx: santaEntity.x < WORLD_W / 2 ? 0 : 1,
+          qy: santaEntity.y < WORLD_H / 2 ? 0 : 1
+        };
+        render();
+        sfxHint();
+        showToast(tr().hintToast);
+      });
+
+      document.getElementById('play-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
+      document.getElementById('next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
+      document.getElementById('timeout-next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
+      document.getElementById('again-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
+
+      // ─── Leaderboard (Google Sheet Web App + localStorage Fallback) ────────
+      // Paste your deployed Google Apps Script Web App URL below:
+      const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxm6skI2B8J4NIvc-EBBL4OomrgceE-ryj8Igt9mwAElSrA2METRLSF4NFov8rNomlx/exec';
+      const LB_KEY = 'capi_hidden_santa_board_v1';
+
+      function loadBoard() {
+        try {
+          const raw = window.localStorage.getItem(LB_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveScoreToLocalBoard(name, pts) {
+        if (pts <= 0) return loadBoard();
+        const board = loadBoard();
+        board.push({ name: name || tr().defaultPlayer, score: pts, ts: Date.now() });
+        board.sort((a, b) => b.score - a.score);
+        const top = board.slice(0, 5);
+        try { window.localStorage.setItem(LB_KEY, JSON.stringify(top)); } catch { }
+        return top;
+      }
+
+      async function fetchGlobalBoard() {
+        if (!GOOGLE_SHEET_API_URL) return loadBoard();
+        try {
+          const res = await fetch(GOOGLE_SHEET_API_URL, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            return data
+              .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 5);
+          }
+        } catch { }
+        return loadBoard();
+      }
+
+      async function submitGlobalScore(name, pts) {
+        const localTop = saveScoreToLocalBoard(name, pts);
+        if (!GOOGLE_SHEET_API_URL || pts <= 0) return localTop;
+        try {
+          const res = await fetch(GOOGLE_SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: name || tr().defaultPlayer, score: pts }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              return data
+                .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+            }
+          }
+        } catch { }
+        return fetchGlobalBoard();
+      }
+
+      function renderBoardInto(ulEl, board) {
+        if (!ulEl) return;
+        if (!board.length) {
+          ulEl.innerHTML = `<li class="lb-empty">${tr().lbEmpty}</li>`;
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+        ulEl.innerHTML = board.map((entry, idx) => `
+          <li class="lb-row ${idx === 0 ? 'lb-row--top' : ''}">
+            <span>${medals[idx] || (idx + 1) + '.'} ${String(entry.name).replace(/[<>&]/g, '')}</span>
+            <span style="color:#8B1E2D;">${entry.score}</span>
+          </li>
+        `).join('');
+      }
+
+      function pickMysteryName() {
+        const list = tr().mysteryNames || ['Mystery Elf'];
+        const base = list[Math.floor(Math.random() * list.length)];
+        const tag = Math.floor(10 + Math.random() * 89);
+        return `${base} #${tag}`;
+      }
+
+      let cachedMysteryName = '';
+      function getCurrentPlayerName() {
+        const inp = document.getElementById('player-name-input');
+        const typed = inp && inp.value.trim();
+        if (typed) return typed;
+        if (!cachedMysteryName) cachedMysteryName = pickMysteryName();
+        return cachedMysteryName;
+      }
+
+      // ─── Grand Finale (Sleigh + Fireworks) ──────────────────────────────────
+      function startFinale() {
+        sfxFinale();
+        const playerName = getCurrentPlayerName();
+        const localTop = saveScoreToLocalBoard(playerName, score);
+        renderBoardInto(document.getElementById('finale-lb-list'), localTop);
+        document.getElementById('finale-score').textContent = tr().finaleScore(score);
+        if (GOOGLE_SHEET_API_URL) {
+          submitGlobalScore(playerName, score).then((globalTop) => {
+            renderBoardInto(document.getElementById('finale-lb-list'), globalTop);
+          });
+        }
+        modalFinale.classList.add('active');
+        const fCanvas = document.getElementById('finale-canvas');
+        fCanvas.classList.add('active');
+        fCanvas.width = area.clientWidth;
+        fCanvas.height = area.clientHeight;
+        const fctx = fCanvas.getContext('2d');
+        let sleighX = -100;
+        const sparks = [];
+
+        function loop() {
+          if (!modalFinale.classList.contains('active')) return;
+          fctx.clearRect(0, 0, fCanvas.width, fCanvas.height);
+
+          // Sleigh
+          sleighX += 2.5;
+          if (sleighX > fCanvas.width + 120) sleighX = -100;
+          fctx.fillStyle = '#DC2626';
+          fctx.fillRect(sleighX, 50, 44, 18);
+          fctx.fillStyle = '#FBBF24';
+          fctx.fillRect(sleighX - 4, 68, 52, 4);
+
+          // Fireworks
+          if (Math.random() < 0.06) {
+            const cx = Math.random() * fCanvas.width;
+            const cy = Math.random() * fCanvas.height * 0.5;
+            const col = ['#FBBF24', '#EF4444', '#38BDF8', '#10B981'][Math.floor(Math.random() * 4)];
+            for (let i = 0; i < 16; i++) {
+              const a = (Math.PI * 2 * i) / 16;
+              sparks.push({ x: cx, y: cy, vx: Math.cos(a) * 2.5, vy: Math.sin(a) * 2.5, life: 1, col });
+            }
+          }
+          for (let i = sparks.length - 1; i >= 0; i--) {
+            const s = sparks[i];
+            s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.02;
+            if (s.life <= 0) { sparks.splice(i, 1); continue; }
+            fctx.globalAlpha = s.life;
+            fctx.fillStyle = s.col;
+            fctx.beginPath(); fctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2); fctx.fill();
+          }
+          fctx.globalAlpha = 1;
+          requestAnimationFrame(loop);
+        }
+        loop();
+      }
+
+      function applyHiddenSantaLang() {
+        const L = tr();
+        document.documentElement.lang = currentLang;
+        document.getElementById('lang-opt-en').classList.toggle('active', currentLang === 'en');
+        document.getElementById('lang-opt-si').classList.toggle('active', currentLang === 'si');
+        document.getElementById('back-link-top').textContent = L.backTop;
+        document.getElementById('back-link-finale').textContent = L.backBtn;
+        document.getElementById('hint-btn').textContent = L.hintBtn;
+        document.getElementById('mute-btn').textContent = isMuted ? L.muted : L.soundOn;
+        document.getElementById('zoom-reset').textContent = L.resetZoom;
+        document.getElementById('start-title').textContent = L.startTitle;
+        document.getElementById('start-desc').textContent = L.startDesc;
+        document.getElementById('play-btn').textContent = L.play;
+        document.getElementById('next-btn').textContent = L.nextLevel;
+        document.getElementById('timeout-title').textContent = L.timeoutTitle;
+        document.getElementById('timeout-desc').textContent = L.timeoutDesc;
+        document.getElementById('timeout-next-btn').textContent = L.nextLevel;
+        document.getElementById('finale-title').textContent = L.finaleTitle;
+        document.getElementById('finale-blessing').textContent = L.finaleBlessing;
+        document.getElementById('finale-quote').innerHTML = L.finaleQuote;
+        document.getElementById('again-btn').textContent = L.playAgain;
+        document.getElementById('share-challenge-btn').textContent = L.shareBtn;
+        document.getElementById('player-name-input').placeholder = L.namePlaceholder;
+        document.getElementById('finale-lb-title').textContent = L.lbTitle;
+        document.getElementById('finale-lb-badge').textContent = GOOGLE_SHEET_API_URL ? L.lbBadgeGlobal : L.lbBadge;
+        document.getElementById('modal-lb-title').textContent = L.lbTitle;
+        document.getElementById('modal-lb-sub').textContent = GOOGLE_SHEET_API_URL ? L.lbSub : L.lbSubLocal;
+        document.getElementById('lb-close-btn').textContent = L.closeBtn;
+        renderBoardInto(document.getElementById('finale-lb-list'), loadBoard());
+        renderBoardInto(document.getElementById('modal-lb-list'), loadBoard());
+        const qParams = new URLSearchParams(window.location.search);
+        const cName = qParams.get('challenger');
+        const cScore = qParams.get('score');
+        const cBanner = document.getElementById('challenger-banner');
+        if (cName && cScore) {
+          cBanner.textContent = L.beatChallenger(cName, cScore);
+          cBanner.classList.add('show');
+        }
+        document.getElementById('ref-title').textContent = L.refTitle;
+        document.getElementById('ref-list').innerHTML = L.refItems.map((item) => `<li>${item}</li>`).join('');
+        updateHUD();
+      }
+
+      document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+        persistLang(currentLang === 'en' ? 'si' : 'en');
+        applyHiddenSantaLang();
+      });
+
+      document.getElementById('lb-open-btn').addEventListener('click', async () => {
+        renderBoardInto(document.getElementById('modal-lb-list'), loadBoard());
+        document.getElementById('modal-lb').classList.add('active');
+        if (GOOGLE_SHEET_API_URL) {
+          const globalTop = await fetchGlobalBoard();
+          renderBoardInto(document.getElementById('modal-lb-list'), globalTop);
+        }
+      });
+      document.getElementById('lb-close-btn').addEventListener('click', () => {
+        document.getElementById('modal-lb').classList.remove('active');
+      });
+      document.getElementById('share-challenge-btn').addEventListener('click', async () => {
+        const u = new URL(window.location.href);
+        u.searchParams.set('challenger', getCurrentPlayerName());
+        u.searchParams.set('score', String(score));
+        u.searchParams.set('lang', currentLang);
+        try {
+          await navigator.clipboard.writeText(u.toString());
+        } catch { }
+        showToast(tr().shareCopied);
+      });
+
+      function animLoop(now) {
+        render(now);
+        requestAnimationFrame(animLoop);
+      }
+
+      window.addEventListener('resize', resetCamera);
+      persistLang(currentLang);
+      applyHiddenSantaLang();
+      generateLevel(0);
+      resetCamera();
+      requestAnimationFrame(animLoop);
+    })();
+  </script>
+</body>
+
+</html>

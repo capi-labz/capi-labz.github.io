@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initSurveyCards();
   initScrollReveal();
   initRouteErrorHandler();
-  initMemoTimePortal();
   initChristmasSnowfall();
 });
 
@@ -1089,30 +1088,7 @@ function initRouteErrorHandler() {
 }
 
 /* ==========================================================================
-   15. CAPI MEMO LOCKED PORTAL BUBBLE (COMING SOON)
-   ========================================================================== */
-function initMemoTimePortal() {
-  const bubbleBtn = document.getElementById('memo-portal-btn');
-  const labelBtn = document.getElementById('memo-portal-label');
-
-  if (!bubbleBtn) return;
-
-  function handleLockedClick(e) {
-    if (e) e.preventDefault();
-    bubbleBtn.classList.remove('is-locked-shake');
-    void bubbleBtn.offsetWidth;
-    bubbleBtn.classList.add('is-locked-shake');
-    if (typeof showToast === 'function') {
-      showToast('CAPI Memo is coming soon!');
-    }
-  }
-
-  bubbleBtn.addEventListener('click', handleLockedClick);
-  if (labelBtn) labelBtn.addEventListener('click', handleLockedClick);
-}
-
-/* ==========================================================================
-   16. INTERACTIVE CHRISTMAS SNOWFALL (Theme-Aware, Wind & Click Burst)
+   15. INTERACTIVE CHRISTMAS SNOWFALL (Theme-Aware, Wind & Click Burst)
    ========================================================================== */
 function initChristmasSnowfall() {
   const canvas = document.getElementById('christmas-snow-canvas');
