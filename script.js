@@ -583,7 +583,7 @@ function initContactModal() {
           </span>`;
       }
 
-      // Automatically dispatch message directly to capitechnoteam@gmail.com
+      // Automatically dispatch message directly to info@capilabz.com
       const payload = {
         name: name,
         email: email,
@@ -594,7 +594,7 @@ function initContactModal() {
       };
 
       try {
-        const response = await fetch('https://formsubmit.co/ajax/capitechnoteam@gmail.com', {
+        const response = await fetch('https://formsubmit.co/ajax/info@capilabz.com', {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -607,7 +607,7 @@ function initContactModal() {
 
         if (response.ok && (result.success === 'true' || result.success === true)) {
           closeModal();
-          showToast('Message sent directly to capitechnoteam@gmail.com!');
+          showToast('Message sent directly to info@capilabz.com!');
           form.reset();
         } else {
           // Reliable fallback to mailto draft if external service requires initial activation
@@ -630,12 +630,12 @@ function fallbackMailto(topicText, name, email, msg) {
   const modal = document.getElementById('contact-modal');
   if (modal) modal.classList.remove('active');
   document.body.style.overflow = '';
-  showToast('Opening email client for capitechnoteam@gmail.com...');
+  showToast('Opening email client for info@capilabz.com...');
   const mailSubject = encodeURIComponent(`CAPI Inquiry: ${topicText} - ${name}`);
   const mailBody = encodeURIComponent(
     `Hello CAPI Technologies Team,\n\n${msg}\n\n---\nSender Name: ${name}\nSender Email: ${email}\nInquiry Category: ${topicText}`
   );
-  window.location.href = `mailto:capitechnoteam@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+  window.location.href = `mailto:info@capilabz.com?subject=${mailSubject}&body=${mailBody}`;
   const form = document.getElementById('contact-form');
   if (form) form.reset();
 }
@@ -645,7 +645,7 @@ function initEmailCopy() {
   if (!copyBtn) return;
 
   copyBtn.addEventListener('click', () => {
-    const email = 'capitechnoteam@gmail.com';
+    const email = 'info@capilabz.com';
     navigator.clipboard.writeText(email).then(() => {
       showToast(`Copied official team email: ${email}`);
     }).catch(() => {
