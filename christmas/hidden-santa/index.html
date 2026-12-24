@@ -8,19 +8,27 @@
   <link rel="icon" type="image/png" href="../../Logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700;800&family=Fredoka:wght@600;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #F8FAFC;
-      --surface: #FFFFFF;
-      --text: #0F172A;
-      --muted: #475569;
-      --border: #E2E8F0;
-      --blue: #0066FF;
-      --blue-hover: #0052CC;
-      --red: #DC2626;
-      --font: 'Geist', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --bg: #0E2B20;
+      --pine-mid: #12372A;
+      --surface: #FFF4DC;
+      --surface-card: #FFFDF8;
+      --text: #36251E;
+      --muted: #63493E;
+      --border: #E2CCA0;
+      --gold: #E8B84B;
+      --berry: #8B1E2D;
+      --berry-bright: #D63B45;
+      --blue: #8B1E2D;
+      --blue-hover: #A82436;
+      --red: #D63B45;
+      --font: 'DM Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-display: 'Fredoka', 'Noto Sans Sinhala', sans-serif;
     }
 
     * {
@@ -32,55 +40,73 @@
 
     body {
       font-family: var(--font);
-      background: var(--bg);
+      background: radial-gradient(circle at 50% 0%, #1B4B39 0%, #12372A 48%, #0A221A 100%);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* Slim Top Bar */
+    /* Festive Top Bar */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 10px 16px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      padding: 10px 18px;
+      background: rgba(10, 34, 26, 0.85);
+      border-bottom: 2px solid rgba(232, 184, 75, 0.45);
+      backdrop-filter: blur(8px);
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
     }
 
     .back-link {
-      color: var(--text);
+      color: #FFF4DC;
       text-decoration: none;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.12);
+      border: 1.5px solid rgba(232, 184, 75, 0.4);
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .back-link:hover {
-      color: var(--blue);
+      background: rgba(255, 244, 220, 0.22);
+      transform: translateX(-2px);
     }
 
     .slim-hud {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      font-family: var(--font-display);
       font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
+      font-weight: 700;
+      color: #FFF4DC;
+    }
+
+    .slim-hud span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 244, 220, 0.1);
+      border: 1px solid rgba(232, 184, 75, 0.28);
     }
 
     .slim-hud .urgent {
-      color: var(--red);
+      background: #D63B45;
+      border-color: #E8B84B;
+      color: #FFFDF8;
       font-weight: 800;
     }
 
@@ -96,43 +122,52 @@
       gap: 3px;
       padding: 3px;
       border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #F1F5F9;
+      border: 1.5px solid rgba(232, 184, 75, 0.48);
+      background: rgba(255, 244, 220, 0.14);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
+
     .lang-pill span {
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      color: var(--muted);
+      color: #FFF4DC;
       transition: all 0.15s ease;
     }
+
     .lang-pill span.active {
-      background: var(--blue);
-      color: #FFFFFF;
+      background: var(--gold);
+      color: var(--text);
     }
 
     .btn {
-      font-family: var(--font);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 15px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-card);
       color: var(--text);
+      box-shadow: 0 3px 0 #D5BC8B;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
     }
 
     .btn:hover:not(:disabled) {
-      border-color: #CBD5E1;
-      background: #F1F5F9;
+      transform: translateY(-1px);
+      background: #FFF9EC;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #D5BC8B;
     }
 
     .btn:disabled {
@@ -141,15 +176,20 @@
     }
 
     .btn-primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #FFFFFF;
+      background: linear-gradient(160deg, var(--berry-bright) 0%, var(--berry) 100%);
+      border: 2px solid var(--gold);
+      color: #FFFDF8;
+      box-shadow: 0 4px 0 #5E111C, 0 8px 18px rgba(139, 30, 45, 0.28);
       font-weight: 700;
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--blue-hover);
-      border-color: var(--blue-hover);
+      background: linear-gradient(160deg, #E24852 0%, #9E2334 100%);
+      border-color: var(--gold);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      box-shadow: 0 1px 0 #5E111C;
     }
 
     /* Main Workspace */
@@ -167,12 +207,13 @@
     .puzzle-area {
       flex: 1;
       position: relative;
-      background: #E2E8F0;
-      border: 2px solid #1E293B;
-      border-radius: 14px;
+      background: #E7EFEA;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
       overflow: hidden;
       min-height: 460px;
-      height: calc(100vh - 90px);
+      height: calc(100vh - 96px);
       touch-action: none;
       user-select: none;
     }
@@ -199,32 +240,37 @@
     }
 
     .zoom-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid #1E293B;
-      background: #FFFFFF;
-      color: #0F172A;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-display);
       font-size: 16px;
       font-weight: 700;
+      box-shadow: 0 3px 0 #D5BC8B;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.12s ease;
     }
 
     .zoom-btn:hover {
-      background: #F1F5F9;
+      background: var(--surface-card);
+      transform: translateY(-1px);
     }
 
     /* Side Reference Panel (Desktop) / Compact Bar (Mobile) */
     .ref-panel {
-      width: 170px;
+      width: 184px;
       flex-shrink: 0;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+      border: 3px solid var(--gold);
+      border-radius: 20px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      padding: 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -234,9 +280,10 @@
     }
 
     .ref-title {
-      font-size: 13px;
+      font-family: var(--font-display);
+      font-size: 14px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--berry);
     }
 
     .ref-list {
@@ -280,15 +327,17 @@
     /* Toast */
     .toast {
       position: absolute;
-      top: 12px;
+      top: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0F172A;
-      color: #FFFFFF;
-      padding: 7px 14px;
-      border-radius: 8px;
+      background: var(--berry);
+      color: #FFF4DC;
+      border: 2px solid var(--gold);
+      padding: 8px 16px;
+      border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
@@ -300,11 +349,11 @@
       opacity: 1;
     }
 
-    /* Simple Solid Modals (No blur, no glass, no pills) */
+    /* Festive Parchment Modals */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(15, 23, 42, 0.72);
+      background: radial-gradient(circle at 50% 30%, rgba(18, 55, 42, 0.85), rgba(10, 34, 26, 0.9));
       display: none;
       align-items: center;
       justify-content: center;
@@ -318,9 +367,10 @@
 
     .dialog {
       background: var(--surface);
-      border: 2px solid #1E293B;
-      border-radius: 16px;
-      padding: 24px;
+      border: 3px solid var(--gold);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(139, 30, 45, 0.22);
+      padding: 26px 24px;
       max-width: 440px;
       width: 100%;
       text-align: center;
@@ -328,10 +378,11 @@
 
     .dialog h1,
     .dialog h2 {
-      font-size: 24px;
-      font-weight: 800;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
       margin-bottom: 8px;
-      color: var(--text);
+      color: var(--berry);
     }
 
     .dialog p {
@@ -344,16 +395,17 @@
     .dialog .santa-preview {
       margin: 0 auto 14px;
       display: block;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #F8FAFC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-card);
     }
 
     .dialog .quote {
-      border-left: 3px solid var(--blue);
-      padding: 8px 12px;
+      border-left: 3.5px solid var(--berry);
+      border-radius: 10px;
+      padding: 10px 14px;
       text-align: left;
-      background: #F8FAFC;
+      background: var(--surface-card);
       font-size: 13px;
       font-style: italic;
       color: var(--text);
@@ -373,6 +425,104 @@
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* Christmas Leaderboard Card (No Database — localStorage + Share Link) */
+    .xmas-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 9px 14px;
+      margin: 0 auto 14px;
+      display: block;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-card);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+
+    .xmas-input:focus {
+      border-color: var(--berry);
+    }
+
+    .challenger-banner {
+      display: none;
+      margin: 0 auto 12px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(139, 30, 45, 0.1);
+      border: 1.5px solid var(--berry);
+      color: var(--berry);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .challenger-banner.show {
+      display: block;
+    }
+
+    .lb-card {
+      background: var(--surface-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 0 0 14px;
+      text-align: left;
+    }
+
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--berry);
+      margin-bottom: 8px;
+    }
+
+    .lb-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(232, 184, 75, 0.28);
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    .lb-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: #FFF9EC;
+      border: 1px solid #EFE0BE;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .lb-row--top {
+      background: #FFF1EC;
+      border-color: #D63B45;
+    }
+
+    .lb-empty {
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+      padding: 6px 0;
     }
 
     /* Finale Canvas */
@@ -407,6 +557,7 @@
         <span id="lang-opt-en" class="active">EN</span>
         <span id="lang-opt-si">සිං</span>
       </button>
+      <button id="lb-open-btn" type="button" class="btn" title="Leaderboard">🏆</button>
       <button id="hint-btn" type="button" class="btn" disabled>Hint (-8s)</button>
       <button id="mute-btn" type="button" class="btn" aria-pressed="true">Muted</button>
     </div>
@@ -431,7 +582,10 @@
         <div class="dialog">
           <h1 id="start-title">Find the Hidden Santa</h1>
           <p id="start-desc">Find Santa in 30 seconds.</p>
+          <div id="challenger-banner" class="challenger-banner"></div>
           <canvas id="santa-ref-start" class="santa-preview" width="90" height="100"></canvas>
+          <input id="player-name-input" type="text" class="xmas-input" maxlength="20"
+            placeholder="Your name (optional)..." />
           <div class="dialog-actions">
             <button id="play-btn" type="button" class="btn btn-primary">Play</button>
           </div>
@@ -472,10 +626,32 @@
             “I will honour Christmas in my heart, and try to keep it all the year.”
             <span>— Charles Dickens, A Christmas Carol</span>
           </div>
-          <p id="finale-score" style="font-weight:700;color:#0066FF;"></p>
+          <p id="finale-score" style="font-weight:700;color:#8B1E2D;"></p>
+          <div class="lb-card">
+            <div class="lb-header">
+              <span id="finale-lb-title">🏆 Squad Leaderboard</span>
+              <span class="lb-badge" id="finale-lb-badge">THIS DEVICE</span>
+            </div>
+            <ul id="finale-lb-list" class="lb-list"></ul>
+          </div>
           <div class="dialog-actions">
             <button id="again-btn" type="button" class="btn btn-primary">Play again</button>
+            <button id="share-challenge-btn" type="button" class="btn">🔗 Challenge Friend</button>
             <a href="../../index.html" class="btn" id="back-link-finale">Back to portfolio</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Standalone Leaderboard Modal -->
+      <div id="modal-lb" class="overlay">
+        <div class="dialog" style="max-width:420px;">
+          <h2 id="modal-lb-title">🏆 Christmas Leaderboard</h2>
+          <p id="modal-lb-sub" style="margin-bottom:12px;">Top scores saved on this device</p>
+          <div class="lb-card">
+            <ul id="modal-lb-list" class="lb-list"></ul>
+          </div>
+          <div class="dialog-actions">
+            <button id="lb-close-btn" type="button" class="btn btn-primary">Close</button>
           </div>
         </div>
       </div>
@@ -502,99 +678,123 @@
       const WORLD_H = 950;
 
       const PREF_KEY = 'capi_exposed_xmas2026_prefs_v1';
-    const LANG_KEY = 'capi_xmas_lang_v1';
-    const HS_I18N = {
-      en: {
-        backTop: '← Back to portfolio',
-        backBtn: 'Back to portfolio',
-        levelHud: (n) => `Level ${n}/3`,
-        timeHud: (s) => `${s}s`,
-        scoreHud: (sc) => `Score: ${sc}`,
-        hintBtn: 'Hint (-8s)',
-        muted: 'Muted',
-        soundOn: 'Sound On',
-        resetZoom: 'Reset',
-        startTitle: 'Find the Hidden Santa',
-        startDesc: 'Find Santa in 30 seconds.',
-        play: 'Play',
-        wonTitle: (n) => `Level ${n} Complete!`,
-        wonDesc: (t, pts) => `Found Santa with ${t}s left (+${pts} pts).`,
-        nextLevel: 'Next Level',
-        timeoutTitle: "Time's Up!",
-        timeoutDesc: 'Santa was hiding in the highlighted spot.',
-        finaleTitle: 'Game Complete — Merry Christmas!',
-        finaleBlessing: 'May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry Christmas!',
-        finaleQuote: '“I will honour Christmas in my heart, and try to keep it all the year.”<span>— Charles Dickens, A Christmas Carol</span>',
-        finaleScore: (sc) => `Total Score: ${sc} pts`,
-        playAgain: 'Play again',
-        refTitle: 'Find This Santa',
-        refItems: ['Red hat + white pom-pom', 'Full white beard', 'Black belt + gold buckle'],
-        notSanta: 'Not Santa! (-3s)',
-        hintToast: 'Quarter highlighted! (-8s)',
-      },
-      si: {
-        backTop: '← මුල් පිටුවට',
-        backBtn: 'මුල් පිටුවට',
-        levelHud: (n) => `අදියර ${n}/3`,
-        timeHud: (s) => `තත්. ${s}`,
-        scoreHud: (sc) => `ලකුණු: ${sc}`,
-        hintBtn: 'ඉඟිය (-තත්. 8)',
-        muted: 'නිහඬයි',
-        soundOn: 'ශබ්දය ඇත',
-        resetZoom: 'යළි සකසන්න',
-        startTitle: 'සැඟවුණු සැන්ටාව සොයන්න',
-        startDesc: 'තත්පර 30ක් ඇතුළත සැන්ටාව සොයාගන්න.',
-        play: 'ක්‍රීඩා කරන්න',
-        wonTitle: (n) => `අදියර ${n} සම්පූර්ණයි!`,
-        wonDesc: (t, pts) => `තත්පර ${t}ක් ඉතිරිව තිබියදී සැන්ටාව සොයාගත්තා (+ලකුණු ${pts}).`,
-        nextLevel: 'ඊළඟ අදියර',
-        timeoutTitle: 'කාලය අවසන්!',
-        timeoutDesc: 'සැන්ටා සැඟවී සිටියේ ලකුණු කර ඇති ස්ථානයේයි.',
-        finaleTitle: 'ක්‍රීඩාව අවසන් — සුබ නත්තලක්!',
-        finaleBlessing: 'ඔබේ නිවස උණුසුමෙන්, සිත සතුටින් පිරී ඉතිරෙන, සාමය, නිරෝගීකම සහ සෞභාග්‍යය පිරි සුබ නව වසරක් හා සුබ නත්තලක් වේවා!',
-        finaleQuote: '“මම මගේ හදවතේ නත්තලට ගරු කරමින්, මුළු වසර පුරාම එය රැකගැනීමට උත්සාහ කරමි.”<span>— චාල්ස් ඩිකන්ස්, A Christmas Carol</span>',
-        finaleScore: (sc) => `මුළු ලකුණු: ${sc}`,
-        playAgain: 'නැවත ක්‍රීඩා කරන්න',
-        refTitle: 'මේ සැන්ටාව සොයන්න',
-        refItems: ['රතු තොප්පිය + සුදු බෝලය', 'සම්පූර්ණ සුදු රැවුල', 'කළු පටිය + රන් ගාංචුව'],
-        notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
-        hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
-      },
-    };
+      const LANG_KEY = 'capi_xmas_lang_v1';
+      const HS_I18N = {
+        en: {
+          backTop: '← Back to portfolio',
+          backBtn: 'Back to portfolio',
+          levelHud: (n) => `Level ${n}/3`,
+          timeHud: (s) => `${s}s`,
+          scoreHud: (sc) => `Score: ${sc}`,
+          hintBtn: 'Hint (-8s)',
+          muted: 'Muted',
+          soundOn: 'Sound On',
+          resetZoom: 'Reset',
+          startTitle: 'Find the Hidden Santa',
+          startDesc: 'Find Santa in 30 seconds.',
+          play: 'Play',
+          wonTitle: (n) => `Level ${n} Complete!`,
+          wonDesc: (t, pts) => `Found Santa with ${t}s left (+${pts} pts).`,
+          nextLevel: 'Next Level',
+          timeoutTitle: "Time's Up!",
+          timeoutDesc: 'Santa was hiding in the highlighted spot.',
+          finaleTitle: 'Game Complete — Merry Christmas!',
+          finaleBlessing: 'May your home be warm, your heart be light, and the year ahead bring you peace, good health and joy. Merry Christmas!',
+          finaleQuote: '“I will honour Christmas in my heart, and try to keep it all the year.”<span>— Charles Dickens, A Christmas Carol</span>',
+          finaleScore: (sc) => `Total Score: ${sc} pts`,
+          playAgain: 'Play again',
+          refTitle: 'Find This Santa',
+          refItems: ['Red hat + white pom-pom', 'Full white beard', 'Black belt + gold buckle'],
+          notSanta: 'Not Santa! (-3s)',
+          hintToast: 'Quarter highlighted! (-8s)',
+          namePlaceholder: 'Your name (optional)...',
+          defaultPlayer: 'Santa Seeker',
+          lbTitle: '🏆 Christmas Leaderboard',
+          lbSub: 'Top scores across all players',
+          lbSubLocal: 'Top scores saved on this device',
+          lbBadgeGlobal: 'GLOBAL',
+          lbBadge: 'THIS DEVICE',
+          lbEmpty: 'No scores yet — play a round!',
+          shareBtn: '🔗 Challenge Friend',
+          shareCopied: 'Challenge link copied!',
+          closeBtn: 'Close',
+          beatChallenger: (n, s) => `🎯 Challenge: Beat ${n}'s score of ${s} pts!`,
+        },
+        si: {
+          backTop: '← මුල් පිටුවට',
+          backBtn: 'මුල් පිටුවට',
+          levelHud: (n) => `අදියර ${n}/3`,
+          timeHud: (s) => `තත්. ${s}`,
+          scoreHud: (sc) => `ලකුණු: ${sc}`,
+          hintBtn: 'ඉඟිය (-තත්. 8)',
+          muted: 'නිහඬයි',
+          soundOn: 'ශබ්දය ඇත',
+          resetZoom: 'යළි සකසන්න',
+          startTitle: 'සැඟවුණු සැන්ටාව සොයන්න',
+          startDesc: 'තත්පර 30ක් ඇතුළත සැන්ටාව සොයාගන්න.',
+          play: 'ක්‍රීඩා කරන්න',
+          wonTitle: (n) => `අදියර ${n} සම්පූර්ණයි!`,
+          wonDesc: (t, pts) => `තත්පර ${t}ක් ඉතිරිව තිබියදී සැන්ටාව සොයාගත්තා (+ලකුණු ${pts}).`,
+          nextLevel: 'ඊළඟ අදියර',
+          timeoutTitle: 'කාලය අවසන්!',
+          timeoutDesc: 'සැන්ටා සැඟවී සිටියේ ලකුණු කර ඇති ස්ථානයේයි.',
+          finaleTitle: 'ක්‍රීඩාව අවසන් — සුබ නත්තලක්!',
+          finaleBlessing: 'ඔබේ නිවස උණුසුමෙන්, සිත සතුටින් පිරී ඉතිරෙන, සාමය, නිරෝගීකම සහ සෞභාග්‍යය පිරි සුබ නව වසරක් හා සුබ නත්තලක් වේවා!',
+          finaleQuote: '“මම මගේ හදවතේ නත්තලට ගරු කරමින්, මුළු වසර පුරාම එය රැකගැනීමට උත්සාහ කරමි.”<span>— චාල්ස් ඩිකන්ස්, A Christmas Carol</span>',
+          finaleScore: (sc) => `මුළු ලකුණු: ${sc}`,
+          playAgain: 'නැවත ක්‍රීඩා කරන්න',
+          refTitle: 'මේ සැන්ටාව සොයන්න',
+          refItems: ['රතු තොප්පිය + සුදු බෝලය', 'සම්පූර්ණ සුදු රැවුල', 'කළු පටිය + රන් ගාංචුව'],
+          notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
+          hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
+          namePlaceholder: 'ඔබේ නම (අත්‍යවශ්‍ය නොවේ)...',
+          defaultPlayer: 'ක්‍රීඩකයා',
+          lbTitle: '🏆 නත්තල් ප්‍රමුඛ පුවරුව',
+          lbSub: 'සියලුම ක්‍රීඩකයන්ගේ ඉහළම ලකුණු',
+          lbSubLocal: 'මෙම උපාංගයේ සුරැකි ඉහළම ලකුණු',
+          lbBadgeGlobal: 'සමස්ත',
+          lbBadge: 'මෙම උපාංගය',
+          lbEmpty: 'තවම ලකුණු නැත — ක්‍රීඩා කරන්න!',
+          shareBtn: '🔗 මිතුරෙකුට අභියෝග කරන්න',
+          shareCopied: 'අභියෝග ලින්ක් එක පිටපත් විය!',
+          closeBtn: 'වසන්න',
+          beatChallenger: (n, s) => `🎯 අභියෝගය: ${n} ගේ ලකුණු ${s} පරදවන්න!`,
+        },
+      };
 
-    function detectInitialLang() {
-      try {
-        const q = new URLSearchParams(window.location.search).get('lang');
-        if (q === 'si' || q === 'en') return q;
-        const rawPrefs = window.localStorage.getItem(PREF_KEY);
-        if (rawPrefs) {
-          const parsed = JSON.parse(rawPrefs);
-          if (parsed && (parsed.lang === 'si' || parsed.lang === 'en')) return parsed.lang;
-        }
-        const saved = window.localStorage.getItem(LANG_KEY);
-        if (saved === 'si' || saved === 'en') return saved;
-      } catch {}
-      return 'en';
-    }
+      function detectInitialLang() {
+        try {
+          const q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'si' || q === 'en') return q;
+          const rawPrefs = window.localStorage.getItem(PREF_KEY);
+          if (rawPrefs) {
+            const parsed = JSON.parse(rawPrefs);
+            if (parsed && (parsed.lang === 'si' || parsed.lang === 'en')) return parsed.lang;
+          }
+          const saved = window.localStorage.getItem(LANG_KEY);
+          if (saved === 'si' || saved === 'en') return saved;
+        } catch { }
+        return 'en';
+      }
 
-    let currentLang = detectInitialLang();
+      let currentLang = detectInitialLang();
 
-    function persistLang(lang) {
-      currentLang = lang;
-      try {
-        window.localStorage.setItem(LANG_KEY, lang);
-        const raw = window.localStorage.getItem(PREF_KEY);
-        const prefs = raw ? JSON.parse(raw) : {};
-        prefs.lang = lang;
-        window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
-      } catch {}
-    }
+      function persistLang(lang) {
+        currentLang = lang;
+        try {
+          window.localStorage.setItem(LANG_KEY, lang);
+          const raw = window.localStorage.getItem(PREF_KEY);
+          const prefs = raw ? JSON.parse(raw) : {};
+          prefs.lang = lang;
+          window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+        } catch { }
+      }
 
-    function tr() {
-      return HS_I18N[currentLang] || HS_I18N.en;
-    }
+      function tr() {
+        return HS_I18N[currentLang] || HS_I18N.en;
+      }
 
-    const LEVELS = [
+      const LEVELS = [
         { num: 1, name: 'Level 1', totalChars: 150, lookalikes: 5, hideMode: 'open' },
         { num: 2, name: 'Level 2', totalChars: 300, lookalikes: 15, hideMode: 'partial' },
         { num: 3, name: 'Level 3', totalChars: 500, lookalikes: 30, hideMode: 'peeking' }
@@ -674,7 +874,7 @@
           gain.connect(c.destination);
           osc.start(t0);
           osc.stop(t0 + dur + 0.02);
-        } catch {}
+        } catch { }
       }
 
       function playSleighTick(vol = 0.02) {
@@ -700,7 +900,7 @@
           hp.connect(g);
           g.connect(c.destination);
           src.start(t0);
-        } catch {}
+        } catch { }
       }
 
       // "We Wish You a Merry Christmas" (distinct from EXPOSED.'s Jingle Bells)
@@ -869,9 +1069,15 @@
         c.restore();
       }
 
-      function drawPerson(c, p) {
+      function drawPerson(c, p, t = 0) {
+        const phase = (p.x * 0.037 + p.y * 0.053);
+        const bob = Math.sin(t * 3.4 + phase) * 1.6;
+        const sway = Math.sin(t * 2.1 + phase) * 0.035;
+        const wave = Math.sin(t * 5.2 + phase) * 3.2;
+
         c.save();
-        c.translate(p.x, p.y);
+        c.translate(p.x, p.y + bob);
+        c.rotate(sway);
         c.strokeStyle = '#1E293B';
         c.lineWidth = 1.7;
 
@@ -900,14 +1106,14 @@
           }
         }
 
-        // Arms (varying pose)
+        // Arms (varying pose + live waving)
         c.strokeStyle = '#1E293B';
         c.lineWidth = 4.5;
         c.beginPath();
         c.moveTo(-10, 0);
-        c.lineTo(-14, p.pose === 1 ? -6 : 8);
+        c.lineTo(-14, p.pose === 1 ? -6 + wave : 8);
         c.moveTo(10, 0);
-        c.lineTo(14, p.pose === 2 ? -6 : 8);
+        c.lineTo(14, p.pose === 2 ? -6 - wave : 8);
         c.stroke();
         c.strokeStyle = p.coat;
         c.lineWidth = 2.5;
@@ -1085,8 +1291,17 @@
         entities.sort((a, b) => a.y - b.y);
       }
 
-      // ─── Render Puzzle Canvas ───────────────────────────────────────────────
-      function render() {
+      // ─── Render Puzzle Canvas (Live Character Animation) ────────────────────
+      const sceneFlakes = Array.from({ length: 42 }, () => ({
+        x: Math.random() * WORLD_W,
+        y: Math.random() * WORLD_H,
+        r: 1.8 + Math.random() * 2.4,
+        vy: 18 + Math.random() * 22,
+        vx: -8 + Math.random() * 16,
+      }));
+
+      function render(nowMs = performance.now()) {
+        const t = nowMs * 0.001;
         const dpr = window.devicePixelRatio || 1;
         const w = area.clientWidth;
         const h = area.clientHeight;
@@ -1111,12 +1326,30 @@
           ctx.fillRect(0, py, WORLD_W, 44);
         }
 
-        // Draw all entities
+        // Draw all entities with live animation
         for (const ent of entities) {
           if (ent.type === 'tree') drawTree(ctx, ent.x, ent.y, ent.s);
           else if (ent.type === 'stall') drawStall(ctx, ent.x, ent.y);
-          else if (ent.type === 'snowman') drawSnowman(ctx, ent.x, ent.y);
-          else drawPerson(ctx, ent);
+          else if (ent.type === 'snowman') {
+            ctx.save();
+            ctx.translate(ent.x, ent.y);
+            ctx.rotate(Math.sin(t * 2.2 + ent.x * 0.05) * 0.045);
+            ctx.translate(-ent.x, -ent.y);
+            drawSnowman(ctx, ent.x, ent.y);
+            ctx.restore();
+          } else {
+            drawPerson(ctx, ent, t);
+          }
+        }
+
+        // Gentle drifting snow over the plaza
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+        for (const fl of sceneFlakes) {
+          const fx = ((fl.x + fl.vx * t) % WORLD_W + WORLD_W) % WORLD_W;
+          const fy = ((fl.y + fl.vy * t) % WORLD_H + WORLD_H) % WORLD_H;
+          ctx.beginPath();
+          ctx.arc(fx, fy, fl.r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
         // Hint Quarter Highlight
@@ -1133,17 +1366,23 @@
           ctx.strokeStyle = '#EF4444';
           ctx.lineWidth = 4;
           ctx.beginPath();
-          ctx.arc(santaEntity.x, santaEntity.y - 4, 28, 0, Math.PI * 2);
+          ctx.arc(santaEntity.x, santaEntity.y - 4, 28 + Math.sin(t * 6) * 3, 0, Math.PI * 2);
           ctx.stroke();
         }
 
         ctx.restore();
       }
 
+      function getMinScale() {
+        const w = Math.max(1, area.clientWidth);
+        const h = Math.max(1, area.clientHeight);
+        return Math.max(w / WORLD_W, h / WORLD_H);
+      }
+
       function resetCamera() {
         const w = area.clientWidth;
         const h = area.clientHeight;
-        const fitScale = Math.max(w / WORLD_W, h / WORLD_H);
+        const fitScale = getMinScale();
         cam.scale = fitScale;
         cam.x = (w - WORLD_W * cam.scale) / 2;
         cam.y = (h - WORLD_H * cam.scale) / 2;
@@ -1153,6 +1392,8 @@
       function clampCamera() {
         const w = area.clientWidth;
         const h = area.clientHeight;
+        const minScale = getMinScale();
+        if (cam.scale < minScale) cam.scale = minScale;
         const minX = Math.min(0, w - WORLD_W * cam.scale);
         const minY = Math.min(0, h - WORLD_H * cam.scale);
         cam.x = Math.max(minX, Math.min(0, cam.x));
@@ -1161,7 +1402,8 @@
 
       function zoomAt(factor, cx, cy) {
         const oldScale = cam.scale;
-        const newScale = Math.max(0.55, Math.min(3.2, oldScale * factor));
+        const minScale = getMinScale();
+        const newScale = Math.max(minScale, Math.min(3.2, oldScale * factor));
         cam.x = cx - (cx - cam.x) * (newScale / oldScale);
         cam.y = cy - (cy - cam.y) * (newScale / oldScale);
         cam.scale = newScale;
@@ -1368,10 +1610,101 @@
       document.getElementById('timeout-next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
       document.getElementById('again-btn').addEventListener('click', () => { score = 0; startLevel(0); });
 
+      // ─── Leaderboard (Google Sheet Web App + localStorage Fallback) ────────
+      // Paste your deployed Google Apps Script Web App URL below:
+      const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxm6skI2B8J4NIvc-EBBL4OomrgceE-ryj8Igt9mwAElSrA2METRLSF4NFov8rNomlx/exec';
+      const LB_KEY = 'capi_hidden_santa_board_v1';
+
+      function loadBoard() {
+        try {
+          const raw = window.localStorage.getItem(LB_KEY);
+          const arr = raw ? JSON.parse(raw) : [];
+          return Array.isArray(arr) ? arr : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveScoreToLocalBoard(name, pts) {
+        if (pts <= 0) return loadBoard();
+        const board = loadBoard();
+        board.push({ name: name || tr().defaultPlayer, score: pts, ts: Date.now() });
+        board.sort((a, b) => b.score - a.score);
+        const top = board.slice(0, 5);
+        try { window.localStorage.setItem(LB_KEY, JSON.stringify(top)); } catch { }
+        return top;
+      }
+
+      async function fetchGlobalBoard() {
+        if (!GOOGLE_SHEET_API_URL) return loadBoard();
+        try {
+          const res = await fetch(GOOGLE_SHEET_API_URL, { method: 'GET' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (Array.isArray(data)) {
+            return data
+              .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
+              .sort((a, b) => b.score - a.score)
+              .slice(0, 5);
+          }
+        } catch { }
+        return loadBoard();
+      }
+
+      async function submitGlobalScore(name, pts) {
+        const localTop = saveScoreToLocalBoard(name, pts);
+        if (!GOOGLE_SHEET_API_URL || pts <= 0) return localTop;
+        try {
+          const res = await fetch(GOOGLE_SHEET_API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ name: name || tr().defaultPlayer, score: pts }),
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) {
+              return data
+                .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
+                .sort((a, b) => b.score - a.score)
+                .slice(0, 5);
+            }
+          }
+        } catch { }
+        return fetchGlobalBoard();
+      }
+
+      function renderBoardInto(ulEl, board) {
+        if (!ulEl) return;
+        if (!board.length) {
+          ulEl.innerHTML = `<li class="lb-empty">${tr().lbEmpty}</li>`;
+          return;
+        }
+        const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+        ulEl.innerHTML = board.map((entry, idx) => `
+          <li class="lb-row ${idx === 0 ? 'lb-row--top' : ''}">
+            <span>${medals[idx] || (idx + 1) + '.'} ${String(entry.name).replace(/[<>&]/g, '')}</span>
+            <span style="color:#8B1E2D;">${entry.score}</span>
+          </li>
+        `).join('');
+      }
+
+      function getCurrentPlayerName() {
+        const inp = document.getElementById('player-name-input');
+        return (inp && inp.value.trim()) || tr().defaultPlayer;
+      }
+
       // ─── Grand Finale (Sleigh + Fireworks) ──────────────────────────────────
       function startFinale() {
         sfxFinale();
+        const playerName = getCurrentPlayerName();
+        const localTop = saveScoreToLocalBoard(playerName, score);
+        renderBoardInto(document.getElementById('finale-lb-list'), localTop);
         document.getElementById('finale-score').textContent = tr().finaleScore(score);
+        if (GOOGLE_SHEET_API_URL) {
+          submitGlobalScore(playerName, score).then((globalTop) => {
+            renderBoardInto(document.getElementById('finale-lb-list'), globalTop);
+          });
+        }
         modalFinale.classList.add('active');
         const fCanvas = document.getElementById('finale-canvas');
         fCanvas.classList.add('active');
@@ -1438,6 +1771,23 @@
         document.getElementById('finale-blessing').textContent = L.finaleBlessing;
         document.getElementById('finale-quote').innerHTML = L.finaleQuote;
         document.getElementById('again-btn').textContent = L.playAgain;
+        document.getElementById('share-challenge-btn').textContent = L.shareBtn;
+        document.getElementById('player-name-input').placeholder = L.namePlaceholder;
+        document.getElementById('finale-lb-title').textContent = L.lbTitle;
+        document.getElementById('finale-lb-badge').textContent = GOOGLE_SHEET_API_URL ? L.lbBadgeGlobal : L.lbBadge;
+        document.getElementById('modal-lb-title').textContent = L.lbTitle;
+        document.getElementById('modal-lb-sub').textContent = GOOGLE_SHEET_API_URL ? L.lbSub : L.lbSubLocal;
+        document.getElementById('lb-close-btn').textContent = L.closeBtn;
+        renderBoardInto(document.getElementById('finale-lb-list'), loadBoard());
+        renderBoardInto(document.getElementById('modal-lb-list'), loadBoard());
+        const qParams = new URLSearchParams(window.location.search);
+        const cName = qParams.get('challenger');
+        const cScore = qParams.get('score');
+        const cBanner = document.getElementById('challenger-banner');
+        if (cName && cScore) {
+          cBanner.textContent = L.beatChallenger(cName, cScore);
+          cBanner.classList.add('show');
+        }
         document.getElementById('ref-title').textContent = L.refTitle;
         document.getElementById('ref-list').innerHTML = L.refItems.map((item) => `<li>${item}</li>`).join('');
         updateHUD();
@@ -1448,11 +1798,39 @@
         applyHiddenSantaLang();
       });
 
+      document.getElementById('lb-open-btn').addEventListener('click', async () => {
+        renderBoardInto(document.getElementById('modal-lb-list'), loadBoard());
+        document.getElementById('modal-lb').classList.add('active');
+        if (GOOGLE_SHEET_API_URL) {
+          const globalTop = await fetchGlobalBoard();
+          renderBoardInto(document.getElementById('modal-lb-list'), globalTop);
+        }
+      });
+      document.getElementById('lb-close-btn').addEventListener('click', () => {
+        document.getElementById('modal-lb').classList.remove('active');
+      });
+      document.getElementById('share-challenge-btn').addEventListener('click', async () => {
+        const u = new URL(window.location.href);
+        u.searchParams.set('challenger', getCurrentPlayerName());
+        u.searchParams.set('score', String(score));
+        u.searchParams.set('lang', currentLang);
+        try {
+          await navigator.clipboard.writeText(u.toString());
+        } catch { }
+        showToast(tr().shareCopied);
+      });
+
+      function animLoop(now) {
+        render(now);
+        requestAnimationFrame(animLoop);
+      }
+
       window.addEventListener('resize', resetCamera);
       persistLang(currentLang);
       applyHiddenSantaLang();
       generateLevel(0);
       resetCamera();
+      requestAnimationFrame(animLoop);
     })();
   </script>
 </body>
