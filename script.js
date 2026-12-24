@@ -51,18 +51,20 @@ function initNavbarScroll() {
 }
 
 function initMobileNav() {
-  const toggleBtn = document.getElementById('mobile-menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const toggleBtn = document.getElementById('mobile-menu-btn') || document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-nav') || document.getElementById('mobile-menu');
   if (!toggleBtn || !mobileMenu) return;
 
   toggleBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
+    const isHidden = mobileMenu.classList.toggle('hidden');
+    toggleBtn.setAttribute('aria-expanded', String(!isHidden));
   });
 
   // Close on nav link click
   mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');
+      toggleBtn.setAttribute('aria-expanded', 'false');
     });
   });
 }

@@ -18,20 +18,24 @@ class SoundEngine {
       this.unlockAndStart();
 
       // Fallback if browser keeps AudioContext suspended until first user gesture
+      // iOS Safari requires touchend/click + a silent buffer playback to unlock Web Audio.
       const unlockOnFirstGesture = (event) => {
         if (event.target && event.target.closest && event.target.closest('#btn-sound-toggle')) {
           return;
         }
         if (!this.enabled) return;
-        this.unlockAndStart();
-        if (this.ctx && this.ctx.state === 'running') {
+        this.unlockAndStart(() => {
           window.removeEventListener('pointerdown', unlockOnFirstGesture, true);
           window.removeEventListener('touchstart', unlockOnFirstGesture, true);
+          window.removeEventListener('touchend', unlockOnFirstGesture, true);
+          window.removeEventListener('click', unlockOnFirstGesture, true);
           window.removeEventListener('keydown', unlockOnFirstGesture, true);
-        }
+        });
       };
       window.addEventListener('pointerdown', unlockOnFirstGesture, true);
       window.addEventListener('touchstart', unlockOnFirstGesture, true);
+      window.addEventListener('touchend', unlockOnFirstGesture, true);
+      window.addEventListener('click', unlockOnFirstGesture, true);
       window.addEventListener('keydown', unlockOnFirstGesture, true);
     }
 
@@ -47,18 +51,34 @@ class SoundEngine {
     });
   }
 
-  unlockAndStart() {
+  playSilentUnlock(ctx) {
+    try {
+      const buf = ctx.createBuffer(1, 1, 22050);
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.connect(ctx.destination);
+      src.start(0);
+    } catch {}
+  }
+
+  unlockAndStart(onRunning) {
     if (!this.enabled) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    this.playSilentUnlock(ctx);
     if (ctx.state === 'suspended') {
       ctx.resume().then(() => {
+        this.playSilentUnlock(ctx);
         if (this.enabled && !document.hidden) {
           this.startMusicLoop();
+        }
+        if (ctx.state === 'running' && typeof onRunning === 'function') {
+          onRunning();
         }
       }).catch(() => {});
     } else {
       this.startMusicLoop();
+      if (typeof onRunning === 'function') onRunning();
     }
   }
 

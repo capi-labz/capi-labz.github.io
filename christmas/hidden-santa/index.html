@@ -47,16 +47,20 @@
       flex-direction: column;
     }
 
-    /* Festive Top Bar */
+    /* Festive Top Bar (Sticky so timer stays visible on mobile) */
     .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       padding: 10px 18px;
-      background: rgba(10, 34, 26, 0.85);
+      background: rgba(10, 34, 26, 0.94);
       border-bottom: 2px solid rgba(232, 184, 75, 0.45);
       backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     .topbar-left {
@@ -336,8 +340,8 @@
       }
 
       .puzzle-area {
-        height: 62vh;
-        min-height: 320px;
+        height: calc(100dvh - 190px);
+        min-height: 290px;
       }
 
       .ref-panel {
@@ -899,7 +903,13 @@
       function ensureAudio() {
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          // iOS Safari unlock: play 1-sample silent buffer inside user gesture
+          const buf = audioCtx.createBuffer(1, 1, 22050);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          src.connect(audioCtx.destination);
+          src.start(0);
           return audioCtx;
         } catch {
           return null;

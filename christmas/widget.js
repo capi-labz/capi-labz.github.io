@@ -183,7 +183,13 @@
     if (soundMuted || musicTimer) return;
     try {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      // iOS Safari unlock: play 1-sample silent buffer inside user gesture
+      const buf = audioCtx.createBuffer(1, 1, 22050);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start(0);
       nextBeatTime = audioCtx.currentTime + 0.04;
       runLookaheadScheduler();
       musicTimer = setInterval(runLookaheadScheduler, 45);
