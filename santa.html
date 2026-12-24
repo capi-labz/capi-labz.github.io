@@ -157,40 +157,7 @@
       width: 100%;
       height: 100%;
       display: block;
-      cursor: grab;
-    }
-
-    canvas#puzzle-canvas:active {
-      cursor: grabbing;
-    }
-
-    /* Zoom Controls */
-    .zoom-controls {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      display: flex;
-      gap: 6px;
-      z-index: 10;
-    }
-
-    .zoom-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid #1E293B;
-      background: #FFFFFF;
-      color: #0F172A;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .zoom-btn:hover {
-      background: #F1F5F9;
+      cursor: crosshair;
     }
 
     /* Side Reference Panel (Desktop) / Compact Bar (Mobile) */
@@ -383,12 +350,6 @@
       <canvas id="puzzle-canvas"></canvas>
       <canvas id="finale-canvas"></canvas>
 
-      <div class="zoom-controls">
-        <button id="zoom-in" type="button" class="zoom-btn" aria-label="Zoom in">+</button>
-        <button id="zoom-out" type="button" class="zoom-btn" aria-label="Zoom out">−</button>
-        <button id="zoom-reset" type="button" class="zoom-btn" aria-label="Reset zoom" style="font-size:12px;width:auto;padding:0 8px;">Reset</button>
-      </div>
-
       <div id="toast" class="toast" role="status"></div>
 
       <!-- Start Screen -->
@@ -420,7 +381,7 @@
           <h2>Time's Up!</h2>
           <p>Santa was hiding in the highlighted spot.</p>
           <div class="dialog-actions">
-            <button id="retry-btn" type="button" class="btn btn-primary">Retry Level</button>
+            <button id="timeout-next-btn" type="button" class="btn btn-primary">Next Level</button>
           </div>
         </div>
       </div>
@@ -490,13 +451,8 @@
       const modalTimeout = document.getElementById('modal-timeout');
       const modalFinale = document.getElementById('modal-finale');
 
-      // Camera (Zoom & Pan)
+      // Camera (Static fit-to-screen)
       let cam = { scale: 1, x: 0, y: 0 };
-      let isDragging = false;
-      let dragMoved = false;
-      let dragStart = { x: 0, y: 0 };
-      let camStart = { x: 0, y: 0 };
-      let pinchDist = 0;
 
       // Game state
       let levelIdx = 0;
@@ -892,114 +848,17 @@
       function resetCamera() {
         const w = area.clientWidth;
         const h = area.clientHeight;
-        const fitScale = Math.max(w / WORLD_W, h / WORLD_H);
+        const fitScale = Math.min(w / WORLD_W, h / WORLD_H);
         cam.scale = fitScale;
         cam.x = (w - WORLD_W * cam.scale) / 2;
         cam.y = (h - WORLD_H * cam.scale) / 2;
         render();
       }
 
-      function clampCamera() {
-        const w = area.clientWidth;
-        const h = area.clientHeight;
-        const minX = Math.min(0, w - WORLD_W * cam.scale);
-        const minY = Math.min(0, h - WORLD_H * cam.scale);
-        cam.x = Math.max(minX, Math.min(0, cam.x));
-        cam.y = Math.max(minY, Math.min(0, cam.y));
-      }
-
-      function zoomAt(factor, cx, cy) {
-        const oldScale = cam.scale;
-        const newScale = Math.max(0.55, Math.min(3.2, oldScale * factor));
-        cam.x = cx - (cx - cam.x) * (newScale / oldScale);
-        cam.y = cy - (cy - cam.y) * (newScale / oldScale);
-        cam.scale = newScale;
-        clampCamera();
-        render();
-      }
-
-      // ─── Pointer & Touch Zoom/Pan + Tap Detection ──────────────────────────
-      canvas.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const rect = canvas.getBoundingClientRect();
-        zoomAt(e.deltaY < 0 ? 1.15 : 0.87, e.clientX - rect.left, e.clientY - rect.top);
-      }, { passive: false });
-
-      canvas.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        dragMoved = false;
-        dragStart = { x: e.clientX, y: e.clientY };
-        camStart = { x: cam.x, y: cam.y };
+      // ─── Static Tap / Click Detection ───────────────────────────────────────
+      canvas.addEventListener('click', (e) => {
+        handleTap(e.clientX, e.clientY);
       });
-
-      window.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        const dx = e.clientX - dragStart.x;
-        const dy = e.clientY - dragStart.y;
-        if (Math.hypot(dx, dy) > 5) dragMoved = true;
-        cam.x = camStart.x + dx;
-        cam.y = camStart.y + dy;
-        clampCamera();
-        render();
-      });
-
-      window.addEventListener('mouseup', (e) => {
-        if (!isDragging) return;
-        isDragging = false;
-        if (!dragMoved) handleTap(e.clientX, e.clientY);
-      });
-
-      canvas.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1) {
-          isDragging = true;
-          dragMoved = false;
-          dragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-          camStart = { x: cam.x, y: cam.y };
-        } else if (e.touches.length === 2) {
-          isDragging = false;
-          pinchDist = Math.hypot(
-            e.touches[0].clientX - e.touches[1].clientX,
-            e.touches[0].clientY - e.touches[1].clientY
-          );
-        }
-      }, { passive: true });
-
-      canvas.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        if (e.touches.length === 1 && isDragging) {
-          const dx = e.touches[0].clientX - dragStart.x;
-          const dy = e.touches[0].clientY - dragStart.y;
-          if (Math.hypot(dx, dy) > 6) dragMoved = true;
-          cam.x = camStart.x + dx;
-          cam.y = camStart.y + dy;
-          clampCamera();
-          render();
-        } else if (e.touches.length === 2) {
-          const newDist = Math.hypot(
-            e.touches[0].clientX - e.touches[1].clientX,
-            e.touches[0].clientY - e.touches[1].clientY
-          );
-          if (pinchDist > 0) {
-            const rect = canvas.getBoundingClientRect();
-            const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left;
-            const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top;
-            zoomAt(newDist / pinchDist, cx, cy);
-          }
-          pinchDist = newDist;
-        }
-      }, { passive: false });
-
-      canvas.addEventListener('touchend', (e) => {
-        if (e.touches.length === 0 && isDragging && !dragMoved && e.changedTouches[0]) {
-          handleTap(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
-        }
-        isDragging = false;
-        pinchDist = 0;
-      });
-
-      document.getElementById('zoom-in').addEventListener('click', () => zoomAt(1.25, area.clientWidth / 2, area.clientHeight / 2));
-      document.getElementById('zoom-out').addEventListener('click', () => zoomAt(0.8, area.clientWidth / 2, area.clientHeight / 2));
-      document.getElementById('zoom-reset').addEventListener('click', resetCamera);
 
       // ─── Tap Logic ──────────────────────────────────────────────────────────
       function showToast(msg) {
@@ -1082,7 +941,11 @@
         revealSanta = true;
         resetCamera();
         beep(180, 0.25);
-        modalTimeout.classList.add('active');
+        if (levelIdx < LEVELS.length - 1) {
+          modalTimeout.classList.add('active');
+        } else {
+          startFinale();
+        }
       }
 
       hintBtn.addEventListener('click', () => {
@@ -1101,7 +964,7 @@
 
       document.getElementById('play-btn').addEventListener('click', () => { score = 0; startLevel(0); });
       document.getElementById('next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
-      document.getElementById('retry-btn').addEventListener('click', () => startLevel(levelIdx));
+      document.getElementById('timeout-next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
       document.getElementById('again-btn').addEventListener('click', () => { score = 0; startLevel(0); });
 
       // ─── Grand Finale (Sleigh + Fireworks) ──────────────────────────────────
