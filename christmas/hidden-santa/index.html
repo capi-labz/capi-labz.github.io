@@ -529,6 +529,42 @@
     .xmas-input:focus {
       border-color: var(--berry);
     }
+    .name-suggest-box {
+      display: none;
+      margin: -6px auto 14px;
+      max-width: 310px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #FFF9EC;
+      border: 1.5px solid var(--gold);
+      font-size: 12px;
+      color: var(--berry);
+      font-weight: 700;
+    }
+    .name-suggest-box.show { display: block; }
+    .name-suggest-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 7px;
+    }
+    .suggest-pill {
+      appearance: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--berry);
+      background: #FFFDF8;
+      color: var(--berry);
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .suggest-pill:hover {
+      background: var(--berry);
+      color: #FFFDF8;
+    }
 
     .challenger-banner {
       display: none;
@@ -667,6 +703,10 @@
           <canvas id="santa-ref-start" class="santa-preview" width="90" height="100"></canvas>
           <input id="player-name-input" type="text" class="xmas-input" maxlength="20"
             placeholder="Your name (optional)..." />
+          <div id="name-suggest-box" class="name-suggest-box" aria-live="polite">
+            <div id="name-suggest-msg"></div>
+            <div id="name-suggest-pills" class="name-suggest-pills"></div>
+          </div>
           <div class="dialog-actions">
             <button id="play-btn" type="button" class="btn btn-primary">Play</button>
           </div>
@@ -789,14 +829,13 @@
           notSanta: 'Not Santa! (-3s)',
           hintToast: 'Quarter highlighted! (-8s)',
           namePlaceholder: 'Your name (or go undercover)...',
+          nameTakenMsg: 'That name is already on the board! Try one of these:',
           mysteryNames: [
-            'Mystery Elf',
-            'Secret Snowman',
-            'Midnight Cookie Thief',
-            'Stealthy Reindeer',
-            'Chimney Detective',
-            'Sleigh Ninja',
-            'Undercover Gingerbread',
+            'Mystery Elf', 'Secret Snowman', 'Cookie Thief', 'Stealthy Reindeer',
+            'Chimney Detective', 'Sleigh Ninja', 'Gingerbread Spy', 'Frosty Phantom',
+            'North Pole Scout', 'Jingle Bandit', 'Cocoa Agent', 'Tinsel Tracker',
+            'Snowball Rider', 'Holly Seeker', 'Rudolph Shadow', 'Candy Cane Kid',
+            'Starlight Elf', 'Blizzard Buddy', 'Peppermint Fox', 'Winter Whisper',
           ],
           lbTitle: '🏆 Christmas Leaderboard',
           lbSub: 'Top scores across all players',
@@ -837,14 +876,13 @@
           notSanta: 'සැන්ටා නෙවෙයි! (-තත්. 3)',
           hintToast: 'කොටසක් පෙන්වා ඇත! (-තත්. 8)',
           namePlaceholder: 'ඔබේ නම (නැත්නම් රහස් නමකින්)...',
+          nameTakenMsg: 'මෙම නම දැනටමත් ඇත! මේ නම් දෙකෙන් එකක් තෝරන්න:',
           mysteryNames: [
-            'රහස් එල්ෆ්',
-            'හිම මිනිසා',
-            'රෑ කේක් හොරා',
-            'සැඟවුණු රේන්ඩියර්',
-            'දුම්බොක්කු රහස් පරීක්ෂක',
-            'කරත්ත නින්ජා',
-            'රහස් නත්තල් මිතුරා',
+            'රහස් එල්ෆ්', 'හිම මිනිසා', 'කේක් හොරා', 'සැඟවුණු රේන්ඩියර්',
+            'රහස් පරීක්ෂක', 'කරත්ත නින්ජා', 'නත්තල් මිතුරා', 'හිම තරුව',
+            'සීනු හඬ', 'උතුරු ධ්‍රැව සෙවණැල්ල', 'රෑ සැන්ටා', 'හිම කුණාටු භටයා',
+            'තෑගි ගවේෂක', 'නත්තල් සිහිනය', 'රුඩොල්ෆ් මිතුරු', 'මිදි කේක් රජු',
+            'සුදු රැවුල් මිතුරු', 'රහස් තෑගි කරු', 'ශීත කුරුල්ලා', 'නත්තල් තරුව',
           ],
           lbTitle: '🏆 නත්තල් ප්‍රමුඛ පුවරුව',
           lbSub: 'සියලුම ක්‍රීඩකයන්ගේ ඉහළම ලකුණු',
@@ -1736,7 +1774,18 @@
         showToast(tr().hintToast);
       });
 
-      document.getElementById('play-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
+      document.getElementById('play-btn').addEventListener('click', () => {
+        const inp = document.getElementById('player-name-input');
+        const typed = inp ? inp.value.trim() : '';
+        if (typed && isNameTaken(typed)) {
+          showDuplicateNameSuggestions(typed);
+          return;
+        }
+        hideDuplicateNameSuggestions();
+        cachedMysteryName = '';
+        score = 0;
+        startLevel(0);
+      });
       document.getElementById('next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
       document.getElementById('timeout-next-btn').addEventListener('click', () => startLevel(levelIdx + 1));
       document.getElementById('again-btn').addEventListener('click', () => { cachedMysteryName = ''; score = 0; startLevel(0); });
@@ -1745,23 +1794,94 @@
       // Paste your deployed Google Apps Script Web App URL below:
       const GOOGLE_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxm6skI2B8J4NIvc-EBBL4OomrgceE-ryj8Igt9mwAElSrA2METRLSF4NFov8rNomlx/exec';
       const LB_KEY = 'capi_hidden_santa_board_v1';
+      let knownBoardNames = new Set();
+
+      function dedupeBoard(entries) {
+        const byName = new Map();
+        (entries || []).forEach((item) => {
+          const n = String(item && item.name || '').trim().slice(0, 20);
+          const s = Number(item && item.score || 0);
+          if (!n || isNaN(s)) return;
+          const k = n.toLowerCase();
+          const prev = byName.get(k);
+          if (!prev || s > prev.score) {
+            byName.set(k, { name: n, score: s, ts: item.ts || Date.now() });
+          }
+        });
+        const sorted = Array.from(byName.values()).sort((a, b) => b.score - a.score);
+        sorted.forEach((e) => knownBoardNames.add(e.name.toLowerCase()));
+        return sorted.slice(0, 5);
+      }
 
       function loadBoard() {
         try {
           const raw = window.localStorage.getItem(LB_KEY);
           const arr = raw ? JSON.parse(raw) : [];
-          return Array.isArray(arr) ? arr : [];
+          return dedupeBoard(Array.isArray(arr) ? arr : []);
         } catch {
           return [];
         }
       }
 
+      function isNameTaken(name) {
+        const k = String(name || '').trim().toLowerCase();
+        if (!k) return false;
+        loadBoard();
+        return knownBoardNames.has(k);
+      }
+
+      function buildTwoNameSuggestions(baseName) {
+        const clean = String(baseName || '').trim().slice(0, 14) || 'Elf';
+        const candidates = [
+          `${clean}_${Math.floor(10 + Math.random() * 89)}`,
+          `${clean}❄️`.slice(0, 20),
+          `Elf${clean}`.slice(0, 20),
+          `${clean}🎄`.slice(0, 20),
+          `${clean}_${Math.floor(100 + Math.random() * 899)}`.slice(0, 20),
+        ];
+        const picked = [];
+        for (const c of candidates) {
+          if (!isNameTaken(c) && !picked.includes(c)) picked.push(c);
+          if (picked.length === 2) break;
+        }
+        return picked;
+      }
+
+      function hideDuplicateNameSuggestions() {
+        const box = document.getElementById('name-suggest-box');
+        if (box) box.classList.remove('show');
+      }
+
+      function showDuplicateNameSuggestions(enteredName) {
+        const box = document.getElementById('name-suggest-box');
+        const msg = document.getElementById('name-suggest-msg');
+        const pills = document.getElementById('name-suggest-pills');
+        if (!box || !msg || !pills) return;
+        msg.textContent = tr().nameTakenMsg;
+        const suggestions = buildTwoNameSuggestions(enteredName);
+        pills.innerHTML = '';
+        suggestions.forEach((sName) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'suggest-pill';
+          btn.textContent = sName;
+          btn.addEventListener('click', () => {
+            const inp = document.getElementById('player-name-input');
+            if (inp) inp.value = sName;
+            hideDuplicateNameSuggestions();
+          });
+          pills.appendChild(btn);
+        });
+        box.classList.add('show');
+      }
+
+      document.getElementById('player-name-input').addEventListener('input', hideDuplicateNameSuggestions);
+
       function saveScoreToLocalBoard(name, pts) {
         if (pts <= 0) return loadBoard();
         const board = loadBoard();
-        board.push({ name: name || tr().defaultPlayer, score: pts, ts: Date.now() });
-        board.sort((a, b) => b.score - a.score);
-        const top = board.slice(0, 5);
+        board.push({ name: name || 'Mystery Elf', score: pts, ts: Date.now() });
+        const top = dedupeBoard(board);
         try { window.localStorage.setItem(LB_KEY, JSON.stringify(top)); } catch { }
         return top;
       }
@@ -1773,10 +1893,7 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (Array.isArray(data)) {
-            return data
-              .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
-              .sort((a, b) => b.score - a.score)
-              .slice(0, 5);
+            return dedupeBoard(data);
           }
         } catch { }
         return loadBoard();
@@ -1789,15 +1906,12 @@
           const res = await fetch(GOOGLE_SHEET_API_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ name: name || tr().defaultPlayer, score: pts }),
+            body: JSON.stringify({ name: name || 'Mystery Elf', score: pts }),
           });
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) {
-              return data
-                .map((r) => ({ name: String(r.name || ''), score: Number(r.score || 0) }))
-                .sort((a, b) => b.score - a.score)
-                .slice(0, 5);
+              return dedupeBoard(data);
             }
           }
         } catch { }
@@ -1820,10 +1934,17 @@
       }
 
       function pickMysteryName() {
-        const list = tr().mysteryNames || ['Mystery Elf'];
-        const base = list[Math.floor(Math.random() * list.length)];
-        const tag = Math.floor(10 + Math.random() * 89);
-        return `${base} #${tag}`;
+        const pool = [...(tr().mysteryNames || ['Mystery Elf'])];
+        // Fisher-Yates shuffle every time
+        for (let i = pool.length - 1; i > 0; i -= 1) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        for (const base of pool) {
+          const candidate = `${base} #${Math.floor(10 + Math.random() * 89)}`.slice(0, 20);
+          if (!isNameTaken(candidate)) return candidate;
+        }
+        return `${pool[0].slice(0, 12)} #${Date.now().toString().slice(-4)}`;
       }
 
       let cachedMysteryName = '';
@@ -1970,6 +2091,7 @@
       window.addEventListener('resize', resetCamera);
       persistLang(currentLang);
       applyHiddenSantaLang();
+      fetchGlobalBoard();
       generateLevel(0);
       resetCamera();
       requestAnimationFrame(animLoop);
