@@ -355,6 +355,36 @@
         padding-left: 0;
         list-style: none;
       }
+
+      .overlay {
+        overflow-y: auto;
+        align-items: flex-start;
+        padding: 12px;
+      }
+
+      .dialog {
+        margin: auto;
+        padding: 18px 14px;
+      }
+
+      .dialog h1,
+      .dialog h2 {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .topbar-actions {
+        justify-content: space-between;
+      }
+
+      .dialog-actions {
+        flex-direction: column;
+      }
+
+      .dialog-actions .btn {
+        width: 100%;
+      }
     }
 
     /* Toast */
