@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>New Year Sticky Note Wall 2027 | CAPI Labz</title>
+  <meta name="description" content="Stick your favourite 2026 memory or 2027 wish onto the CAPI New Year Sticky Note Wall and download the full board as a PNG." />
+  <link rel="icon" type="image/png" href="../Logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,500&family=Kalam:wght@400;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --wall-bg: #F3F1EC;
+      --wall-dot: rgba(15, 23, 42, 0.06);
+      --ink: #1E293B;
+      --muted: #64748B;
+      --blue: #0066FF;
+      --gold: #F59E0B;
+      --border: #E2DFD7;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', 'Noto Sans Sinhala', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--wall-bg);
+      background-image: radial-gradient(var(--wall-dot) 1.2px, transparent 1.2px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      width: 100%;
+      padding: 12px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      border-bottom: 1.5px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      flex-wrap: nowrap;
+    }
+
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-pill span {
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+    }
+    .lang-pill span.active {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #0066FF;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-btn:hover {
+      border-color: var(--blue);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #0066FF;
+    }
+    .nav-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 #0066FF;
+    }
+    .nav-btn--amber {
+      box-shadow: 3px 3px 0 #F59E0B;
+    }
+    .nav-btn--amber:hover {
+      border-color: #D97706;
+      box-shadow: 4px 4px 0 #F59E0B;
+    }
+    .lb-pill-count {
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #FEF3C7;
+      color: #92400E;
+      font-size: 11.5px;
+      font-weight: 800;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      justify-self: end;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+      border: 1.5px solid #004EC2;
+      padding: 9px 18px;
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 3px 3px 0 #0F172A;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 #0F172A;
+    }
+
+    /* Header */
+    .topbar-title {
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #F8FAFC;
+      border: 2px solid #DBEAFE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+    .topbar-title span { color: var(--blue); }
+
+    /* Physical Sticky-Note Board — Full-Width, Stretches up to 8 Rows with Crisp Frame */
+    .board-wrap {
+      flex: 1;
+      width: 100%;
+      margin: 0;
+      padding: 12px 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .sticky-board {
+      position: relative;
+      width: 100%;
+      min-height: calc(100dvh - 140px);
+      background-color: #EFECE4;
+      background-image: url('./wall-bg.png');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 12px;
+      padding: 8.5% 5.2% 5.5%;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .sticky-board.switching {
+      opacity: 0.45;
+      transform: scale(0.99);
+    }
+
+    .board-scroll {
+      flex: 1;
+      padding: 10px 4px 8px;
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 20px 16px;
+      align-content: start;
+    }
+
+    /* Multi-Board Switcher Bar */
+    .board-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .board-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .board-pill span { color: var(--blue); }
+
+    .board-empty {
+      grid-column: 1 / -1;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      color: var(--muted);
+    }
+    .board-empty-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: #FEF08A;
+      border: 2px dashed #CA8A04;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      transform: rotate(-4deg);
+    }
+    .board-empty h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .board-empty p {
+      font-size: 13.5px;
+      max-width: 340px;
+    }
+
+    /* Square Post-it Sticky Note */
+    .sticky-note {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      padding: 24px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border-radius: 2px 2px 14px 2px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16), 0 2px 4px rgba(15, 23, 42, 0.1);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+      overflow: visible;
+      text-align: left;
+      border: none;
+    }
+    .pushpin {
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-45%);
+      width: 28px;
+      height: 30px;
+      pointer-events: none;
+      filter: drop-shadow(2px 4px 3px rgba(15, 23, 42, 0.35));
+      z-index: 3;
+    }
+    /* Top adhesive sheen */
+    .sticky-note::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 16px;
+      background: rgba(0, 0, 0, 0.05);
+    }
+    /* Subtle curled bottom-right corner */
+    .sticky-note::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 18px;
+      height: 18px;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.08) 50%, rgba(255, 255, 255, 0.45) 50%);
+      border-top-left-radius: 4px;
+    }
+
+    .sticky-note:nth-child(4n+1) { transform: rotate(-2deg); }
+    .sticky-note:nth-child(4n+2) { transform: rotate(1.6deg); }
+    .sticky-note:nth-child(4n+3) { transform: rotate(-1.2deg); }
+    .sticky-note:nth-child(4n)   { transform: rotate(2.1deg); }
+
+    .sticky-note:hover {
+      transform: translateY(-4px) rotate(0deg) scale(1.04);
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.22);
+      z-index: 4;
+    }
+
+    .note-yellow   { background: #FEF08A; color: #1E293B; }
+    .note-pink     { background: #FDA4AF; color: #1E293B; }
+    .note-cyan     { background: #67E8F9; color: #0F172A; }
+    .note-orange   { background: #FDBA74; color: #1E293B; }
+    .note-lavender { background: #D8B4FE; color: #1E293B; }
+    .note-mint     { background: #86EFAC; color: #0F172A; }
+
+    .note-body {
+      font-family: 'Kalam', 'Noto Sans Sinhala', 'Caveat', cursive;
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.28;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .note-author {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      opacity: 0.72;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 14px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      padding: 24px;
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .modal-box h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+    .modal-box p.sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--blue);
+      background: #FFFFFF;
+    }
+
+    .swatch-row { display: flex; gap: 10px; }
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 2px solid rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+    .swatch.active {
+      border-color: #0F172A;
+      transform: scale(1.15);
+    }
+
+    .read-sticky {
+      padding: 28px 22px 22px;
+      border-radius: 4px 4px 18px 4px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.15);
+      margin: 12px 0 16px;
+      position: relative;
+    }
+    .read-sticky p {
+      font-family: 'Kalam', 'Noto Sans Sinhala', 'Caveat', cursive;
+      font-size: 23px;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 14px;
+    }
+    .read-sticky .author {
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0.78;
+    }
+
+    .preview-stage {
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .preview-stage img {
+      max-width: 100%;
+      max-height: 55vh;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 90;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Interactive Badges, Letterbox & Inspired Chain */
+    .note-reply-badge {
+      position: absolute;
+      right: 8px;
+      top: 6px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      color: #FFFFFF;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .note-inspired-tag {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: rgba(15, 23, 42, 0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .read-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(0, 102, 255, 0.1);
+      color: var(--blue);
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .read-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .letterbox-section {
+      border-top: 1.5px dashed #CBD5E1;
+      padding-top: 14px;
+      margin-top: 4px;
+    }
+    .letterbox-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .letter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+    .letter-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .letter-deck-stack {
+      position: relative;
+      margin: 0 5px 10px 0;
+    }
+    .letter-deck-stack--multi::before {
+      content: '';
+      position: absolute;
+      inset: 6px -5px -6px 5px;
+      border-radius: 12px;
+      background: #FEF3C7;
+      border: 1.5px solid #FDE68A;
+      z-index: 0;
+    }
+    .letter-deck-card {
+      position: relative;
+      z-index: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #FFFBEB;
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 4px 12px rgba(146, 64, 14, 0.08);
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .letter-deck-card .from {
+      display: block;
+      margin-top: 6px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #92400E;
+    }
+    .letter-deck-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .deck-arrow {
+      appearance: none;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .deck-arrow:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .deck-arrow:disabled { opacity: 0.4; cursor: default; }
+    .deck-counter {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .letter-item {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #FFFBEB;
+      border: 1.5px solid #FDE68A;
+      font-size: 12.5px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .letter-item .from {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #92400E;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset-btn {
+      appearance: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #CBD5E1;
+      background: #F8FAFC;
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preset-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    /* Vintage Wax-Sealed Envelope Cards for Wall Letterbox */
+    .envelope-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 4px 2px;
+      align-items: center;
+    }
+
+    .wax-envelope {
+      position: relative;
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 10px;
+      background: linear-gradient(155deg, #F4E7C8 0%, #E6D0A3 100%);
+      border: 1.5px solid #B89A67;
+      box-shadow: 0 5px 14px rgba(66, 44, 18, 0.15), inset 0 0 18px rgba(139, 98, 45, 0.12);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .wax-envelope:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(66, 44, 18, 0.22);
+    }
+
+    .env-cover {
+      position: relative;
+      padding: 44px 14px 12px;
+      min-height: 86px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      background:
+        linear-gradient(to bottom right, transparent 49.5%, rgba(139, 98, 45, 0.18) 50%, transparent 50.5%),
+        linear-gradient(to bottom left, transparent 49.5%, rgba(139, 98, 45, 0.18) 50%, transparent 50.5%);
+    }
+    /* Top Triangular Flap */
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      background: linear-gradient(180deg, #EDE0BE 0%, #DFC896 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(139, 98, 45, 0.35);
+      transition: transform 0.28s ease;
+      transform-origin: top center;
+      z-index: 1;
+    }
+    .wax-envelope.open .env-flap {
+      transform: rotateX(160deg);
+      opacity: 0.45;
+    }
+    /* Crimson Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 52% 48% 55% 45% / 48% 54% 46% 52%;
+      background: radial-gradient(circle at 35% 32%, #DC2626 0%, #991B1B 68%, #6B1010 100%);
+      border: 2px solid #7F1D1D;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.28), inset 0 1px 3px rgba(255, 255, 255, 0.28);
+      display: grid;
+      place-items: center;
+      color: #FCA5A5;
+      font-size: 11px;
+      font-weight: 800;
+      z-index: 2;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+    }
+    .wax-envelope.open .wax-seal {
+      transform: translateX(-50%) scale(0.7);
+      opacity: 0.35;
+    }
+
+    .env-address {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-family: 'Kalam', 'Caveat', cursive;
+      color: #452B14;
+      font-size: 14.5px;
+      line-height: 1.25;
+    }
+    .env-address strong {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #7C5329;
+      margin-right: 4px;
+    }
+    .env-tap-hint {
+      position: relative;
+      z-index: 2;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #7C5329;
+      background: rgba(255, 253, 245, 0.7);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(139, 98, 45, 0.3);
+    }
+
+    .env-inside {
+      display: none;
+      position: relative;
+      padding: 14px 16px 14px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFFBEB 100%);
+      border-top: 2px dashed #C8AE7D;
+      animation: letterReveal 0.22s ease-out both;
+    }
+    .wax-envelope.open .env-inside {
+      display: block;
+    }
+    @keyframes letterReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .env-inside-note {
+      font-family: 'Kalam', 'Caveat', cursive;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+    .env-inside-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .env-jump-btn {
+      appearance: none;
+      flex-shrink: 0;
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #004EC2;
+      background: #0066FF;
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 #0F172A;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .env-jump-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #0F172A;
+    }
+    .deck-arrow {
+      appearance: none;
+      padding: 6px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 2px 2px 0 #0066FF;
+      cursor: pointer;
+    }
+    .deck-arrow:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+      transform: translate(-1px, -1px);
+    }
+    .deck-arrow:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+
+    .inspired-banner {
+      display: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(0, 102, 255, 0.08);
+      border: 1px solid rgba(0, 102, 255, 0.25);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .inspired-banner.show { display: block; }
+
+    @media (max-width: 960px) {
+      .sticky-board {
+        padding: 10% 6% 6%;
+      }
+      .board-scroll {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px 12px;
+      }
+    }
+
+    @media (max-width: 1240px) {
+      .topbar {
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+          "title title"
+          "left actions";
+        gap: 10px 12px;
+        padding: 12px 18px;
+      }
+      .topbar-title { grid-area: title; justify-self: center; }
+      .topbar-left { grid-area: left; justify-self: start; }
+      .topbar-actions { grid-area: actions; justify-self: end; flex-wrap: wrap; }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "title"
+          "left"
+          "actions";
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .topbar-title { font-size: 13.5px; }
+      .topbar-left { justify-self: center; flex-wrap: wrap; justify-content: center; }
+      .topbar-actions { justify-self: center; justify-content: center; }
+      .board-wrap { padding: 8px 8px 20px; }
+      .sticky-board {
+        min-height: calc(100dvh - 150px);
+        padding: 12% 7% 7%;
+      }
+      .board-scroll {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px 12px;
+      }
+      .note-body { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a href="../" class="nav-btn" id="btn-back-home">← Back to CAPI Labz</a>
+      <button type="button" id="btn-lang-toggle" class="lang-pill" aria-label="Switch Language (EN / සිං)">
+        <span id="lang-en" class="active">EN</span>
+        <span id="lang-si">සිං</span>
+      </button>
+    </div>
+    <div class="topbar-title" id="topbar-title">2027 <span>Memory Wall</span></div>
+    <div class="topbar-actions">
+      <button type="button" id="btn-random-memo" class="nav-btn">🎲 Random</button>
+      <button type="button" id="btn-open-letterbox" class="nav-btn nav-btn--amber">📬 <span id="lb-btn-text">Letterbox</span> <span id="letterbox-count" class="lb-pill-count">0</span></button>
+      <button type="button" id="btn-board-png" class="nav-btn">🖼️ Board PNG</button>
+      <button type="button" id="btn-open-compose" class="btn-primary">+ Stick a Memory</button>
+    </div>
+  </header>
+
+  <main class="board-wrap">
+    <section class="sticky-board" id="sticky-board-frame">
+      <div class="board-scroll" id="sticky-board" aria-live="polite"></div>
+    </section>
+    <div class="board-switcher" id="board-switcher"></div>
+  </main>
+
+  <!-- Add Memory Modal -->
+  <div class="modal-backdrop" id="compose-modal" role="dialog" aria-modal="true" aria-labelledby="compose-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="close-compose">✕</button>
+      <h2 id="compose-title">Stick a New Year Memory</h2>
+      <p class="sub">Your sticky note attaches straight onto the wall!</p>
+      <div id="inspired-banner" class="inspired-banner"></div>
+
+      <form id="compose-form">
+        <div class="form-group">
+          <label for="memo-name" id="lbl-memo-name">Your Name</label>
+          <input id="memo-name" class="form-input" type="text" maxlength="24" placeholder="e.g. Kasun (or leave blank)" />
+        </div>
+
+        <div class="form-group">
+          <label id="lbl-memo-color">Sticky Note Color</label>
+          <div class="swatch-row" id="swatch-row">
+            <button type="button" class="swatch active" data-theme="yellow" style="background:#FEF08A;" aria-label="Yellow"></button>
+            <button type="button" class="swatch" data-theme="pink" style="background:#FDA4AF;" aria-label="Pink"></button>
+            <button type="button" class="swatch" data-theme="cyan" style="background:#67E8F9;" aria-label="Cyan"></button>
+            <button type="button" class="swatch" data-theme="orange" style="background:#FDBA74;" aria-label="Orange"></button>
+            <button type="button" class="swatch" data-theme="lavender" style="background:#D8B4FE;" aria-label="Lavender"></button>
+            <button type="button" class="swatch" data-theme="mint" style="background:#86EFAC;" aria-label="Mint"></button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="memo-text" id="lbl-memo-text">Your Best 2026 Memory or 2027 Wish (English / සිංහල)</label>
+          <textarea id="memo-text" class="form-textarea" rows="4" maxlength="180" required placeholder="Type in English or සිංහල..."></textarea>
+        </div>
+
+        <button type="submit" id="btn-submit-memo" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">
+          📌 Stick to the Wall
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Read Sticky Note + Letterbox Reply Modal -->
+  <div class="modal-backdrop" id="read-modal" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:480px;">
+      <button type="button" class="modal-close" id="close-read">✕</button>
+      <div id="read-meta-badge" class="read-meta-badge" style="display:none;"></div>
+      <div id="read-sticky-card" class="read-sticky note-yellow">
+        <p id="read-sticky-text"></p>
+        <div class="author" id="read-sticky-author"></div>
+      </div>
+
+      <div class="read-actions-row">
+        <button type="button" id="btn-inspired-chain" class="nav-btn" style="flex:1;justify-content:center;">
+          🔗 Stick One Like This
+        </button>
+      </div>
+
+      <div class="letterbox-section">
+        <div class="letterbox-title">
+          <span>✉️ Memory Letterbox</span>
+          <span id="read-reply-count" style="font-size:11.5px;color:#64748B;">0 letters</span>
+        </div>
+        <div id="read-letter-list" class="letter-list"></div>
+
+        <form id="reply-form">
+          <div class="preset-row" id="reply-presets">
+            <button type="button" class="preset-btn" data-preset="Rooting for you in 2027! 🥂">Rooting for you in 2027! 🥂</button>
+            <button type="button" class="preset-btn" data-preset="This made me smile! 💛">This made me smile! 💛</button>
+            <button type="button" class="preset-btn" data-preset="So proud of this moment! 🎉">So proud of this moment! 🎉</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <input id="reply-from" class="form-input" type="text" maxlength="24" placeholder="Your name (optional)" style="flex:0.85;" />
+            <input id="reply-text" class="form-input" type="text" maxlength="140" required placeholder="Drop a kind note in their letterbox..." style="flex:1.4;" />
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:10px;">
+            📬 Drop Letter in Box
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Letterbox Modal -->
+  <div class="modal-backdrop" id="letterbox-modal" role="dialog" aria-modal="true" aria-labelledby="lb-modal-title">
+    <div class="modal-box" style="max-width:440px;">
+      <button type="button" class="modal-close" id="close-letterbox">✕</button>
+      <h2 id="lb-modal-title">📬 Wall Letterbox</h2>
+      <p class="sub">Tap any wax-sealed envelope to open &amp; read the letter inside</p>
+      <div id="global-letter-list" class="envelope-list"></div>
+      <div id="global-letter-nav" class="letter-deck-nav" style="max-width:360px;margin:10px auto 0;"></div>
+    </div>
+  </div>
+
+  <!-- Board PNG Preview Modal -->
+  <div class="modal-backdrop" id="image-modal" role="dialog" aria-modal="true" aria-labelledby="image-modal-title">
+    <div class="modal-box" style="max-width:560px;">
+      <button type="button" class="modal-close" id="close-image-modal">✕</button>
+      <h2 id="image-modal-title">Sticky Note Wall PNG</h2>
+      <p class="sub">Full board image ready to download &amp; share!</p>
+      <div class="preview-stage">
+        <img id="generated-preview-img" alt="Generated Sticky Note Wall PNG" />
+      </div>
+      <button type="button" id="btn-download-png" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">
+        ⬇️ Download Board PNG
+      </button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    (function () {
+      // Paste your deployed Google Apps Script Web App URL here for global cross-device sharing:
+      const GOOGLE_SHEET_MEMO_URL = '';
+      const STORAGE_KEY = 'capi_newyear_sticky_wall_2027_v1';
+
+      const NOTE_COLORS = {
+        yellow:   '#FEF08A',
+        pink:     '#FDA4AF',
+        cyan:     '#67E8F9',
+        orange:   '#FDBA74',
+        lavender: '#D8B4FE',
+        mint:     '#86EFAC',
+      };
+
+      const LANG_KEY = 'capi_ny_lang_v1';
+      const UI_I18N = {
+        en: {
+          back: '← Back to CAPI Labz',
+          title: '2027 <span>Memory Wall</span>',
+          random: '🎲 Random',
+          letterbox: 'Letterbox',
+          boardPng: '🖼️ Board PNG',
+          stickBtn: '+ Stick a Memory',
+          composeTitle: 'Stick a New Year Memory',
+          composeSub: 'Write in English or සිංහල — your sticky note attaches straight onto the wall!',
+          lblName: 'Your Name',
+          phName: 'e.g. Kasun (or leave blank)',
+          lblColor: 'Sticky Note Color',
+          lblText: 'Your Best 2026 Memory (English / සිංහල)',
+          phText: 'Type your 2026 memory in English or සිංහල...',
+          submitMemo: '📌 Stick to the Wall',
+          stickLike: '🔗 Stick One Like This',
+          memLbTitle: '✉️ Memory Letterbox',
+          dropLetterBtn: '📬 Drop Letter in Box',
+          lbModalTitle: '📬 Wall Letterbox',
+          lbModalSub: 'Tap any wax-sealed envelope to open & read the letter inside',
+          boardPngTitle: 'Sticky Note Wall PNG',
+          boardPngSub: 'Full board image ready to download & share!',
+          dlPng: '⬇️ Download Board PNG',
+          pinnedToast: 'Sticky note attached to the wall! 📌',
+        },
+        si: {
+          back: '← මුල් පිටුවට',
+          title: '2027 <span>මතක බිත්තිය</span>',
+          random: '🎲 අහඹු මතකයක්',
+          letterbox: 'ලිපි පෙට්ටිය',
+          boardPng: '🖼️ පුවරුව PNG',
+          stickBtn: '+ මතකයක් අලවන්න',
+          composeTitle: '2026 හොඳම මතකයක් අලවන්න',
+          composeSub: 'සිංහලෙන් හෝ ඉංග්‍රීසියෙන් ලියන්න — ඔබේ සටහන කෙලින්ම බිත්තියේ ඇලවේවි!',
+          lblName: 'ඔබේ නම',
+          phName: 'උදා: කසුන් (හෝ හිස්ව තබන්න)',
+          lblColor: 'සටහන් පතේ වර්ණය',
+          lblText: '2026 හොඳම මතකය (සිංහල / English)',
+          phText: 'සිංහලෙන් හෝ ඉංග්‍රීසියෙන් ඔබේ මතකය ලියන්න...',
+          submitMemo: '📌 බිත්තියේ අලවන්න',
+          stickLike: '🔗 මේ වගේ එකක් අලවන්න',
+          memLbTitle: '✉️ මතක ලිපි පෙට්ටිය',
+          dropLetterBtn: '📬 ලිපිය පෙට්ටියට දමන්න',
+          lbModalTitle: '📬 බිත්ති ලිපි පෙට්ටිය',
+          lbModalSub: 'ඇතුළත ඇති ලිපිය කියවීමට ඕනෑම ලියුම් කවරයක් මත ක්ලික් කරන්න',
+          boardPngTitle: 'මතක බිත්තිය PNG',
+          boardPngSub: 'බාගත කර බෙදාගැනීමට සූදානම්!',
+          dlPng: '⬇️ පුවරුව PNG ලෙස බාගන්න',
+          pinnedToast: 'ඔබේ මතකය බිත්තියේ ඇලවුණා! 📌',
+        },
+      };
+
+      function detectLang() {
+        try {
+          const q = new URLSearchParams(window.location.search).get('lang');
+          if (q === 'si' || q === 'en') return q;
+          const s = localStorage.getItem(LANG_KEY);
+          if (s === 'si' || s === 'en') return s;
+        } catch {}
+        return 'en';
+      }
+      let currentLang = detectLang();
+
+      function applyLang(lang) {
+        currentLang = lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        const L = UI_I18N[lang] || UI_I18N.en;
+        document.documentElement.lang = lang;
+        document.getElementById('lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('lang-si').classList.toggle('active', lang === 'si');
+        document.getElementById('btn-back-home').textContent = L.back;
+        document.getElementById('topbar-title').innerHTML = L.title;
+        document.getElementById('btn-random-memo').textContent = L.random;
+        document.getElementById('lb-btn-text').textContent = L.letterbox;
+        document.getElementById('btn-board-png').textContent = L.boardPng;
+        document.getElementById('btn-open-compose').textContent = L.stickBtn;
+        document.getElementById('compose-title').textContent = L.composeTitle;
+        document.querySelector('#compose-modal .sub').textContent = L.composeSub;
+        document.getElementById('lbl-memo-name').textContent = L.lblName;
+        document.getElementById('memo-name').placeholder = L.phName;
+        document.getElementById('lbl-memo-color').textContent = L.lblColor;
+        document.getElementById('lbl-memo-text').textContent = L.lblText;
+        document.getElementById('memo-text').placeholder = L.phText;
+        document.getElementById('btn-submit-memo').textContent = L.submitMemo;
+        document.getElementById('btn-inspired-chain').textContent = L.stickLike;
+        document.querySelector('#read-modal .letterbox-title span').textContent = L.memLbTitle;
+        document.querySelector('#reply-form button[type="submit"]').textContent = L.dropLetterBtn;
+        document.getElementById('lb-modal-title').textContent = L.lbModalTitle;
+        document.querySelector('#letterbox-modal .sub').textContent = L.lbModalSub;
+        document.getElementById('image-modal-title').textContent = L.boardPngTitle;
+        document.querySelector('#image-modal .sub').textContent = L.boardPngSub;
+        document.getElementById('btn-download-png').textContent = L.dlPng;
+      }
+
+      const SAMPLE_MEMOS = [
+        { id: '2026-1',  name: 'CAPI Labz', theme: 'yellow',   message: 'Shipping our 2026 projects together after late-night builds and endless laughs!' },
+        { id: '2026-2',  name: 'Chathuka',  theme: 'pink',     message: 'Watching a small idea turn into something real that people genuinely enjoyed.' },
+        { id: '2026-3',  name: 'Amaya',     theme: 'cyan',     message: '2026 හොඳම මතකය — යාළුවෝ එක්ක රෑ කොත්තු කන්න ගිය අමතක නොවන දවස!' },
+        { id: '2026-4',  name: 'Kavindu',   theme: 'orange',   message: 'Catching the sunrise above the mist in Ella on my first solo trip in 2026.' },
+        { id: '2026-5',  name: 'Nethmi',    theme: 'lavender', message: 'Submitting my final-year project and celebrating with my family that night.' },
+        { id: '2026-6',  name: 'Sahan',     theme: 'mint',     message: 'මුළු වසර පුරාම මගේ ළඟින්ම හිටපු පවුලේ අයට ගොඩක් ස්තුතියි!' },
+        { id: '2026-7',  name: 'Dilani',    theme: 'yellow',   message: 'Adopting a playful puppy in August — easily the brightest part of my 2026.' },
+        { id: '2026-8',  name: 'Adipa',     theme: 'pink',     message: 'Seeing friends laugh out loud playing our Christmas Arcade together!' },
+        { id: '2026-9',  name: 'Panchali',  theme: 'cyan',     message: 'නුවරඑළියේ සීතලේ යාළුවෝ එක්ක ගත කරපු සුන්දර නිවාඩුව.' },
+        { id: '2026-10', name: 'Tharindu',  theme: 'orange',   message: 'Landing my first client and treating my parents to dinner with my own earnings.' },
+        { id: '2026-11', name: 'Ishara',    theme: 'lavender', message: 'A surprise picnic by the lake where everyone showed up despite the rain.' },
+        { id: '2026-12', name: 'Malithi',   theme: 'mint',     message: '2026දී අලුත් දේවල් ගොඩක් ඉගෙනගෙන මාවම විශ්වාස කරන්න පටන් ගත්තා.' },
+        { id: '2026-13', name: 'Dinuka',    theme: 'yellow',   message: 'Midnight drives along the coast with old songs and zero stress.' },
+        { id: '2026-14', name: 'Senuri',    theme: 'pink',     message: 'Getting back into painting after three years and finishing my favourite canvas.' },
+        { id: '2026-15', name: 'Ravindu',   theme: 'cyan',     message: 'හැම අභියෝගයක්ම ජයගෙන 2027ට සතුටින් පියවර තබනවා!' },
+      ];
+
+      const NOTES_PER_BOARD = 56; // 7 columns x 8 rows max per board before switching to next wall
+      let selectedTheme = 'yellow';
+      let memos = [];
+      let currentCanvas = null;
+      let activeBoardIdx = 0;
+      let activeReadMemoId = null;
+      let activeReplyIdx = 0;
+      let activeLetterboxPage = 0;
+      let pendingInspiredBy = '';
+
+      function loadLocalMemos() {
+        try {
+          const seeded = localStorage.getItem('capi_ny_seeded_15_v2');
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!seeded) {
+            const existing = Array.isArray(parsed) ? parsed : [];
+            const userAdded = existing.filter((m) => !String(m.id || '').startsWith('s-'));
+            const combined = [...userAdded, ...SAMPLE_MEMOS];
+            localStorage.setItem('capi_ny_seeded_15_v2', '1');
+            saveLocalMemos(combined);
+            return combined;
+          }
+          if (Array.isArray(parsed)) return parsed;
+        } catch {}
+        return [...SAMPLE_MEMOS];
+      }
+
+      function saveLocalMemos(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 120)));
+        } catch {}
+      }
+
+      async function syncMemos() {
+        memos = loadLocalMemos();
+        renderBoard();
+        if (!GOOGLE_SHEET_MEMO_URL) return;
+        try {
+          const res = await fetch(GOOGLE_SHEET_MEMO_URL);
+          if (res.ok) {
+            const remote = await res.json();
+            if (Array.isArray(remote)) {
+              memos = remote;
+              saveLocalMemos(memos);
+              renderBoard();
+            }
+          }
+        } catch {}
+      }
+
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[ch]));
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      const PIN_PALETTES = [
+        { main: '#DC2626', light: '#F87171', dark: '#991B1B' }, // Red
+        { main: '#EAB308', light: '#FEF08A', dark: '#A16207' }, // Yellow
+        { main: '#2563EB', light: '#60A5FA', dark: '#1E40AF' }, // Blue
+        { main: '#16A34A', light: '#4ADE80', dark: '#166534' }, // Green
+        { main: '#E2E8F0', light: '#FFFFFF', dark: '#94A3B8' }, // White
+      ];
+
+      function makePinSvg(idx) {
+        const p = PIN_PALETTES[idx % PIN_PALETTES.length];
+        return `<svg class="pushpin" viewBox="0 0 36 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <g transform="rotate(14 18 22)">
+            <!-- Steel needle entering paper -->
+            <line x1="18" y1="24" x2="18" y2="36" stroke="#64748B" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="17.3" y1="24" x2="17.3" y2="35" stroke="#E2E8F0" stroke-width="0.9" stroke-linecap="round"/>
+            <!-- Bottom collar -->
+            <ellipse cx="18" cy="24" rx="7.5" ry="3.2" fill="${p.dark}"/>
+            <ellipse cx="18" cy="23.2" rx="7.2" ry="2.8" fill="${p.main}"/>
+            <!-- Barrel -->
+            <rect x="14.2" y="10" width="7.6" height="13.5" rx="2.5" fill="${p.main}"/>
+            <rect x="15.4" y="10.5" width="2.2" height="12" rx="1" fill="${p.light}" opacity="0.7"/>
+            <!-- Top cap -->
+            <ellipse cx="18" cy="10.2" rx="8.8" ry="3.8" fill="${p.dark}"/>
+            <ellipse cx="18" cy="9" rx="8.8" ry="3.6" fill="${p.main}"/>
+            <ellipse cx="16.2" cy="8.2" rx="4.2" ry="1.5" fill="${p.light}" opacity="0.8"/>
+          </g>
+        </svg>`;
+      }
+
+      function updateLetterboxCounter() {
+        const total = memos.reduce((acc, m) => acc + (Array.isArray(m.replies) ? m.replies.length : 0), 0);
+        const el = document.getElementById('letterbox-count');
+        if (el) el.textContent = String(total);
+      }
+
+      function switchBoard(nextIdx) {
+        const frame = document.getElementById('sticky-board-frame');
+        if (frame) frame.classList.add('switching');
+        setTimeout(() => {
+          activeBoardIdx = nextIdx;
+          renderBoard();
+          if (frame) frame.classList.remove('switching');
+        }, 120);
+      }
+
+      function renderBoard() {
+        updateLetterboxCounter();
+        const board = document.getElementById('sticky-board');
+        const switcher = document.getElementById('board-switcher');
+        if (!memos.length) {
+          board.innerHTML = `
+            <div class="board-empty">
+              <div class="board-empty-icon">📝</div>
+              <h2>The wall is blank!</h2>
+              <p>Click <strong>+ Stick a Memory</strong> to attach the very first New Year sticky note to the board.</p>
+            </div>
+          `;
+          if (switcher) switcher.innerHTML = '';
+          return;
+        }
+
+        const totalBoards = Math.max(1, Math.ceil(memos.length / NOTES_PER_BOARD));
+        if (activeBoardIdx >= totalBoards) activeBoardIdx = totalBoards - 1;
+        if (activeBoardIdx < 0) activeBoardIdx = 0;
+
+        const start = activeBoardIdx * NOTES_PER_BOARD;
+        const pageMemos = memos.slice(start, start + NOTES_PER_BOARD);
+
+        board.innerHTML = pageMemos.map((m, idx) => {
+          const colorClass = NOTE_COLORS[m.theme] ? `note-${m.theme}` : 'note-yellow';
+          const replyCount = Array.isArray(m.replies) ? m.replies.length : 0;
+          const replyBadge = replyCount > 0 ? `<span class="note-reply-badge">💌 ${replyCount}</span>` : '';
+          const inspiredHtml = m.inspiredBy ? `<span class="note-inspired-tag">🔗 Inspired by ${escapeHtml(m.inspiredBy)}</span>` : '';
+          return `
+            <button type="button" class="sticky-note ${colorClass}" data-note-id="${escapeHtml(m.id)}">
+              ${makePinSvg(start + idx)}
+              ${replyBadge}
+              <span class="note-body">${escapeHtml(m.message)}</span>
+              <div>
+                ${inspiredHtml}
+                <span class="note-author">— ${escapeHtml(m.name)}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        if (switcher) {
+          if (totalBoards > 1) {
+            switcher.innerHTML = `
+              <button type="button" class="deck-arrow" id="board-prev" ${activeBoardIdx === 0 ? 'disabled' : ''}>◀ Prev Wall</button>
+              <div class="board-pill">Wall <span>${activeBoardIdx + 1}</span> of ${totalBoards} · ${memos.length} memories</div>
+              <button type="button" class="deck-arrow" id="board-next" ${activeBoardIdx === totalBoards - 1 ? 'disabled' : ''}>Next Wall ▶</button>
+            `;
+            document.getElementById('board-prev').addEventListener('click', () => switchBoard(activeBoardIdx - 1));
+            document.getElementById('board-next').addEventListener('click', () => switchBoard(activeBoardIdx + 1));
+          } else {
+            switcher.innerHTML = `<div class="board-pill">Wall <span>1</span> · ${memos.length} memories</div>`;
+          }
+        }
+
+        board.querySelectorAll('[data-note-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const found = memos.find((x) => x.id === el.getAttribute('data-note-id'));
+            if (found) openReadModal(found, '');
+          });
+        });
+      }
+
+      function openReadModal(memo, metaLabel = '') {
+        activeReadMemoId = memo.id;
+        const badge = document.getElementById('read-meta-badge');
+        if (metaLabel) {
+          badge.textContent = metaLabel;
+          badge.style.display = 'inline-flex';
+        } else if (memo.inspiredBy) {
+          badge.textContent = `🔗 Inspired by ${memo.inspiredBy}`;
+          badge.style.display = 'inline-flex';
+        } else {
+          badge.style.display = 'none';
+        }
+
+        const card = document.getElementById('read-sticky-card');
+        card.className = `read-sticky note-${NOTE_COLORS[memo.theme] ? memo.theme : 'yellow'}`;
+        document.getElementById('read-sticky-text').textContent = memo.message;
+        document.getElementById('read-sticky-author').textContent = `— ${memo.name}`;
+
+        activeReplyIdx = 0;
+        renderReadReplies(memo);
+        document.getElementById('read-modal').classList.add('open');
+      }
+
+      function renderReadReplies(memo) {
+        const replies = Array.isArray(memo.replies) ? memo.replies : [];
+        document.getElementById('read-reply-count').textContent =
+          replies.length === 1 ? '1 letter' : `${replies.length} letters`;
+        const listEl = document.getElementById('read-letter-list');
+        if (!replies.length) {
+          listEl.innerHTML = `<div style="font-size:12px;color:#64748B;padding:4px 0;">No letters yet — be the first to drop an encouraging note!</div>`;
+          return;
+        }
+        if (activeReplyIdx >= replies.length) activeReplyIdx = replies.length - 1;
+        if (activeReplyIdx < 0) activeReplyIdx = 0;
+
+        const r = replies[activeReplyIdx];
+        const stackClass = replies.length > 1 ? 'letter-deck-stack letter-deck-stack--multi' : 'letter-deck-stack';
+        const navHtml = replies.length > 1 ? `
+          <div class="letter-deck-nav">
+            <button type="button" class="deck-arrow" id="deck-prev" ${activeReplyIdx === 0 ? 'disabled' : ''}>‹ Prev</button>
+            <span class="deck-counter">Letter ${activeReplyIdx + 1} of ${replies.length}</span>
+            <button type="button" class="deck-arrow" id="deck-next" ${activeReplyIdx === replies.length - 1 ? 'disabled' : ''}>Next ›</button>
+          </div>
+        ` : '';
+
+        listEl.innerHTML = `
+          <div>
+            <div class="${stackClass}">
+              <div class="letter-deck-card">
+                "${escapeHtml(r.text)}"
+                <span class="from">— ${escapeHtml(r.from || 'Secret Friend')}</span>
+              </div>
+            </div>
+            ${navHtml}
+          </div>
+        `;
+
+        const prevBtn = document.getElementById('deck-prev');
+        const nextBtn = document.getElementById('deck-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => { activeReplyIdx -= 1; renderReadReplies(memo); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { activeReplyIdx += 1; renderReadReplies(memo); });
+      }
+
+      // ─── Full Sticky-Note Board PNG Generator ──────────────────────────────
+      function drawWrappedLeft(ctx, text, x, y, maxW, lineH, maxLines) {
+        const words = String(text || '').split(/\s+/);
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          const test = cur ? cur + ' ' + w : w;
+          if (ctx.measureText(test).width > maxW && cur) {
+            lines.push(cur);
+            cur = w;
+            if (lines.length >= maxLines - 1) break;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) lines.push(cur);
+        lines.slice(0, maxLines).forEach((line, i) => ctx.fillText(line, x, y + i * lineH));
+      }
+
+      async function generateBoardPng() {
+        if (!memos.length) {
+          showToast('Stick at least one memory first! 📝');
+          return;
+        }
+
+        const wallImg = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => resolve(null);
+          img.src = './wall-bg.png';
+        });
+
+        const boardSlice = memos.slice(activeBoardIdx * NOTES_PER_BOARD, (activeBoardIdx + 1) * NOTES_PER_BOARD);
+        const cols = 7;
+        const noteSize = 185;
+        const gap = 22;
+        const padX = 72;
+        const headerH = 146;
+        const footerH = 74;
+        const rows = Math.max(1, Math.ceil(boardSlice.length / cols));
+
+        const w = padX * 2 + cols * noteSize + (cols - 1) * gap;
+        const h = headerH + rows * noteSize + (rows - 1) * gap + footerH + 36;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+
+        // Crisp non-blurry cream wall + solid wood frame at any row height (1–8 rows)
+        ctx.fillStyle = '#EFECE4';
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.05)';
+        for (let gx = 28; gx < w - 28; gx += 26) {
+          for (let gy = 28; gy < h - 28; gy += 26) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Wood frame border
+        ctx.strokeStyle = '#3C342E';
+        ctx.lineWidth = 28;
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+
+        // Header
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#0066FF';
+        ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`CAPI LABZ · NEW YEAR 2027 · WALL ${activeBoardIdx + 1}`, w / 2, 66);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = '800 42px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText('OUR MEMORY BOARD', w / 2, 114);
+
+        // Render current board's sticky notes onto the 16:9 board
+        const gridW = cols * noteSize + (cols - 1) * gap;
+        const startX = (w - gridW) / 2;
+
+        boardSlice.forEach((m, idx) => {
+          const c = idx % cols;
+          const r = Math.floor(idx / cols);
+          const x = startX + c * (noteSize + gap);
+          const y = headerH + r * (noteSize + gap);
+          const tilt = ((idx % 5) - 2) * 0.022;
+          const fill = NOTE_COLORS[m.theme] || NOTE_COLORS.yellow;
+
+          ctx.save();
+          ctx.translate(x + noteSize / 2, y + noteSize / 2);
+          ctx.rotate(tilt);
+
+          // Drop shadow
+          ctx.shadowColor = 'rgba(15, 23, 42, 0.22)';
+          ctx.shadowBlur = 14;
+          ctx.shadowOffsetX = 3;
+          ctx.shadowOffsetY = 6;
+
+          ctx.fillStyle = fill;
+          ctx.fillRect(-noteSize / 2, -noteSize / 2, noteSize, noteSize);
+
+          ctx.shadowColor = 'transparent';
+          // Top adhesive strip
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.06)';
+          ctx.fillRect(-noteSize / 2, -noteSize / 2, noteSize, 16);
+
+          // Sticky note text
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1E293B';
+          ctx.font = '700 20px "Kalam", "Noto Sans Sinhala", "Caveat", cursive';
+          drawWrappedLeft(ctx, m.message, -noteSize / 2 + 14, -noteSize / 2 + 42, noteSize - 28, 23, 4);
+
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+          ctx.font = '800 12px "DM Sans", sans-serif';
+          ctx.fillText(`— ${m.name}`, -noteSize / 2 + 14, noteSize / 2 - 14);
+
+          // 3D Pushpin at top center of sticky note
+          const pin = PIN_PALETTES[(activeBoardIdx * NOTES_PER_BOARD + idx) % PIN_PALETTES.length];
+          ctx.save();
+          ctx.translate(0, -noteSize / 2 + 4);
+          ctx.rotate(0.22);
+          ctx.strokeStyle = '#64748B';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(0, 2);
+          ctx.lineTo(0, 14);
+          ctx.stroke();
+          ctx.fillStyle = pin.dark;
+          ctx.beginPath(); ctx.ellipse(0, 2, 8, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pin.main;
+          ctx.fillRect(-4.2, -13, 8.4, 15);
+          ctx.beginPath(); ctx.ellipse(0, -13, 9.5, 4, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pin.light;
+          ctx.beginPath(); ctx.ellipse(-2, -14, 4, 1.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+
+          ctx.restore();
+        });
+
+        // Footer branding
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#475569';
+        ctx.font = '700 18px "DM Sans", sans-serif';
+        ctx.fillText(`CAPI Labz Memory Wall · Wall ${activeBoardIdx + 1} (${boardSlice.length} memories)`, w / 2, h - 42);
+
+        currentCanvas = canvas;
+        document.getElementById('generated-preview-img').src = canvas.toDataURL('image/png');
+        document.getElementById('image-modal').classList.add('open');
+      }
+
+      // ─── Events ────────────────────────────────────────────────────────────
+      document.getElementById('swatch-row').addEventListener('click', (e) => {
+        const sw = e.target.closest('[data-theme]');
+        if (!sw) return;
+        selectedTheme = sw.getAttribute('data-theme');
+        document.querySelectorAll('.swatch').forEach((s) => s.classList.toggle('active', s === sw));
+      });
+
+      const composeModal = document.getElementById('compose-modal');
+      const readModal = document.getElementById('read-modal');
+      const letterboxModal = document.getElementById('letterbox-modal');
+      const imageModal = document.getElementById('image-modal');
+
+      function openComposeModal(inspiredName = '') {
+        pendingInspiredBy = inspiredName;
+        const banner = document.getElementById('inspired-banner');
+        if (pendingInspiredBy) {
+          banner.textContent = `🔗 Chaining from ${pendingInspiredBy}'s memory`;
+          banner.classList.add('show');
+        } else {
+          banner.classList.remove('show');
+        }
+        composeModal.classList.add('open');
+      }
+
+      document.getElementById('btn-open-compose').addEventListener('click', () => openComposeModal(''));
+      document.getElementById('close-compose').addEventListener('click', () => composeModal.classList.remove('open'));
+      document.getElementById('close-read').addEventListener('click', () => readModal.classList.remove('open'));
+      document.getElementById('close-letterbox').addEventListener('click', () => letterboxModal.classList.remove('open'));
+      document.getElementById('close-image-modal').addEventListener('click', () => imageModal.classList.remove('open'));
+      document.getElementById('btn-board-png').addEventListener('click', generateBoardPng);
+
+      // 🎲 Draw a Random Memory
+      document.getElementById('btn-random-memo').addEventListener('click', () => {
+        if (!memos.length) {
+          showToast('No memories on the wall yet!');
+          return;
+        }
+        const pool = memos.length > 1 ? memos.filter((m) => m.id !== activeReadMemoId) : memos;
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        openReadModal(picked, '🎲 Drawn Randomly from the Wall');
+      });
+
+      // 🔗 "Inspired Me" Memory Chain
+      document.getElementById('btn-inspired-chain').addEventListener('click', () => {
+        const memo = memos.find((m) => m.id === activeReadMemoId);
+        readModal.classList.remove('open');
+        openComposeModal(memo ? memo.name : '');
+      });
+
+      // 📬 Community Letterbox Drawer (Paginated Vintage Wax-Sealed Envelopes)
+      function renderLetterboxPage() {
+        const listEl = document.getElementById('global-letter-list');
+        const navEl = document.getElementById('global-letter-nav');
+        const allLetters = [];
+        memos.forEach((m) => {
+          (m.replies || []).forEach((r) => {
+            allLetters.push({ memo: m, reply: r });
+          });
+        });
+
+        if (!allLetters.length) {
+          listEl.innerHTML = `<div style="font-size:13px;color:#64748B;text-align:center;padding:18px 0;">The letterbox is empty — click any sticky note to drop a kind letter!</div>`;
+          navEl.innerHTML = '';
+          return;
+        }
+
+        const ordered = [...allLetters].reverse();
+        const perPage = 3;
+        const totalPages = Math.ceil(ordered.length / perPage);
+        if (activeLetterboxPage >= totalPages) activeLetterboxPage = totalPages - 1;
+        if (activeLetterboxPage < 0) activeLetterboxPage = 0;
+
+        const slice = ordered.slice(activeLetterboxPage * perPage, (activeLetterboxPage + 1) * perPage);
+        listEl.innerHTML = slice.map((item) => `
+          <div class="wax-envelope" role="button" tabindex="0">
+            <div class="env-flap"></div>
+            <div class="wax-seal" aria-hidden="true">✦</div>
+            <div class="env-cover">
+              <div class="env-address">
+                <span><strong>From:</strong>${escapeHtml(item.reply.from)}</span>
+                <span><strong>To:</strong>${escapeHtml(item.memo.name)}</span>
+              </div>
+              <span class="env-tap-hint">Open Seal</span>
+            </div>
+            <div class="env-inside">
+              <div class="env-inside-note">"${escapeHtml(item.reply.text)}"</div>
+              <div class="env-inside-foot">
+                <span style="font-size:11px;color:#7C5329;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">For ${escapeHtml(item.memo.name)}'s note</span>
+                <button type="button" class="env-jump-btn" data-jump-id="${escapeHtml(item.memo.id)}">Open Note →</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        listEl.querySelectorAll('.wax-envelope').forEach((env) => {
+          env.addEventListener('click', (e) => {
+            const jump = e.target.closest('[data-jump-id]');
+            if (jump) {
+              const target = memos.find((m) => m.id === jump.getAttribute('data-jump-id'));
+              letterboxModal.classList.remove('open');
+              if (target) openReadModal(target, '📬 Opened from Letterbox');
+              return;
+            }
+            const isOpen = env.classList.toggle('open');
+            const hint = env.querySelector('.env-tap-hint');
+            if (hint) hint.textContent = isOpen ? 'Close' : 'Open Seal';
+          });
+        });
+
+        if (totalPages > 1) {
+          navEl.innerHTML = `
+            <button type="button" class="deck-arrow" id="lb-prev" ${activeLetterboxPage === 0 ? 'disabled' : ''}>‹ Prev</button>
+            <span class="deck-counter">Page ${activeLetterboxPage + 1} of ${totalPages}</span>
+            <button type="button" class="deck-arrow" id="lb-next" ${activeLetterboxPage === totalPages - 1 ? 'disabled' : ''}>Next ›</button>
+          `;
+          document.getElementById('lb-prev').addEventListener('click', () => { activeLetterboxPage -= 1; renderLetterboxPage(); });
+          document.getElementById('lb-next').addEventListener('click', () => { activeLetterboxPage += 1; renderLetterboxPage(); });
+        } else {
+          navEl.innerHTML = '';
+        }
+      }
+
+      document.getElementById('btn-open-letterbox').addEventListener('click', () => {
+        activeLetterboxPage = 0;
+        renderLetterboxPage();
+        letterboxModal.classList.add('open');
+      });
+
+      // Quick Reply Presets
+      document.getElementById('reply-presets').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-preset]');
+        if (!btn) return;
+        document.getElementById('reply-text').value = btn.getAttribute('data-preset');
+      });
+
+      // Submit Reply to Letterbox
+      document.getElementById('reply-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const memo = memos.find((m) => m.id === activeReadMemoId);
+        if (!memo) return;
+        const from = document.getElementById('reply-from').value.trim() || 'Secret Friend';
+        const text = document.getElementById('reply-text').value.trim();
+        if (!text) return;
+
+        if (!Array.isArray(memo.replies)) memo.replies = [];
+        memo.replies.push({ id: 'r-' + Date.now(), from, text, ts: new Date().toISOString() });
+        activeReplyIdx = memo.replies.length - 1;
+        saveLocalMemos(memos);
+        renderReadReplies(memo);
+        renderBoard();
+        e.target.reset();
+        showToast('Letter dropped in their box! 💌');
+
+        if (GOOGLE_SHEET_MEMO_URL) {
+          try {
+            await fetch(GOOGLE_SHEET_MEMO_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'reply', memoId: memo.id, from, text }),
+            });
+          } catch {}
+        }
+      });
+
+      document.getElementById('btn-download-png').addEventListener('click', () => {
+        if (!currentCanvas) return;
+        const a = document.createElement('a');
+        a.href = currentCanvas.toDataURL('image/png');
+        a.download = 'capi-newyear-sticky-wall-2027.png';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Board PNG downloaded! 🖼️');
+      });
+
+      document.getElementById('compose-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('memo-name').value.trim();
+        const message = document.getElementById('memo-text').value.trim();
+        if (!message) return;
+
+        const names = ['Mystery Star', 'Midnight Dreamer', 'Firework Watcher', '2027 Voyager'];
+        const name = nameInput || names[Math.floor(Math.random() * names.length)];
+        const entry = {
+          id: 'm-' + Date.now(),
+          name,
+          mood: 'memory',
+          theme: selectedTheme,
+          message,
+          inspiredBy: pendingInspiredBy,
+          replies: [],
+          ts: new Date().toISOString(),
+        };
+        pendingInspiredBy = '';
+
+        memos = [entry, ...memos];
+        activeBoardIdx = 0;
+        saveLocalMemos(memos);
+        renderBoard();
+        composeModal.classList.remove('open');
+        e.target.reset();
+        showToast('Sticky note attached to the wall! 📌');
+
+        if (GOOGLE_SHEET_MEMO_URL) {
+          try {
+            await fetch(GOOGLE_SHEET_MEMO_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(entry),
+            });
+          } catch {}
+        }
+      });
+
+      document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+        applyLang(currentLang === 'en' ? 'si' : 'en');
+      });
+      applyLang(currentLang);
+      syncMemos();
+    })();
+  </script>
+</body>
+</html>
