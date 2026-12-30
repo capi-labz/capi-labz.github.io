@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#F8FAFC" />
   <title>New Year Sticky Note Wall 2027 | CAPI Labz</title>
-  <meta name="description" content="Stick your favourite 2026 memory or 2027 wish onto the CAPI New Year Sticky Note Wall and download the full board as a PNG." />
+  <meta name="description"
+    content="Stick your favourite 2026 memory or 2027 wish onto the CAPI New Year Sticky Note Wall and download the full board as a PNG." />
   <link rel="icon" type="image/png" href="../assests/CAPI_icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,500&family=Kalam:wght@400;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,500&family=Kalam:wght@400;700&family=Noto+Sans+Sinhala:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
   <style>
     :root {
@@ -23,7 +27,9 @@
       --border: #E2DFD7;
     }
 
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -78,11 +84,13 @@
       font-weight: 800;
       cursor: pointer;
     }
+
     .lang-pill span {
       padding: 4px 10px;
       border-radius: 999px;
       color: var(--muted);
     }
+
     .lang-pill span.active {
       background: var(--blue);
       color: #FFFFFF;
@@ -106,22 +114,27 @@
       box-shadow: 3px 3px 0 #0066FF;
       transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
     }
+
     .nav-btn:hover {
       border-color: var(--blue);
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 #0066FF;
     }
+
     .nav-btn:active {
       transform: translate(1px, 1px);
       box-shadow: 1px 1px 0 #0066FF;
     }
+
     .nav-btn--amber {
       box-shadow: 3px 3px 0 #F59E0B;
     }
+
     .nav-btn--amber:hover {
       border-color: #D97706;
       box-shadow: 4px 4px 0 #F59E0B;
     }
+
     .lb-pill-count {
       padding: 1px 7px;
       border-radius: 999px;
@@ -157,6 +170,7 @@
       box-shadow: 3px 3px 0 #0F172A;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+
     .btn-primary:hover {
       transform: translate(-1px, -1px);
       box-shadow: 4px 4px 0 #0F172A;
@@ -180,7 +194,10 @@
       letter-spacing: -0.01em;
       white-space: nowrap;
     }
-    .topbar-title span { color: var(--blue); }
+
+    .topbar-title span {
+      color: var(--blue);
+    }
 
     /* Physical Sticky-Note Board — Full-Width, Stretches up to 8 Rows with Crisp Frame */
     .board-wrap {
@@ -210,6 +227,7 @@
       flex-direction: column;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
+
     .sticky-board.switching {
       opacity: 0.45;
       transform: scale(0.99);
@@ -232,6 +250,7 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
     .board-pill {
       padding: 6px 14px;
       border-radius: 999px;
@@ -242,7 +261,10 @@
       font-weight: 800;
       color: var(--ink);
     }
-    .board-pill span { color: var(--blue); }
+
+    .board-pill span {
+      color: var(--blue);
+    }
 
     .board-empty {
       grid-column: 1 / -1;
@@ -255,6 +277,7 @@
       gap: 12px;
       color: var(--muted);
     }
+
     .board-empty-icon {
       width: 64px;
       height: 64px;
@@ -266,11 +289,13 @@
       font-size: 28px;
       transform: rotate(-4deg);
     }
+
     .board-empty h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 18px;
       color: var(--ink);
     }
+
     .board-empty p {
       font-size: 13.5px;
       max-width: 340px;
@@ -292,6 +317,7 @@
       text-align: left;
       border: none;
     }
+
     .pushpin {
       position: absolute;
       top: -16px;
@@ -303,6 +329,7 @@
       filter: drop-shadow(2px 4px 3px rgba(15, 23, 42, 0.35));
       z-index: 3;
     }
+
     /* Top adhesive sheen */
     .sticky-note::before {
       content: '';
@@ -313,6 +340,7 @@
       height: 16px;
       background: rgba(0, 0, 0, 0.05);
     }
+
     /* Subtle curled bottom-right corner */
     .sticky-note::after {
       content: '';
@@ -325,10 +353,21 @@
       border-top-left-radius: 4px;
     }
 
-    .sticky-note:nth-child(4n+1) { transform: rotate(-2deg); }
-    .sticky-note:nth-child(4n+2) { transform: rotate(1.6deg); }
-    .sticky-note:nth-child(4n+3) { transform: rotate(-1.2deg); }
-    .sticky-note:nth-child(4n)   { transform: rotate(2.1deg); }
+    .sticky-note:nth-child(4n+1) {
+      transform: rotate(-2deg);
+    }
+
+    .sticky-note:nth-child(4n+2) {
+      transform: rotate(1.6deg);
+    }
+
+    .sticky-note:nth-child(4n+3) {
+      transform: rotate(-1.2deg);
+    }
+
+    .sticky-note:nth-child(4n) {
+      transform: rotate(2.1deg);
+    }
 
     .sticky-note:hover {
       transform: translateY(-4px) rotate(0deg) scale(1.04);
@@ -336,12 +375,35 @@
       z-index: 4;
     }
 
-    .note-yellow   { background: #FEF08A; color: #1E293B; }
-    .note-pink     { background: #FDA4AF; color: #1E293B; }
-    .note-cyan     { background: #67E8F9; color: #0F172A; }
-    .note-orange   { background: #FDBA74; color: #1E293B; }
-    .note-lavender { background: #D8B4FE; color: #1E293B; }
-    .note-mint     { background: #86EFAC; color: #0F172A; }
+    .note-yellow {
+      background: #FEF08A;
+      color: #1E293B;
+    }
+
+    .note-pink {
+      background: #FDA4AF;
+      color: #1E293B;
+    }
+
+    .note-cyan {
+      background: #67E8F9;
+      color: #0F172A;
+    }
+
+    .note-orange {
+      background: #FDBA74;
+      color: #1E293B;
+    }
+
+    .note-lavender {
+      background: #D8B4FE;
+      color: #1E293B;
+    }
+
+    .note-mint {
+      background: #86EFAC;
+      color: #0F172A;
+    }
 
     .note-body {
       font-family: 'Kalam', 'Noto Sans Sinhala', 'Caveat', cursive;
@@ -378,7 +440,10 @@
       background: rgba(15, 23, 42, 0.65);
       backdrop-filter: blur(6px);
     }
-    .modal-backdrop.open { display: flex; }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
 
     .modal-box {
       width: 100%;
@@ -393,6 +458,7 @@
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
       position: relative;
     }
+
     .modal-close {
       position: absolute;
       top: 14px;
@@ -406,18 +472,23 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .modal-box h2 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 19px;
       margin-bottom: 4px;
     }
+
     .modal-box p.sub {
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 16px;
     }
 
-    .form-group { margin-bottom: 14px; }
+    .form-group {
+      margin-bottom: 14px;
+    }
+
     .form-group label {
       display: block;
       font-size: 12px;
@@ -425,7 +496,9 @@
       color: #334155;
       margin-bottom: 6px;
     }
-    .form-input, .form-textarea {
+
+    .form-input,
+    .form-textarea {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -436,12 +509,18 @@
       font-size: 13.5px;
       outline: none;
     }
-    .form-input:focus, .form-textarea:focus {
+
+    .form-input:focus,
+    .form-textarea:focus {
       border-color: var(--blue);
       background: #FFFFFF;
     }
 
-    .swatch-row { display: flex; gap: 10px; }
+    .swatch-row {
+      display: flex;
+      gap: 10px;
+    }
+
     .swatch {
       width: 32px;
       height: 32px;
@@ -450,6 +529,7 @@
       cursor: pointer;
       transition: transform 0.14s ease;
     }
+
     .swatch.active {
       border-color: #0F172A;
       transform: scale(1.15);
@@ -462,6 +542,7 @@
       margin: 12px 0 16px;
       position: relative;
     }
+
     .read-sticky p {
       font-family: 'Kalam', 'Noto Sans Sinhala', 'Caveat', cursive;
       font-size: 23px;
@@ -469,6 +550,7 @@
       line-height: 1.38;
       margin-bottom: 14px;
     }
+
     .read-sticky .author {
       font-size: 13px;
       font-weight: 800;
@@ -483,6 +565,7 @@
       text-align: center;
       margin-bottom: 14px;
     }
+
     .preview-stage img {
       max-width: 100%;
       max-height: 55vh;
@@ -507,6 +590,7 @@
       transition: all 0.22s ease;
       z-index: 90;
     }
+
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -526,6 +610,7 @@
       font-weight: 800;
       z-index: 2;
     }
+
     .note-inspired-tag {
       font-family: 'DM Sans', sans-serif;
       font-size: 9.5px;
@@ -535,6 +620,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .read-meta-badge {
       display: inline-flex;
       align-items: center;
@@ -547,17 +633,20 @@
       font-weight: 800;
       margin-bottom: 6px;
     }
+
     .read-actions-row {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 14px;
     }
+
     .letterbox-section {
       border-top: 1.5px dashed #CBD5E1;
       padding-top: 14px;
       margin-top: 4px;
     }
+
     .letterbox-title {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13.5px;
@@ -568,6 +657,7 @@
       align-items: center;
       justify-content: space-between;
     }
+
     .letter-list {
       display: flex;
       flex-direction: column;
@@ -576,16 +666,19 @@
       overflow-y: auto;
       margin-bottom: 12px;
     }
+
     .letter-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
     }
+
     .letter-deck-stack {
       position: relative;
       margin: 0 5px 10px 0;
     }
+
     .letter-deck-stack--multi::before {
       content: '';
       position: absolute;
@@ -595,6 +688,7 @@
       border: 1.5px solid #FDE68A;
       z-index: 0;
     }
+
     .letter-deck-card {
       position: relative;
       z-index: 1;
@@ -607,6 +701,7 @@
       line-height: 1.45;
       color: var(--ink);
     }
+
     .letter-deck-card .from {
       display: block;
       margin-top: 6px;
@@ -614,6 +709,7 @@
       font-weight: 800;
       color: #92400E;
     }
+
     .letter-deck-nav {
       display: flex;
       align-items: center;
@@ -621,6 +717,7 @@
       gap: 8px;
       margin-top: 8px;
     }
+
     .deck-arrow {
       appearance: none;
       padding: 4px 11px;
@@ -632,16 +729,23 @@
       font-weight: 800;
       cursor: pointer;
     }
+
     .deck-arrow:hover:not(:disabled) {
       border-color: var(--blue);
       color: var(--blue);
     }
-    .deck-arrow:disabled { opacity: 0.4; cursor: default; }
+
+    .deck-arrow:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+
     .deck-counter {
       font-size: 11.5px;
       font-weight: 800;
       color: var(--muted);
     }
+
     .letter-item {
       padding: 9px 12px;
       border-radius: 10px;
@@ -651,6 +755,7 @@
       line-height: 1.4;
       color: var(--ink);
     }
+
     .letter-item .from {
       display: block;
       margin-top: 3px;
@@ -658,12 +763,14 @@
       font-weight: 800;
       color: #92400E;
     }
+
     .preset-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 10px;
     }
+
     .preset-btn {
       appearance: none;
       padding: 5px 10px;
@@ -675,10 +782,12 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .preset-btn:hover {
       border-color: var(--blue);
       color: var(--blue);
     }
+
     /* Vintage Wax-Sealed Envelope Cards for Wall Letterbox */
     .envelope-list {
       display: flex;
@@ -701,6 +810,7 @@
       cursor: pointer;
       transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
+
     .wax-envelope:hover {
       transform: translateY(-2px);
       box-shadow: 0 10px 22px rgba(66, 44, 18, 0.22);
@@ -718,6 +828,7 @@
         linear-gradient(to bottom right, transparent 49.5%, rgba(139, 98, 45, 0.18) 50%, transparent 50.5%),
         linear-gradient(to bottom left, transparent 49.5%, rgba(139, 98, 45, 0.18) 50%, transparent 50.5%);
     }
+
     /* Top Triangular Flap */
     .env-flap {
       position: absolute;
@@ -732,10 +843,12 @@
       transform-origin: top center;
       z-index: 1;
     }
+
     .wax-envelope.open .env-flap {
       transform: rotateX(160deg);
       opacity: 0.45;
     }
+
     /* Crimson Wax Seal */
     .wax-seal {
       position: absolute;
@@ -756,6 +869,7 @@
       z-index: 2;
       transition: transform 0.22s ease, opacity 0.22s ease;
     }
+
     .wax-envelope.open .wax-seal {
       transform: translateX(-50%) scale(0.7);
       opacity: 0.35;
@@ -772,6 +886,7 @@
       font-size: 14.5px;
       line-height: 1.25;
     }
+
     .env-address strong {
       font-family: 'DM Sans', sans-serif;
       font-size: 10px;
@@ -780,6 +895,7 @@
       color: #7C5329;
       margin-right: 4px;
     }
+
     .env-tap-hint {
       position: relative;
       z-index: 2;
@@ -800,13 +916,23 @@
       border-top: 2px dashed #C8AE7D;
       animation: letterReveal 0.22s ease-out both;
     }
+
     .wax-envelope.open .env-inside {
       display: block;
     }
+
     @keyframes letterReveal {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-4px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .env-inside-note {
       font-family: 'Kalam', 'Caveat', cursive;
       font-size: 18px;
@@ -815,12 +941,14 @@
       line-height: 1.35;
       margin-bottom: 12px;
     }
+
     .env-inside-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
+
     .env-jump-btn {
       appearance: none;
       flex-shrink: 0;
@@ -837,10 +965,12 @@
       cursor: pointer;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
+
     .env-jump-btn:hover {
       transform: translate(-1px, -1px);
       box-shadow: 3px 3px 0 #0F172A;
     }
+
     .deck-arrow {
       appearance: none;
       padding: 6px 13px;
@@ -854,12 +984,18 @@
       box-shadow: 2px 2px 0 #0066FF;
       cursor: pointer;
     }
+
     .deck-arrow:hover:not(:disabled) {
       border-color: var(--blue);
       color: var(--blue);
       transform: translate(-1px, -1px);
     }
-    .deck-arrow:disabled { opacity: 0.4; box-shadow: none; cursor: default; }
+
+    .deck-arrow:disabled {
+      opacity: 0.4;
+      box-shadow: none;
+      cursor: default;
+    }
 
     .inspired-banner {
       display: none;
@@ -872,12 +1008,16 @@
       font-weight: 700;
       margin-bottom: 12px;
     }
-    .inspired-banner.show { display: block; }
+
+    .inspired-banner.show {
+      display: block;
+    }
 
     @media (max-width: 960px) {
       .sticky-board {
         padding: 10% 6% 6%;
       }
+
       .board-scroll {
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 18px 12px;
@@ -893,9 +1033,22 @@
         gap: 10px 12px;
         padding: 12px 18px;
       }
-      .topbar-title { grid-area: title; justify-self: center; }
-      .topbar-left { grid-area: left; justify-self: start; }
-      .topbar-actions { grid-area: actions; justify-self: end; flex-wrap: wrap; }
+
+      .topbar-title {
+        grid-area: title;
+        justify-self: center;
+      }
+
+      .topbar-left {
+        grid-area: left;
+        justify-self: start;
+      }
+
+      .topbar-actions {
+        grid-area: actions;
+        justify-self: end;
+        flex-wrap: wrap;
+      }
     }
 
     @media (max-width: 600px) {
@@ -908,22 +1061,43 @@
         padding: 10px 12px;
         gap: 8px;
       }
-      .topbar-title { font-size: 13.5px; }
-      .topbar-left { justify-self: center; flex-wrap: wrap; justify-content: center; }
-      .topbar-actions { justify-self: center; justify-content: center; }
-      .board-wrap { padding: 8px 8px 20px; }
+
+      .topbar-title {
+        font-size: 13.5px;
+      }
+
+      .topbar-left {
+        justify-self: center;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .topbar-actions {
+        justify-self: center;
+        justify-content: center;
+      }
+
+      .board-wrap {
+        padding: 8px 8px 20px;
+      }
+
       .sticky-board {
         min-height: calc(100dvh - 150px);
         padding: 12% 7% 7%;
       }
+
       .board-scroll {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 18px 12px;
       }
-      .note-body { font-size: 16px; }
+
+      .note-body {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="topbar-left">
@@ -936,7 +1110,8 @@
     <div class="topbar-title" id="topbar-title">2027 <span>Memory Wall</span></div>
     <div class="topbar-actions">
       <button type="button" id="btn-random-memo" class="nav-btn">🎲 Random</button>
-      <button type="button" id="btn-open-letterbox" class="nav-btn nav-btn--amber">📬 <span id="lb-btn-text">Letterbox</span> <span id="letterbox-count" class="lb-pill-count">0</span></button>
+      <button type="button" id="btn-open-letterbox" class="nav-btn nav-btn--amber">📬 <span
+          id="lb-btn-text">Letterbox</span> <span id="letterbox-count" class="lb-pill-count">0</span></button>
       <button type="button" id="btn-board-png" class="nav-btn">🖼️ Board PNG</button>
       <button type="button" id="btn-open-compose" class="btn-primary">+ Stick a Memory</button>
     </div>
@@ -960,27 +1135,36 @@
       <form id="compose-form">
         <div class="form-group">
           <label for="memo-name" id="lbl-memo-name">Your Name</label>
-          <input id="memo-name" class="form-input" type="text" maxlength="24" placeholder="e.g. Kasun (or leave blank)" />
+          <input id="memo-name" class="form-input" type="text" maxlength="24"
+            placeholder="e.g. Kasun (or leave blank)" />
         </div>
 
         <div class="form-group">
           <label id="lbl-memo-color">Sticky Note Color</label>
           <div class="swatch-row" id="swatch-row">
-            <button type="button" class="swatch active" data-theme="yellow" style="background:#FEF08A;" aria-label="Yellow"></button>
-            <button type="button" class="swatch" data-theme="pink" style="background:#FDA4AF;" aria-label="Pink"></button>
-            <button type="button" class="swatch" data-theme="cyan" style="background:#67E8F9;" aria-label="Cyan"></button>
-            <button type="button" class="swatch" data-theme="orange" style="background:#FDBA74;" aria-label="Orange"></button>
-            <button type="button" class="swatch" data-theme="lavender" style="background:#D8B4FE;" aria-label="Lavender"></button>
-            <button type="button" class="swatch" data-theme="mint" style="background:#86EFAC;" aria-label="Mint"></button>
+            <button type="button" class="swatch active" data-theme="yellow" style="background:#FEF08A;"
+              aria-label="Yellow"></button>
+            <button type="button" class="swatch" data-theme="pink" style="background:#FDA4AF;"
+              aria-label="Pink"></button>
+            <button type="button" class="swatch" data-theme="cyan" style="background:#67E8F9;"
+              aria-label="Cyan"></button>
+            <button type="button" class="swatch" data-theme="orange" style="background:#FDBA74;"
+              aria-label="Orange"></button>
+            <button type="button" class="swatch" data-theme="lavender" style="background:#D8B4FE;"
+              aria-label="Lavender"></button>
+            <button type="button" class="swatch" data-theme="mint" style="background:#86EFAC;"
+              aria-label="Mint"></button>
           </div>
         </div>
 
         <div class="form-group">
           <label for="memo-text" id="lbl-memo-text">Your Best 2026 Memory or 2027 Wish (English / සිංහල)</label>
-          <textarea id="memo-text" class="form-textarea" rows="4" maxlength="180" required placeholder="Type in English or සිංහල..."></textarea>
+          <textarea id="memo-text" class="form-textarea" rows="4" maxlength="180" required
+            placeholder="Type in English or සිංහල..."></textarea>
         </div>
 
-        <button type="submit" id="btn-submit-memo" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">
+        <button type="submit" id="btn-submit-memo" class="btn-primary"
+          style="width:100%;justify-content:center;padding:12px;">
           📌 Stick to the Wall
         </button>
       </form>
@@ -1012,13 +1196,18 @@
 
         <form id="reply-form">
           <div class="preset-row" id="reply-presets">
-            <button type="button" class="preset-btn" data-preset="Rooting for you in 2027! 🥂">Rooting for you in 2027! 🥂</button>
-            <button type="button" class="preset-btn" data-preset="This made me smile! 💛">This made me smile! 💛</button>
-            <button type="button" class="preset-btn" data-preset="So proud of this moment! 🎉">So proud of this moment! 🎉</button>
+            <button type="button" class="preset-btn" data-preset="Rooting for you in 2027! 🥂">Rooting for you in 2027!
+              🥂</button>
+            <button type="button" class="preset-btn" data-preset="This made me smile! 💛">This made me smile!
+              💛</button>
+            <button type="button" class="preset-btn" data-preset="So proud of this moment! 🎉">So proud of this moment!
+              🎉</button>
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;">
-            <input id="reply-from" class="form-input" type="text" maxlength="24" placeholder="Your name (optional)" style="flex:0.85;" />
-            <input id="reply-text" class="form-input" type="text" maxlength="140" required placeholder="Drop a kind note in their letterbox..." style="flex:1.4;" />
+            <input id="reply-from" class="form-input" type="text" maxlength="24" placeholder="Your name (optional)"
+              style="flex:0.85;" />
+            <input id="reply-text" class="form-input" type="text" maxlength="140" required
+              placeholder="Drop a kind note in their letterbox..." style="flex:1.4;" />
           </div>
           <button type="submit" class="btn-primary" style="width:100%;justify-content:center;padding:10px;">
             📬 Drop Letter in Box
@@ -1048,7 +1237,8 @@
       <div class="preview-stage">
         <img id="generated-preview-img" alt="Generated Sticky Note Wall PNG" />
       </div>
-      <button type="button" id="btn-download-png" class="btn-primary" style="width:100%;justify-content:center;padding:12px;">
+      <button type="button" id="btn-download-png" class="btn-primary"
+        style="width:100%;justify-content:center;padding:12px;">
         ⬇️ Download Board PNG
       </button>
     </div>
@@ -1063,12 +1253,12 @@
       const STORAGE_KEY = 'capi_newyear_sticky_wall_2027_v1';
 
       const NOTE_COLORS = {
-        yellow:   '#FEF08A',
-        pink:     '#FDA4AF',
-        cyan:     '#67E8F9',
-        orange:   '#FDBA74',
+        yellow: '#FEF08A',
+        pink: '#FDA4AF',
+        cyan: '#67E8F9',
+        orange: '#FDBA74',
         lavender: '#D8B4FE',
-        mint:     '#86EFAC',
+        mint: '#86EFAC',
       };
 
       const LANG_KEY = 'capi_ny_lang_v1';
@@ -1131,14 +1321,14 @@
           if (q === 'si' || q === 'en') return q;
           const s = localStorage.getItem(LANG_KEY);
           if (s === 'si' || s === 'en') return s;
-        } catch {}
+        } catch { }
         return 'en';
       }
       let currentLang = detectLang();
 
       function applyLang(lang) {
         currentLang = lang;
-        try { localStorage.setItem(LANG_KEY, lang); } catch {}
+        try { localStorage.setItem(LANG_KEY, lang); } catch { }
         const L = UI_I18N[lang] || UI_I18N.en;
         document.documentElement.lang = lang;
         document.getElementById('lang-en').classList.toggle('active', lang === 'en');
@@ -1168,18 +1358,15 @@
       }
 
       const SAMPLE_MEMOS = [
-        { id: 'm26-1',  name: 'Ravindu',    theme: 'yellow',   message: 'Started the year with goals. Ended it with screenshots. 😂' },
-        { id: 'm26-2',  name: 'Tharindu',   theme: 'pink',     message: 'Lectures, deadlines, random plans… repeat.' },
-        { id: 'm26-3',  name: 'Panchali',   theme: 'cyan',     message: 'Assignment එකක් ඉවර කළාම celebration එකක් ඕනේ කියලා නීතියක් තියෙනවා. 😌' },
-        { id: 'm26-4',  name: 'Kavindu',    theme: 'orange',   message: 'මේ අවුරුද්දේ අපි වැඩ කළාද, නැත්තම් වැඩ කරනවා වගේ හිටියද? 😂' },
-        { id: 'm26-5',  name: 'Ishara',     theme: 'lavender', message: 'The plans were random. The memories were not.' },
-        { id: 'm26-6',  name: 'Adipa',      theme: 'mint',     message: 'අපිට මතක තියෙන්නේ projects නෙවෙයි… ඒ අතරේ වෙච්ච පිස්සු වැඩ. 😂' },
-        { id: 'm26-7',  name: 'Malithi',    theme: 'yellow',   message: 'Somehow, the people made even the stressful days fun.' },
-        { id: 'm26-8',  name: 'CAPI Squad', theme: 'pink',     message: '2026 එකේ හොඳම part එක? අපේ gang එක. 🫶' },
-        { id: 'm26-9',  name: 'Uwan',       theme: 'cyan',     message: '2026: came for the degree, stayed for the drama.' },
-        { id: 'm26-10', name: 'Chathuka',   theme: 'orange',   message: 'One more project? Sure. One more sleepless night? Apparently. 😂' },
-        { id: 'm26-11', name: 'Dinuka',     theme: 'lavender', message: 'We had a plan. The plan had other plans.' },
-        { id: 'm26-12', name: 'Sahan',      theme: 'mint',     message: 'Deadline එකට කලින් වැඩ කරපු දවසක් තිබ්බද? 😭' },
+        { id: 'ny26-1', name: 'Kavindu', theme: 'yellow', message: 'රෑ බඩගිනියි කියලා කොත්තු කන්න ගිහින් අන්තිමට නැවතුනේ ගාලු කොටුවේ 😂' },
+        { id: 'ny26-2', name: 'Tharindu', theme: 'pink', message: 'යන්නෙම නැහැ කියලා අන්තිම විනාඩියේ bus එකට නැග්ග ඇල්ල trip එක — ජීවිතේ හොඳම දවස් දෙක! 🤣' },
+        { id: 'ny26-3', name: 'Ayodya', theme: 'cyan', message: 'Birthday එක අමතක වෙලා කියලා හිතන් ඉද්දි යාළුවෝ cake එකක් අරන් ගෙදරටම ආවා 🥹' },
+        { id: 'ny26-4', name: 'Imesh', theme: 'orange', message: 'Gym යන්න කියලා January ගත්ත membership එකෙන් ගියේ දවස් 3යි… හැබැයි mirror selfie 40+ ගැහුවා 😭' },
+        { id: 'ny26-5', name: 'Dinuka', theme: 'lavender', message: 'Assignment එකක් ගැන අහන්න ගත්ත call එක රෑ 2.30 වෙනකම් ජීවිතේම කතා කරපු chat එකක් වුණා 🌙' },
+        { id: 'ny26-6', name: 'Bhanuka', theme: 'mint', message: 'Sleep schedule එක හදාගන්න කියලා phone එක පැත්තකින් තියලා උදේ 4 වෙනකම් ceiling එක දිහා බලන් හිටියා 💀' },
+        { id: 'ny26-7', name: 'Ravindu', theme: 'yellow', message: 'Presentation එකට විනාඩි 5කට කලින් laptop එක restart වුණ වෙලාවේ හිතපු නැති විදිහට ගොඩ ගියා 😂' },
+        { id: 'ny26-8', name: 'Malithi', theme: 'pink', message: 'Started 2026 saving money. Ended 2026 knowing every delivery rider by name. 😂' },
+        { id: 'ny26-9', name: 'Sahan', theme: 'cyan', message: 'හෙට ඉඳන් serious වෙනවා කියලා කියපු වාර ගාණට මට 2026දී degree 3ක් ගන්න තිබුණා 🤣' },
       ];
 
       const NOTES_PER_BOARD = 56; // 7 columns x 8 rows max per board before switching to next wall
@@ -1214,7 +1401,7 @@
 
       function loadLocalMemos() {
         try {
-          const seeded = localStorage.getItem('capi_ny_seeded_12_v5');
+          const seeded = localStorage.getItem('capi_ny_seeded_v8');
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
           if (!seeded) {
@@ -1223,22 +1410,23 @@
               !String(m.id || '').startsWith('s-') &&
               !String(m.id || '').startsWith('2026-') &&
               !String(m.id || '').startsWith('m26-') &&
+              !String(m.id || '').startsWith('ny26-') &&
               !isRemovedTestNote(m)
             );
             const combined = dedupeMemos([...SAMPLE_MEMOS, ...userAdded]);
-            localStorage.setItem('capi_ny_seeded_12_v5', '1');
+            localStorage.setItem('capi_ny_seeded_v8', '1');
             saveLocalMemos(combined);
             return combined;
           }
           if (Array.isArray(parsed)) return dedupeMemos(parsed);
-        } catch {}
+        } catch { }
         return [...SAMPLE_MEMOS];
       }
 
       function saveLocalMemos(list) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 120)));
-        } catch {}
+        } catch { }
       }
 
       async function syncMemos() {
@@ -1255,7 +1443,7 @@
               renderBoard();
             }
           }
-        } catch {}
+        } catch { }
       }
 
       function escapeHtml(str) {
@@ -1754,7 +1942,7 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify({ action: 'reply', memoId: memo.id, from, text }),
             });
-          } catch {}
+          } catch { }
         }
       });
 
@@ -1804,7 +1992,7 @@
               headers: { 'Content-Type': 'text/plain;charset=utf-8' },
               body: JSON.stringify(entry),
             });
-          } catch {}
+          } catch { }
         }
       });
 
@@ -1816,4 +2004,5 @@
     })();
   </script>
 </body>
+
 </html>
