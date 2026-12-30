@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#F8FAFC" />
   <title>New Year Sticky Note Wall 2027 | CAPI Labz</title>
   <meta name="description" content="Stick your favourite 2026 memory or 2027 wish onto the CAPI New Year Sticky Note Wall and download the full board as a PNG." />
-  <link rel="icon" type="image/png" href="../Logo.png" />
+  <link rel="icon" type="image/png" href="../assests/CAPI_icon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1168,21 +1168,18 @@
       }
 
       const SAMPLE_MEMOS = [
-        { id: '2026-1',  name: 'CAPI Labz', theme: 'yellow',   message: 'Shipping our 2026 projects together after late-night builds and endless laughs!' },
-        { id: '2026-2',  name: 'Chathuka',  theme: 'pink',     message: 'Watching a small idea turn into something real that people genuinely enjoyed.' },
-        { id: '2026-3',  name: 'Amaya',     theme: 'cyan',     message: '2026 හොඳම මතකය — යාළුවෝ එක්ක රෑ කොත්තු කන්න ගිය අමතක නොවන දවස!' },
-        { id: '2026-4',  name: 'Kavindu',   theme: 'orange',   message: 'Catching the sunrise above the mist in Ella on my first solo trip in 2026.' },
-        { id: '2026-5',  name: 'Nethmi',    theme: 'lavender', message: 'Submitting my final-year project and celebrating with my family that night.' },
-        { id: '2026-6',  name: 'Sahan',     theme: 'mint',     message: 'මුළු වසර පුරාම මගේ ළඟින්ම හිටපු පවුලේ අයට ගොඩක් ස්තුතියි!' },
-        { id: '2026-7',  name: 'Dilani',    theme: 'yellow',   message: 'Adopting a playful puppy in August — easily the brightest part of my 2026.' },
-        { id: '2026-8',  name: 'Adipa',     theme: 'pink',     message: 'Seeing friends laugh out loud playing our Christmas Arcade together!' },
-        { id: '2026-9',  name: 'Panchali',  theme: 'cyan',     message: 'නුවරඑළියේ සීතලේ යාළුවෝ එක්ක ගත කරපු සුන්දර නිවාඩුව.' },
-        { id: '2026-10', name: 'Tharindu',  theme: 'orange',   message: 'Landing my first client and treating my parents to dinner with my own earnings.' },
-        { id: '2026-11', name: 'Ishara',    theme: 'lavender', message: 'A surprise picnic by the lake where everyone showed up despite the rain.' },
-        { id: '2026-12', name: 'Malithi',   theme: 'mint',     message: '2026දී අලුත් දේවල් ගොඩක් ඉගෙනගෙන මාවම විශ්වාස කරන්න පටන් ගත්තා.' },
-        { id: '2026-13', name: 'Dinuka',    theme: 'yellow',   message: 'Midnight drives along the coast with old songs and zero stress.' },
-        { id: '2026-14', name: 'Senuri',    theme: 'pink',     message: 'Getting back into painting after three years and finishing my favourite canvas.' },
-        { id: '2026-15', name: 'Ravindu',   theme: 'cyan',     message: 'හැම අභියෝගයක්ම ජයගෙන 2027ට සතුටින් පියවර තබනවා!' },
+        { id: 'm26-1',  name: 'Ravindu',    theme: 'yellow',   message: 'Started the year with goals. Ended it with screenshots. 😂' },
+        { id: 'm26-2',  name: 'Tharindu',   theme: 'pink',     message: 'Lectures, deadlines, random plans… repeat.' },
+        { id: 'm26-3',  name: 'Panchali',   theme: 'cyan',     message: 'Assignment එකක් ඉවර කළාම celebration එකක් ඕනේ කියලා නීතියක් තියෙනවා. 😌' },
+        { id: 'm26-4',  name: 'Kavindu',    theme: 'orange',   message: 'මේ අවුරුද්දේ අපි වැඩ කළාද, නැත්තම් වැඩ කරනවා වගේ හිටියද? 😂' },
+        { id: 'm26-5',  name: 'Ishara',     theme: 'lavender', message: 'The plans were random. The memories were not.' },
+        { id: 'm26-6',  name: 'Adipa',      theme: 'mint',     message: 'අපිට මතක තියෙන්නේ projects නෙවෙයි… ඒ අතරේ වෙච්ච පිස්සු වැඩ. 😂' },
+        { id: 'm26-7',  name: 'Malithi',    theme: 'yellow',   message: 'Somehow, the people made even the stressful days fun.' },
+        { id: 'm26-8',  name: 'CAPI Squad', theme: 'pink',     message: '2026 එකේ හොඳම part එක? අපේ gang එක. 🫶' },
+        { id: 'm26-9',  name: 'Uwan',       theme: 'cyan',     message: '2026: came for the degree, stayed for the drama.' },
+        { id: 'm26-10', name: 'Chathuka',   theme: 'orange',   message: 'One more project? Sure. One more sleepless night? Apparently. 😂' },
+        { id: 'm26-11', name: 'Dinuka',     theme: 'lavender', message: 'We had a plan. The plan had other plans.' },
+        { id: 'm26-12', name: 'Sahan',      theme: 'mint',     message: 'Deadline එකට කලින් වැඩ කරපු දවසක් තිබ්බද? 😭' },
       ];
 
       const NOTES_PER_BOARD = 56; // 7 columns x 8 rows max per board before switching to next wall
@@ -1195,20 +1192,45 @@
       let activeLetterboxPage = 0;
       let pendingInspiredBy = '';
 
+      function isRemovedTestNote(m) {
+        const msg = String(m.message || '').trim().toLowerCase();
+        return msg === 'i never though a lie' || msg === 'my best memory is my happiest day with my dream';
+      }
+
+      function dedupeMemos(list) {
+        const seenNames = new Set();
+        const seenMsgs = new Set();
+        return list.filter((m) => {
+          if (!m || isRemovedTestNote(m)) return false;
+          const nameKey = String(m.name || '').trim().toLowerCase();
+          const msgKey = String(m.message || '').trim().toLowerCase();
+          if (!msgKey || seenMsgs.has(msgKey)) return false;
+          if (nameKey && seenNames.has(nameKey)) return false;
+          seenMsgs.add(msgKey);
+          if (nameKey) seenNames.add(nameKey);
+          return true;
+        });
+      }
+
       function loadLocalMemos() {
         try {
-          const seeded = localStorage.getItem('capi_ny_seeded_15_v2');
+          const seeded = localStorage.getItem('capi_ny_seeded_12_v5');
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : [];
           if (!seeded) {
             const existing = Array.isArray(parsed) ? parsed : [];
-            const userAdded = existing.filter((m) => !String(m.id || '').startsWith('s-'));
-            const combined = [...userAdded, ...SAMPLE_MEMOS];
-            localStorage.setItem('capi_ny_seeded_15_v2', '1');
+            const userAdded = existing.filter((m) =>
+              !String(m.id || '').startsWith('s-') &&
+              !String(m.id || '').startsWith('2026-') &&
+              !String(m.id || '').startsWith('m26-') &&
+              !isRemovedTestNote(m)
+            );
+            const combined = dedupeMemos([...SAMPLE_MEMOS, ...userAdded]);
+            localStorage.setItem('capi_ny_seeded_12_v5', '1');
             saveLocalMemos(combined);
             return combined;
           }
-          if (Array.isArray(parsed)) return parsed;
+          if (Array.isArray(parsed)) return dedupeMemos(parsed);
         } catch {}
         return [...SAMPLE_MEMOS];
       }
@@ -1228,7 +1250,7 @@
           if (res.ok) {
             const remote = await res.json();
             if (Array.isArray(remote)) {
-              memos = remote;
+              memos = dedupeMemos(remote);
               saveLocalMemos(memos);
               renderBoard();
             }
